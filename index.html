@@ -586,6 +586,19 @@
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.9);
     }
 
+    .dialog-msg {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
     .guide-step {
       background: rgba(255, 255, 255, 0.03);
       border-left: 3px solid var(--neon-red-bright);
@@ -863,6 +876,18 @@
     </section>
   </main>
 
+  <!-- MODAL DE CONFIRMAÇÃO E AVISO ESTILIZADO -->
+  <div id="dialog-modal" class="modal-backdrop" onclick="if(event.target === this) resolveDialog(false)">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <h3 id="dialog-title" class="display-font" style="font-size:1.22rem;">Aviso do Sistema</h3>
+        <button type="button" onclick="resolveDialog(false)" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+      <p id="dialog-message" class="dialog-msg"></p>
+      <div id="dialog-actions" class="dialog-actions"></div>
+    </div>
+  </div>
+
   <!-- MODAL DE INSTALAÇÃO ANDROID & IPHONE -->
   <div id="install-modal" class="modal-backdrop" onclick="if(event.target === this) closeInstallModal()">
     <div class="modal-box">
@@ -909,6 +934,66 @@
     let currentSession = null;
     let currentProfile = null;
     let deferredInstallPrompt = null;
+    let dialogResolver = null;
+
+    function resolveDialog(result) {
+      const modal = document.getElementById('dialog-modal');
+      modal.classList.remove('open');
+      if (dialogResolver) {
+        const fn = dialogResolver;
+        dialogResolver = null;
+        fn(result);
+      }
+    }
+
+    function showArenaNotice(title, message) {
+      return new Promise((resolve) => {
+        dialogResolver = resolve;
+        document.getElementById('dialog-title').textContent = title || 'Aviso do Sistema';
+        document.getElementById('dialog-message').textContent = message || '';
+        const actionsEl = document.getElementById('dialog-actions');
+        actionsEl.innerHTML = '';
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'fight-btn fight-btn-red';
+        okBtn.style.padding = '0.6rem 1.1rem';
+        okBtn.style.fontSize = '0.88rem';
+        okBtn.textContent = 'Entendido';
+        okBtn.onclick = () => resolveDialog(true);
+        actionsEl.appendChild(okBtn);
+        document.getElementById('dialog-modal').classList.add('open');
+      });
+    }
+
+    function showArenaConfirm(title, message, confirmLabel = 'Confirmar') {
+      return new Promise((resolve) => {
+        dialogResolver = resolve;
+        document.getElementById('dialog-title').textContent = title || 'Confirmar Ação';
+        document.getElementById('dialog-message').textContent = message || '';
+        const actionsEl = document.getElementById('dialog-actions');
+        actionsEl.innerHTML = '';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'fight-btn fight-btn-steel';
+        cancelBtn.style.padding = '0.6rem 1.05rem';
+        cancelBtn.style.fontSize = '0.88rem';
+        cancelBtn.textContent = 'Cancelar';
+        cancelBtn.onclick = () => resolveDialog(false);
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'fight-btn fight-btn-red';
+        okBtn.style.padding = '0.6rem 1.05rem';
+        okBtn.style.fontSize = '0.88rem';
+        okBtn.textContent = confirmLabel;
+        okBtn.onclick = () => resolveDialog(true);
+
+        actionsEl.appendChild(cancelBtn);
+        actionsEl.appendChild(okBtn);
+        document.getElementById('dialog-modal').classList.add('open');
+      });
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1153,7 +1238,7 @@
 
     async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc) {
       if (!currentSession || !currentSession.access_token) {
-        alert('Sessão expirada. Faça login novamente.');
+        await showArenaNotice('Sessão Expirada', 'Sua sessão do Mestre expirou. Faça login novamente.');
         return;
       }
 
@@ -1177,7 +1262,10 @@
       if (waUrl) {
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       } else {
-        alert(`Lembrete gravado no acesso do aluno para ${nomeAtleta}, mas este atleta não tem número de WhatsApp cadastrado.`);
+        await showArenaNotice(
+          'Lembrete no Portal',
+          `Lembrete registrado no acesso do aluno para ${nomeAtleta}. Este atleta ainda não possui número de WhatsApp cadastrado.`
+        );
       }
     }
 
@@ -1195,12 +1283,16 @@
 
     async function handleDeleteAthlete(athleteId, usuarioMma, btn) {
       if (!athleteId) return;
-      if (!confirm(`Deseja realmente excluir o atleta ${usuarioMma}? Esta ação remove o acesso e o perfil.`)) {
-        return;
-      }
+
+      const confirmed = await showArenaConfirm(
+        'Excluir Atleta',
+        `Deseja realmente excluir o atleta ${usuarioMma}? Esta ação remove o acesso e o perfil.`,
+        'Excluir Atleta'
+      );
+      if (!confirmed) return;
 
       if (!currentSession || !currentSession.access_token) {
-        alert('Sessão expirada. Faça login novamente.');
+        await showArenaNotice('Sessão Expirada', 'Sua sessão do Mestre expirou. Faça login novamente.');
         return;
       }
 
@@ -1220,7 +1312,7 @@
 
         const payload = await res.json().catch(() => ({}));
         if (!res.ok) {
-          alert(payload.error || 'Erro ao excluir atleta.');
+          await showArenaNotice('Falha na Exclusão', payload.error || 'Erro ao excluir atleta.');
           btn.disabled = false;
           btn.textContent = originalText;
           return;
@@ -1228,7 +1320,7 @@
 
         await loadAdmAthletes();
       } catch (_) {
-        alert('Erro de rede ao tentar excluir o atleta.');
+        await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Worker para excluir o atleta.');
         btn.disabled = false;
         btn.textContent = originalText;
       }
