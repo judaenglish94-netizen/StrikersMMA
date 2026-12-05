@@ -85,8 +85,8 @@
     }
 
     .logo-octo {
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       background: #090b0f;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       clip-path: polygon(22% 0%, 78% 0%, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0% 78%, 0% 22%);
@@ -107,7 +107,7 @@
     }
 
     .brand-title {
-      font-size: 1.5rem;
+      font-size: 1.52rem;
       line-height: 1.05;
       color: #ffffff;
       letter-spacing: 0.08em;
@@ -178,10 +178,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* QUADRO FECHADO DA FOTO DO CAMPEÃO */
+    /* QUADRO FECHADO DA FOTO DO CAMPEÃO: MENOS ZOOM, MAIS CORPO E CENTRALIZADO */
     .champion-stage {
       position: relative;
-      max-width: 470px;
+      max-width: 490px;
       margin: 0 auto 2.2rem;
       padding: 0.45rem;
       background: linear-gradient(180deg, rgba(255, 46, 76, 0.22) 0%, rgba(22, 27, 37, 0.88) 50%, rgba(12, 15, 21, 0.96) 100%);
@@ -193,27 +193,31 @@
     .champion-stage img {
       display: block;
       width: 100%;
-      max-height: 275px;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: 50% 22%;
+      background-color: #07080b;
       clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
-      filter: contrast(1.03) saturate(0.97);
+      filter: contrast(1.03) saturate(0.98);
     }
 
     @media (max-width: 600px) {
       .logo-octo {
-        width: 56px;
-        height: 56px;
+        width: 58px;
+        height: 58px;
       }
       .brand-title {
-        font-size: 1.28rem;
+        font-size: 1.3rem;
       }
       .champion-stage {
-        max-width: 340px;
-        margin-bottom: 2rem;
+        max-width: 360px;
+        margin-bottom: 2.1rem;
       }
       .champion-stage img {
-        max-height: 225px;
+        aspect-ratio: 1 / 1;
+        max-height: 330px;
+        object-position: 50% 20%;
       }
     }
 
@@ -463,7 +467,7 @@
             Acessar Sistema
           </button>
           <button class="fight-btn fight-btn-steel">
-            Baixar App (PWA)
+            Baixar App
           </button>
         </div>
       </div>
