@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIKER MMA | Anderson "Astro da Maldade"</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Russo+One&family=Inter:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg-arena: #07080a;
+      --surface-dark: rgba(15, 18, 23, 0.93);
+      --surface-card: rgba(21, 25, 33, 0.95);
+      --steel-light: #e2e8f0;
+      --steel-border: #333c4a;
+      --neon-red: #ff1e38;
+      --neon-red-bright: #ff3b54;
+      --neon-red-deep: #b90e24;
+      --neon-red-glow: rgba(255, 30, 56, 0.52);
+      --fire-amber: #f59e0b;
+      --neon-green: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-arena);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      /* Grade de alambrado real de Octógono + Holofote Vermelho Vivo */
+      background-image:
+        radial-gradient(ellipse at 50% -8%, rgba(255, 30, 56, 0.34) 0%, rgba(255, 46, 76, 0.1) 36%, rgba(7, 8, 10, 0.94) 78%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.16' stroke-width='1.5'%3E%3Cpath d='M0 22 L22 0 L44 22 L22 44 Z'/%3E%3Cpath d='M-22 22 L0 0 L22 22 L0 44 Z'/%3E%3Cpath d='M22 22 L44 0 L66 22 L44 44 Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='0.7'%3E%3Cpath d='M1 22 L22 1 L43 22 L22 43 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    h1, h2, .impact-font {
+      font-family: 'Russo One', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    h3, .tech-font {
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* HEADER DE ARENA */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 8, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--steel-border);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-octo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(145deg, #1e242d, #090b0e);
+      border: 2px solid #fff;
+      clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.18), 0 0 14px rgba(255, 30, 56, 0.28);
+    }
+
+    .logo-octo span {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.35rem;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--neon-red-bright);
+      text-shadow: 0 0 10px rgba(255, 30, 56, 0.45);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* NAVEGAÇÃO TÁTICA */
+    .view-switcher {
+      display: flex;
+      gap: 0.45rem;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: #13171e;
+      border: 1px solid var(--steel-border);
+      color: var(--text-muted);
+      padding: 0.6rem 0.5rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
+      border-color: #ff8a98;
+      color: #fff;
+      box-shadow: 0 0 22px var(--neon-red-glow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: #fff;
+      color: #fff;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: slamIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes slamIn {
+      from { opacity: 0; transform: scale(0.98) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* FOTO DO CAMPEÃO ENTRE CABEÇALHO E BOTÕES */
+    .champion-stage {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 1.25rem;
+      border: 2px solid var(--steel-border);
+      border-top: 3px solid var(--neon-red-bright);
+      background: radial-gradient(circle at 50% 25%, rgba(255, 30, 56, 0.22), rgba(7, 8, 10, 0.96) 75%);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 30, 56, 0.22);
+      overflow: hidden;
+    }
+
+    .champion-stage img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 18%;
+      -webkit-mask-image:
+        radial-gradient(ellipse 82% 88% at 50% 45%, #000 62%, transparent 100%),
+        linear-gradient(to bottom, #000 72%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 82% 88% at 50% 45%, #000 62%, transparent 100%),
+        linear-gradient(to bottom, #000 72%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    /* BOTÕES DE COMBATE (DESTAQUE MÁXIMO) */
+    .fight-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1.1rem 1.45rem;
+      font-family: 'Russo One', sans-serif;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      clip-path: polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fight-btn:active {
+      transform: scale(0.97);
+    }
+
+    .fight-btn-red {
+      background: linear-gradient(180deg, var(--neon-red-bright) 0%, var(--neon-red) 55%, var(--neon-red-deep) 100%);
+      color: #fff;
+      box-shadow: 0 10px 28px var(--neon-red-glow), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    .fight-btn-red:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 12px 34px rgba(255, 30, 56, 0.72), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+
+    .fight-btn-steel {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      color: #090b0e;
+      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.18);
+    }
+
+    .fight-btn-steel:hover {
+      filter: brightness(1.06);
+    }
+
+    /* AÇÕES DIRETAS */
+    .quick-actions-wrap {
+      margin-bottom: 1.35rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    /* CARDS DE GRADE */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .arena-card {
+      background: var(--surface-card);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid var(--neon-red);
+      padding: 1.2rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+
+    .arena-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+      color: #fff;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.88rem;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ÁREA DO ALUNO */
+    .athlete-banner {
+      background: var(--surface-dark);
+      border: 1px solid var(--steel-border);
+      border-left: 4px solid var(--neon-green);
+      padding: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge-status {
+      padding: 0.4rem 0.85rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .st-green { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid #22c55e; }
+    .st-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+    .st-red   { background: rgba(255, 30, 56, 0.25); color: #ff8a98; border: 1px solid var(--neon-red-bright); box-shadow: 0 0 14px rgba(255, 30, 56, 0.3); }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    .round-card {
+      background: #101319;
+      border: 1px solid var(--steel-border);
+      padding: 1rem 0.85rem;
+      text-align: center;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    }
+
+    .round-card.today-fight {
+      border: 2px solid var(--neon-red-bright);
+      box-shadow: 0 0 24px rgba(255, 30, 56, 0.35);
+    }
+
+    .checkin-cta {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.5rem;
+      font-family: 'Russo One', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .c-present { background: #16a34a; color: #fff; }
+    .c-absent  { background: rgba(255, 30, 56, 0.24); color: #ff8a98; border: 1px solid var(--neon-red-bright); }
+    .c-now     { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); color: #fff; box-shadow: 0 6px 18px var(--neon-red-glow); }
+    .c-locked  { background: #1e242e; color: #64748b; }
+
+    /* PAINEL ADM */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .kpi-box {
+      background: var(--surface-card);
+      border: 1px solid var(--steel-border);
+      border-bottom: 3px solid #fff;
+      padding: 1rem;
+    }
+
+    .kpi-num {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.95rem;
+      line-height: 1.1;
+    }
+
+    .adm-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .fighter-row {
+      background: var(--surface-card);
+      border: 1px solid var(--steel-border);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 1.4rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7, 8, 10, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo-octo"><span>S</span></div>
+        <div>
+          <div class="brand-title impact-font">STRIKER MMA</div>
+          <div class="brand-sub">Astro da Maldade &bull; Campeão de MMA</div>
+        </div>
+      </div>
+
+      <div class="view-switcher">
+        <button class="tab-btn active" onclick="switchView('vitrine', this)">Vitrine</button>
+        <button class="tab-btn" onclick="switchView('aluno', this)">Aluno</button>
+        <button class="tab-btn" onclick="switchView('adm', this)">ADM Mestre</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. VITRINE -->
+    <section id="view-vitrine" class="view-section active">
+      <div class="champion-stage">
+        <img src="fotoastro.jpg" alt='Mestre Anderson "Astro da Maldade" - Campeão de MMA' />
+      </div>
+
+      <div class="quick-actions-wrap">
+        <div class="cta-grid">
+          <button class="fight-btn fight-btn-red" onclick="switchView('aluno', document.querySelectorAll('.tab-btn')[1])">
+            Acessar Sistema
+          </button>
+          <button class="fight-btn fight-btn-steel">
+            Baixar App (PWA)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="arena-card">
+          <h3>Horários de Treino</h3>
+          <div class="schedule-row"><span>Seg / Qua / Sex</span><strong>19:00 &bull; MMA</strong></div>
+          <div class="schedule-row"><span>Ter / Qui</span><strong>20:00 &bull; MMA &amp; Sparring</strong></div>
+          <div class="schedule-row"><span>Sábado</span><strong>09:30 &bull; Treino Geral</strong></div>
+        </div>
+
+        <div class="arena-card">
+          <h3>Presença no Celular</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            Chegou para treinar? Confirme na tabela da semana. Faltou? O sistema acompanha para ninguém ficar fora do ritmo.
+          </p>
+        </div>
+
+        <div class="arena-card">
+          <h3>Mensalidade Sem Atrito</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            Lembretes automáticos antes do vencimento para manter a casa em ordem sem constrangimento.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ÁREA DO ALUNO -->
+    <section id="view-aluno" class="view-section">
+      <div class="athlete-banner">
+        <div>
+          <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
+          <h2 style="font-size:1.35rem;">Carlos Eduardo</h2>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <span class="badge-status st-green">Plano Ativo &bull; Vence dia 15</span>
+        </div>
+      </div>
+
+      <div class="arena-card">
+        <h3>Tabela Semanal de Presença</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem;">
+          Confirme sua presença no dia do treino. Sem marcação até o fim do dia, registra falta automaticamente.
+        </p>
+
+        <div class="week-grid">
+          <div class="round-card">
+            <div class="tech-font" style="font-weight:700;">SEGUNDA</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+            <button class="checkin-cta c-present">✓ PRESENTE</button>
+          </div>
+
+          <div class="round-card">
+            <div class="tech-font" style="font-weight:700;">QUARTA</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+            <button class="checkin-cta c-absent">✕ FALTA</button>
+          </div>
+
+          <div class="round-card today-fight">
+            <div class="tech-font" style="font-weight:700; color:#ff8a98;">SEXTA (HOJE)</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+            <button class="checkin-cta c-now" onclick="this.className='checkin-cta c-present'; this.textContent='✓ PRESENTE';">
+              MARCAR PRESENÇA
+            </button>
+          </div>
+
+          <div class="round-card">
+            <div class="tech-font" style="font-weight:700;">SÁBADO</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">09:30 &bull; Geral</div>
+            <button class="checkin-cta c-locked">AGUARDANDO</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ADM MESTRE -->
+    <section id="view-adm" class="view-section">
+      <div class="athlete-banner" style="border-left-color: var(--neon-red-bright);">
+        <div>
+          <div style="font-size:0.75rem; color:#ff8a98; text-transform:uppercase; font-weight:700;">Comando Geral</div>
+          <h2 style="font-size:1.35rem;">Mestre Anderson &bull; ADM</h2>
+        </div>
+        <div style="font-family:'Chakra Petch', sans-serif; font-size:0.88rem;">
+          Alertar ausência após: <strong style="background:#07080a; border:1px solid var(--neon-red-bright); box-shadow:0 0 12px rgba(255,30,56,0.28); padding:0.35rem 0.7rem;">14 DIAS</strong>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-num">42</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Ativos no Tatame</div>
+        </div>
+        <div class="kpi-box" style="border-bottom-color:#f59e0b;">
+          <div class="kpi-num" style="color:#fcd34d;">5</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Vencendo em 3 dias</div>
+        </div>
+        <div class="kpi-box" style="border-bottom-color:var(--neon-red-bright);">
+          <div class="kpi-num" style="color:#ff8a98;">3</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Em Atraso</div>
+        </div>
+        <div class="kpi-box" style="border-bottom-color:#38bdf8;">
+          <div class="kpi-num" style="color:#7dd3fc;">4</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Sumidos (+14d)</div>
+        </div>
+      </div>
+
+      <div class="adm-list">
+        <div class="fighter-row">
+          <div>
+            <strong style="font-size:1rem;">Rafael Santos</strong>
+            <div style="margin-top:4px;"><span class="badge-status st-red">Atrasado 4 dias</span></div>
+          </div>
+          <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.78rem;">
+            Cobrar Lembrete
+          </button>
+        </div>
+
+        <div class="fighter-row">
+          <div>
+            <strong style="font-size:1rem;">Marcos Vinícius</strong>
+            <div style="margin-top:4px;"><span class="badge-status st-amber">16 dias sem treinar</span></div>
+          </div>
+          <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.78rem;">
+            Chamar p/ Tatame
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    STRIKER MMA &bull; Mestre Anderson "Astro da Maldade" &bull; Tech Basis
+  </footer>
+
+  <script>
+    function switchView(viewId, btn) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
