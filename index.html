@@ -16,7 +16,7 @@
       --neon-red: #e11d38;
       --neon-red-bright: #ff2e4c;
       --neon-red-deep: #9f0d22;
-      --neon-red-glow: rgba(255, 46, 76, 0.36);
+      --neon-red-glow: rgba(255, 46, 76, 0.34);
       --fire-amber: #f59e0b;
       --neon-green: #22c55e;
       --text-main: #f1f5f9;
@@ -28,6 +28,8 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
@@ -49,11 +51,7 @@
       font-family: 'Rajdhani', sans-serif;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .ui-font {
-      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
     }
 
     /* HEADER DE ARENA */
@@ -110,14 +108,14 @@
       font-size: 1.52rem;
       line-height: 1.05;
       color: #ffffff;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
     }
 
     .brand-sub {
       font-size: 0.74rem;
       font-weight: 600;
       color: #ff6b7e;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-top: 3px;
     }
@@ -134,12 +132,12 @@
       flex: 1;
       background: rgba(18, 22, 30, 0.92);
       border: 1px solid var(--steel-border);
-      color: var(--text-muted);
-      padding: 0.6rem 0.65rem;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 0.92rem;
+      color: #cbd5e1;
+      padding: 0.62rem 0.65rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
       clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
@@ -178,7 +176,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* QUADRO FECHADO DA FOTO DO CAMPEÃO: MENOS ZOOM, MAIS CORPO E CENTRALIZADO */
+    /* QUADRO FECHADO DA FOTO DO CAMPEÃO */
     .champion-stage {
       position: relative;
       max-width: 490px;
@@ -221,7 +219,7 @@
       }
     }
 
-    /* BOTÕES DE COMBATE */
+    /* BOTÕES DE COMBATE: TIPOGRAFIA INTER LIMPA E SEM ESTOURO */
     .fight-btn {
       position: relative;
       display: inline-flex;
@@ -229,11 +227,11 @@
       justify-content: center;
       gap: 0.65rem;
       padding: 0.95rem 1.35rem;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1.02rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       cursor: pointer;
       border: none;
       clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
@@ -297,7 +295,7 @@
       font-family: 'Rajdhani', sans-serif;
       font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       margin-bottom: 0.6rem;
       color: #fff;
@@ -336,7 +334,7 @@
       font-family: 'Inter', sans-serif;
       font-weight: 700;
       font-size: 0.78rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
@@ -369,10 +367,10 @@
       width: 100%;
       margin-top: 0.75rem;
       padding: 0.68rem 0.5rem;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       border: none;
       cursor: pointer;
@@ -467,7 +465,7 @@
             Acessar Sistema
           </button>
           <button class="fight-btn fight-btn-steel">
-            Baixar App
+            Baixar App (PWA)
           </button>
         </div>
       </div>
@@ -581,7 +579,7 @@
             <strong style="font-size:1rem;">Rafael Santos</strong>
             <div style="margin-top:4px;"><span class="badge-status st-red">Atrasado 4 dias</span></div>
           </div>
-          <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.85rem;">
+          <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.82rem;">
             Cobrar Lembrete
           </button>
         </div>
@@ -591,7 +589,7 @@
             <strong style="font-size:1rem;">Marcos Vinícius</strong>
             <div style="margin-top:4px;"><span class="badge-status st-amber">16 dias sem treinar</span></div>
           </div>
-          <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.85rem;">
+          <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.82rem;">
             Chamar p/ Tatame
           </button>
         </div>
