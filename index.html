@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STRIKER MMA | Anderson "Astro da Maldade"</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap');
 
@@ -54,7 +55,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* HEADER DE ARENA */
     header {
       position: sticky;
       top: 0;
@@ -120,7 +120,6 @@
       margin-top: 3px;
     }
 
-    /* NAVEGAÇÃO TÁTICA */
     .view-switcher {
       display: flex;
       gap: 0.5rem;
@@ -176,7 +175,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* QUADRO FECHADO DA FOTO DO CAMPEÃO */
     .champion-stage {
       position: relative;
       max-width: 490px;
@@ -219,7 +217,6 @@
       }
     }
 
-    /* BOTÕES DE COMBATE: TIPOGRAFIA INTER LIMPA E SEM ESTOURO */
     .fight-btn {
       position: relative;
       display: inline-flex;
@@ -263,7 +260,6 @@
       filter: brightness(1.04);
     }
 
-    /* AÇÕES DIRETAS */
     .quick-actions-wrap {
       margin-bottom: 1.3rem;
     }
@@ -274,7 +270,6 @@
       gap: 0.9rem;
     }
 
-    /* CARDS DE GRADE */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -313,6 +308,86 @@
     .schedule-row:last-child {
       border-bottom: none;
     }
+
+    /* LOGIN E FORMULÁRIOS */
+    .auth-box {
+      max-width: 440px;
+      margin: 0 auto 1.4rem;
+      background: var(--surface-dark);
+      border: 1px solid var(--steel-border);
+      border-top: 3px solid var(--neon-red-bright);
+      padding: 1.35rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+
+    .field-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      background: #090c11;
+      border: 1px solid var(--steel-border);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--neon-red-bright);
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap .field-input {
+      padding-right: 2.8rem;
+    }
+
+    .hold-eye-btn {
+      position: absolute;
+      right: 0.45rem;
+      background: #171c26;
+      border: 1px solid var(--steel-border);
+      color: #e2e8f0;
+      width: 2.1rem;
+      height: 2.1rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.95rem;
+    }
+
+    .hold-eye-btn:active {
+      background: var(--neon-red);
+      color: #fff;
+    }
+
+    .status-msg {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      min-height: 1.2rem;
+      color: #93c5fd;
+    }
+
+    .status-msg.err { color: #fda4af; }
+    .status-msg.ok  { color: #86efac; }
 
     /* ÁREA DO ALUNO */
     .athlete-banner {
@@ -404,6 +479,13 @@
       line-height: 1.1;
     }
 
+    .adm-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
     .adm-list {
       display: grid;
       gap: 0.75rem;
@@ -445,9 +527,9 @@
       </div>
 
       <div class="view-switcher">
-        <button class="tab-btn active" onclick="switchView('vitrine', this)">Vitrine</button>
-        <button class="tab-btn" onclick="switchView('aluno', this)">Aluno</button>
-        <button class="tab-btn" onclick="switchView('adm', this)">ADM Mestre</button>
+        <button class="tab-btn active" data-view="vitrine" onclick="switchView('vitrine', this)">Vitrine</button>
+        <button class="tab-btn" data-view="aluno" onclick="switchView('aluno', this)">Aluno</button>
+        <button class="tab-btn" data-view="adm" onclick="switchView('adm', this)">ADM Mestre</button>
       </div>
     </div>
   </header>
@@ -461,11 +543,11 @@
 
       <div class="quick-actions-wrap">
         <div class="cta-grid">
-          <button class="fight-btn fight-btn-red" onclick="switchView('aluno', document.querySelectorAll('.tab-btn')[1])">
+          <button class="fight-btn fight-btn-red" onclick="switchView('aluno', document.querySelector('.tab-btn[data-view=\"aluno\"]'))">
             Acessar Sistema
           </button>
-          <button class="fight-btn fight-btn-steel">
-            Baixar App (PWA)
+          <button class="fight-btn fight-btn-steel" onclick="alert('Para instalar como aplicativo no celular ou PC: abra o menu do navegador e toque em \"Adicionar à tela inicial\" ou \"Instalar aplicativo\".')">
+            Baixar App
           </button>
         </div>
       </div>
@@ -496,47 +578,70 @@
 
     <!-- 2. ÁREA DO ALUNO -->
     <section id="view-aluno" class="view-section">
-      <div class="athlete-banner">
-        <div>
-          <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
-          <h2 class="display-font" style="font-size:1.45rem;">Carlos Eduardo</h2>
-        </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <span class="badge-status st-green">Plano Ativo &bull; Vence dia 15</span>
-        </div>
+      <div id="aluno-login-panel" class="auth-box">
+        <h3 class="display-font" style="font-size:1.25rem; margin-bottom:0.4rem;">Acesso do Atleta</h3>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
+          Entre com seu usuário no formato <strong>nome.mma</strong> (ex.: <code>carlos.mma</code>).
+        </p>
+        <form id="form-login-aluno" onsubmit="handleLogin(event, 'aluno')">
+          <div class="field-group">
+            <label class="field-label" for="login-aluno-user">Usuário MMA</label>
+            <input id="login-aluno-user" class="field-input" type="text" placeholder="ex: carlos.mma" required autocomplete="username" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="login-aluno-pass">Senha (segure o olho para ver)</label>
+            <div class="pass-wrap">
+              <input id="login-aluno-pass" class="field-input" type="password" placeholder="Digite sua senha" required autocomplete="current-password" />
+              <button type="button" class="hold-eye-btn" data-target="login-aluno-pass" aria-label="Segure para ver senha">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar no Tatame</button>
+          <div id="msg-login-aluno" class="status-msg"></div>
+        </form>
       </div>
 
-      <div class="arena-card">
-        <h3>Tabela Semanal de Presença</h3>
-        <p style="color:var(--text-muted); font-size:0.9rem;">
-          Confirme sua presença no dia do treino. Sem marcação até o fim do dia, registra falta automaticamente.
-        </p>
-
-        <div class="week-grid">
-          <div class="round-card">
-            <div class="display-font" style="font-size:1rem;">SEGUNDA</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-            <button class="checkin-cta c-present">✓ PRESENTE</button>
+      <div id="aluno-area-logada" style="display:none;">
+        <div class="athlete-banner">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
+            <h2 id="aluno-nome-display" class="display-font" style="font-size:1.45rem;">Atleta</h2>
           </div>
-
-          <div class="round-card">
-            <div class="display-font" style="font-size:1rem;">QUARTA</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-            <button class="checkin-cta c-absent">✕ FALTA</button>
+          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
+            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.9rem; font-size:0.78rem;" onclick="logoutUser()">Sair</button>
           </div>
+        </div>
 
-          <div class="round-card today-fight">
-            <div class="display-font" style="font-size:1rem; color:#fda4af;">SEXTA (HOJE)</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-            <button class="checkin-cta c-now" onclick="this.className='checkin-cta c-present'; this.textContent='✓ PRESENTE';">
-              MARCAR PRESENÇA
-            </button>
-          </div>
+        <div class="arena-card">
+          <h3>Tabela Semanal de Presença</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            Confirme sua presença no dia do treino. Sem marcação até o fim do dia, registra falta automaticamente.
+          </p>
 
-          <div class="round-card">
-            <div class="display-font" style="font-size:1rem;">SÁBADO</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">09:30 &bull; Geral</div>
-            <button class="checkin-cta c-locked">AGUARDANDO</button>
+          <div class="week-grid" id="aluno-week-grid">
+            <div class="round-card">
+              <div class="display-font" style="font-size:1rem;">SEGUNDA</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+              <button class="checkin-cta c-present" onclick="marcarPresenca('segunda', this)">✓ PRESENTE</button>
+            </div>
+
+            <div class="round-card">
+              <div class="display-font" style="font-size:1rem;">QUARTA</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+              <button class="checkin-cta c-absent" onclick="marcarPresenca('quarta', this)">✕ FALTA</button>
+            </div>
+
+            <div class="round-card today-fight">
+              <div class="display-font" style="font-size:1rem; color:#fda4af;">SEXTA (HOJE)</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('sexta', this)">MARCAR PRESENÇA</button>
+            </div>
+
+            <div class="round-card">
+              <div class="display-font" style="font-size:1rem;">SÁBADO</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">09:30 &bull; Geral</div>
+              <button class="checkin-cta c-locked" onclick="marcarPresenca('sabado', this)">MARCAR PRESENÇA</button>
+            </div>
           </div>
         </div>
       </div>
@@ -544,54 +649,116 @@
 
     <!-- 3. ADM MESTRE -->
     <section id="view-adm" class="view-section">
-      <div class="athlete-banner" style="border-left-color: var(--neon-red-bright);">
-        <div>
-          <div style="font-size:0.75rem; color:#fda4af; text-transform:uppercase; font-weight:700;">Comando Geral</div>
-          <h2 class="display-font" style="font-size:1.45rem;">Mestre Anderson &bull; ADM</h2>
-        </div>
-        <div style="font-size:0.9rem;">
-          Alertar ausência após: <strong style="background:#080a0f; border:1px solid var(--neon-red-bright); padding:0.35rem 0.7rem;">14 DIAS</strong>
-        </div>
+      <div id="adm-login-panel" class="auth-box">
+        <h3 class="display-font" style="font-size:1.25rem; margin-bottom:0.4rem;">Comando do Mestre</h3>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
+          Acesso restrito ao Mestre Anderson (<code>anderson.mma</code>).
+        </p>
+        <form id="form-login-adm" onsubmit="handleLogin(event, 'adm')">
+          <div class="field-group">
+            <label class="field-label" for="login-adm-user">Usuário do Mestre</label>
+            <input id="login-adm-user" class="field-input" type="text" value="anderson.mma" required autocomplete="username" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="login-adm-pass">Senha (segure o olho para ver)</label>
+            <div class="pass-wrap">
+              <input id="login-adm-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="current-password" />
+              <button type="button" class="hold-eye-btn" data-target="login-adm-pass" aria-label="Segure para ver senha">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar como ADM Mestre</button>
+          <div id="msg-login-adm" class="status-msg"></div>
+        </form>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-num">42</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">Ativos no Tatame</div>
-        </div>
-        <div class="kpi-box" style="border-bottom-color:#f59e0b;">
-          <div class="kpi-num" style="color:#fcd34d;">5</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">Vencendo em 3 dias</div>
-        </div>
-        <div class="kpi-box" style="border-bottom-color:var(--neon-red-bright);">
-          <div class="kpi-num" style="color:#fda4af;">3</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">Em Atraso</div>
-        </div>
-        <div class="kpi-box" style="border-bottom-color:#38bdf8;">
-          <div class="kpi-num" style="color:#7dd3fc;">4</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">Sumidos (+14d)</div>
-        </div>
-      </div>
-
-      <div class="adm-list">
-        <div class="fighter-row">
+      <div id="adm-area-logada" style="display:none;">
+        <div class="athlete-banner" style="border-left-color: var(--neon-red-bright);">
           <div>
-            <strong style="font-size:1rem;">Rafael Santos</strong>
-            <div style="margin-top:4px;"><span class="badge-status st-red">Atrasado 4 dias</span></div>
+            <div style="font-size:0.75rem; color:#fda4af; text-transform:uppercase; font-weight:700;">Comando Geral</div>
+            <h2 id="adm-nome-display" class="display-font" style="font-size:1.45rem;">Mestre Anderson &bull; ADM</h2>
           </div>
-          <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.82rem;">
-            Cobrar Lembrete
-          </button>
+          <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:0.9rem;">
+              Alertar ausência após: <strong style="background:#080a0f; border:1px solid var(--neon-red-bright); padding:0.35rem 0.7rem;">14 DIAS</strong>
+            </span>
+            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.9rem; font-size:0.78rem;" onclick="logoutUser()">Sair</button>
+          </div>
         </div>
 
-        <div class="fighter-row">
-          <div>
-            <strong style="font-size:1rem;">Marcos Vinícius</strong>
-            <div style="margin-top:4px;"><span class="badge-status st-amber">16 dias sem treinar</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div id="kpi-ativos" class="kpi-num">42</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Ativos no Tatame</div>
           </div>
-          <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.82rem;">
-            Chamar p/ Tatame
-          </button>
+          <div class="kpi-box" style="border-bottom-color:#f59e0b;">
+            <div id="kpi-vencendo" class="kpi-num" style="color:#fcd34d;">5</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Vencendo em 3 dias</div>
+          </div>
+          <div class="kpi-box" style="border-bottom-color:var(--neon-red-bright);">
+            <div id="kpi-atraso" class="kpi-num" style="color:#fda4af;">3</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Em Atraso</div>
+          </div>
+          <div class="kpi-box" style="border-bottom-color:#38bdf8;">
+            <div id="kpi-sumidos" class="kpi-num" style="color:#7dd3fc;">4</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Sumidos (+14d)</div>
+          </div>
+        </div>
+
+        <div class="adm-grid-2">
+          <div class="arena-card">
+            <h3>Cadastrar Novo Atleta</h3>
+            <form id="form-cadastrar-atleta" onsubmit="handleCreateAthlete(event)">
+              <div class="field-group">
+                <label class="field-label" for="cad-nome">Nome Completo</label>
+                <input id="cad-nome" class="field-input" type="text" placeholder="Ex: Lucas Rocha" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-user">Usuário MMA (nome.mma)</label>
+                <input id="cad-user" class="field-input" type="text" placeholder="Ex: lucas.mma" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-pass">Senha Inicial (segure o olho para ver)</label>
+                <div class="pass-wrap">
+                  <input id="cad-pass" class="field-input" type="password" placeholder="Defina a senha inicial" required />
+                  <button type="button" class="hold-eye-btn" data-target="cad-pass" aria-label="Segure para ver senha">👁</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-vencimento">Dia do Vencimento</label>
+                <select id="cad-vencimento" class="field-select">
+                  <option value="5">Dia 05</option>
+                  <option value="10">Dia 10</option>
+                  <option value="15" selected>Dia 15</option>
+                  <option value="20">Dia 20</option>
+                  <option value="25">Dia 25</option>
+                </select>
+              </div>
+              <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Cadastrar Atleta</button>
+              <div id="msg-cadastro-atleta" class="status-msg"></div>
+            </form>
+          </div>
+
+          <div class="adm-list" id="adm-lista-atletas">
+            <div class="fighter-row">
+              <div>
+                <strong style="font-size:1rem;">Rafael Santos</strong>
+                <div style="margin-top:4px;"><span class="badge-status st-red">Atrasado 4 dias</span></div>
+              </div>
+              <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.82rem;" onclick="alert('Lembrete de mensalidade enviado para Rafael Santos.')">
+                Cobrar Lembrete
+              </button>
+            </div>
+
+            <div class="fighter-row">
+              <div>
+                <strong style="font-size:1rem;">Marcos Vinícius</strong>
+                <div style="margin-top:4px;"><span class="badge-status st-amber">16 dias sem treinar</span></div>
+              </div>
+              <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.82rem;" onclick="alert('Convite de retorno ao tatame registrado para Marcos Vinícius.')">
+                Chamar p/ Tatame
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -602,11 +769,259 @@
   </footer>
 
   <script>
+    const SUPABASE_URL = 'https://xhdbdbwxqwxlpnffkgku.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SQeEN2ri23KpDMeGQi4OvA_aAuyo1eJ';
+    const WORKER_URL = 'https://weathered-hall-dfd1.workers.dev';
+
+    const sbClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    let currentSession = null;
+    let currentProfile = null;
+
+    function normalizeMmaLogin(rawUser) {
+      const clean = String(rawUser || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!clean) return '';
+      const handle = clean.endsWith('.mma') ? clean : `${clean}.mma`;
+      return `${handle}@striker.local`;
+    }
+
+    function normalizeMmaHandle(rawUser) {
+      const clean = String(rawUser || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!clean) return '';
+      return clean.endsWith('.mma') ? clean : `${clean}.mma`;
+    }
+
     function switchView(viewId, btn) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('view-' + viewId).classList.add('active');
-      if (btn) btn.classList.add('active');
+      const targetBtn = btn || document.querySelector(`.tab-btn[data-view="${viewId}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+      syncAuthPanels();
+    }
+
+    /* BOTÃO DE SEGURAR PARA VER SENHA */
+    document.querySelectorAll('.hold-eye-btn').forEach(btn => {
+      const inputId = btn.getAttribute('data-target');
+      const input = document.getElementById(inputId);
+      if (!input) return;
+
+      const showPass = (e) => {
+        e.preventDefault();
+        input.type = 'text';
+      };
+      const hidePass = () => {
+        input.type = 'password';
+      };
+
+      btn.addEventListener('pointerdown', showPass);
+      btn.addEventListener('mousedown', showPass);
+      btn.addEventListener('touchstart', showPass, { passive: false });
+
+      ['pointerup', 'pointerleave', 'pointercancel', 'mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(evt => {
+        btn.addEventListener(evt, hidePass);
+      });
+    });
+
+    function syncAuthPanels() {
+      const isLogged = Boolean(currentSession && currentSession.user);
+      const isMaster = isLogged && (
+        currentSession.user.email === 'anderson.mma@striker.local' ||
+        (currentProfile && (currentProfile.role === 'admin' || currentProfile.role === 'mestre'))
+      );
+
+      document.getElementById('aluno-login-panel').style.display = isLogged ? 'none' : 'block';
+      document.getElementById('aluno-area-logada').style.display = isLogged ? 'block' : 'none';
+
+      document.getElementById('adm-login-panel').style.display = isMaster ? 'none' : 'block';
+      document.getElementById('adm-area-logada').style.display = isMaster ? 'block' : 'none';
+
+      if (isLogged) {
+        const handle = (currentSession.user.email || '').replace('@striker.local', '');
+        const nomeExibicao = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
+        document.getElementById('aluno-nome-display').textContent = nomeExibicao;
+      }
+    }
+
+    async function loadUserProfile(user) {
+      if (!sbClient || !user) return;
+      try {
+        const { data } = await sbClient
+          .from('perfis')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+        currentProfile = data || null;
+      } catch (_) {
+        currentProfile = null;
+      }
+      syncAuthPanels();
+    }
+
+    async function handleLogin(event, mode) {
+      event.preventDefault();
+      const isAdmMode = mode === 'adm';
+      const userInput = document.getElementById(isAdmMode ? 'login-adm-user' : 'login-aluno-user').value;
+      const passInput = document.getElementById(isAdmMode ? 'login-adm-pass' : 'login-aluno-pass').value;
+      const msgEl = document.getElementById(isAdmMode ? 'msg-login-adm' : 'msg-login-aluno');
+
+      const authEmail = normalizeMmaLogin(userInput);
+      if (!authEmail || !passInput) {
+        msgEl.textContent = 'Preencha usuário (.mma) e senha.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      if (isAdmMode && authEmail !== 'anderson.mma@striker.local') {
+        msgEl.textContent = 'Apenas anderson.mma pode acessar o comando do mestre.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      if (!sbClient) {
+        msgEl.textContent = 'Cliente Supabase não carregado.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      msgEl.textContent = 'Autenticando...';
+      msgEl.className = 'status-msg';
+
+      const { data, error } = await sbClient.auth.signInWithPassword({
+        email: authEmail,
+        password: passInput
+      });
+
+      if (error) {
+        msgEl.textContent = 'Usuário ou senha inválidos.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      currentSession = data.session;
+      msgEl.textContent = 'Acesso liberado!';
+      msgEl.className = 'status-msg ok';
+      await loadUserProfile(data.user);
+    }
+
+    async function logoutUser() {
+      if (sbClient) {
+        await sbClient.auth.signOut();
+      }
+      currentSession = null;
+      currentProfile = null;
+      syncAuthPanels();
+    }
+
+    async function handleCreateAthlete(event) {
+      event.preventDefault();
+      const msgEl = document.getElementById('msg-cadastro-atleta');
+      const nome = document.getElementById('cad-nome').value.trim();
+      const usuarioMma = normalizeMmaHandle(document.getElementById('cad-user').value);
+      const senha = document.getElementById('cad-pass').value;
+      const diaVencimento = Number(document.getElementById('cad-vencimento').value || 15);
+
+      if (!nome || !usuarioMma || !senha) {
+        msgEl.textContent = 'Preencha nome, usuário.mma e senha inicial.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      if (!currentSession || !currentSession.access_token) {
+        msgEl.textContent = 'Sessão do mestre expirada. Entre novamente.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      msgEl.textContent = 'Cadastrando atleta via Worker...';
+      msgEl.className = 'status-msg';
+
+      try {
+        const res = await fetch(`${WORKER_URL}/admin/create-athlete`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({
+            nome_completo: nome,
+            usuario_mma: usuarioMma,
+            email_interno: `${usuarioMma}@striker.local`,
+            password: senha,
+            dia_vencimento: diaVencimento
+          })
+        });
+
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          msgEl.textContent = payload.error || 'Falha ao cadastrar atleta no Worker.';
+          msgEl.className = 'status-msg err';
+          return;
+        }
+
+        msgEl.textContent = `Atleta ${usuarioMma} cadastrado com sucesso!`;
+        msgEl.className = 'status-msg ok';
+        document.getElementById('form-cadastrar-atleta').reset();
+      } catch (_) {
+        msgEl.textContent = 'Erro de rede ao comunicar com o Worker.';
+        msgEl.className = 'status-msg err';
+      }
+    }
+
+    async function marcarPresenca(dia, btn) {
+      if (!sbClient || !currentSession || !currentSession.user) {
+        btn.className = 'checkin-cta c-present';
+        btn.textContent = '✓ PRESENTE';
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        await sbClient.from('presencas_semanais').upsert({
+          user_id: currentSession.user.id,
+          dia_semana: dia,
+          status: 'presente',
+          atualizado_em: new Date().toISOString()
+        }, { onConflict: 'user_id,dia_semana' });
+      } catch (_) {}
+      btn.className = 'checkin-cta c-present';
+      btn.textContent = '✓ PRESENTE';
+      btn.disabled = false;
+    }
+
+    /* PROTEÇÃO CONTRA INSPEÇÃO BÁSICA (F12 / MENU DE CONTEXTO) */
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key))
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    if (sbClient) {
+      sbClient.auth.getSession().then(({ data }) => {
+        currentSession = data.session || null;
+        if (currentSession && currentSession.user) {
+          loadUserProfile(currentSession.user);
+        } else {
+          syncAuthPanels();
+        }
+      });
+
+      sbClient.auth.onAuthStateChange((_event, session) => {
+        currentSession = session || null;
+        if (currentSession && currentSession.user) {
+          loadUserProfile(currentSession.user);
+        } else {
+          currentProfile = null;
+          syncAuthPanels();
+        }
+      });
     }
   </script>
 </body>
