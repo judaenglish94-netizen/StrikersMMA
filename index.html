@@ -159,7 +159,7 @@
     main {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 1.25rem 1rem 3rem;
+      padding: 1.15rem 1rem 3rem;
     }
 
     .view-section {
@@ -176,33 +176,40 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* FOTO DO CAMPEÃO ENTRE CABEÇALHO E BOTÕES */
+    /* FOTO DO CAMPEÃO INTEGRADA AO FUNDO DA ARENA */
     .champion-stage {
       position: relative;
-      max-width: 520px;
-      margin: 0 auto 1.25rem;
-      border: 2px solid var(--steel-border);
-      border-top: 3px solid var(--neon-red-bright);
-      background: radial-gradient(circle at 50% 25%, rgba(255, 30, 56, 0.22), rgba(7, 8, 10, 0.96) 75%);
-      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 30, 56, 0.22);
-      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 680px;
+      margin: 0 auto 1.15rem;
+      padding: 0.25rem 0.5rem 0;
+    }
+
+    .champion-stage::before {
+      content: "";
+      position: absolute;
+      inset: 8% 12%;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 30, 56, 0.24), transparent 72%);
+      filter: blur(26px);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .champion-stage img {
+      position: relative;
+      z-index: 1;
       display: block;
       width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      object-position: center 18%;
-      -webkit-mask-image:
-        radial-gradient(ellipse 82% 88% at 50% 45%, #000 62%, transparent 100%),
-        linear-gradient(to bottom, #000 72%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        radial-gradient(ellipse 82% 88% at 50% 45%, #000 62%, transparent 100%),
-        linear-gradient(to bottom, #000 72%, transparent 100%);
-      mask-composite: intersect;
+      max-width: 540px;
+      height: auto;
+      max-height: 490px;
+      object-fit: contain;
+      object-position: top center;
+      filter: contrast(1.04) saturate(1.06) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.9));
+      -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 44%, #000 56%, rgba(0, 0, 0, 0.65) 78%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 76% at 50% 44%, #000 56%, rgba(0, 0, 0, 0.65) 78%, transparent 100%);
     }
 
     /* BOTÕES DE COMBATE (DESTAQUE MÁXIMO) */
@@ -429,7 +436,7 @@
     <!-- 1. VITRINE -->
     <section id="view-vitrine" class="view-section active">
       <div class="champion-stage">
-        <img src="fotoastro.png" alt='Mestre Anderson "Astro da Maldade" - Campeão de MMA' />
+        <img src="fotoastro.jpg" alt='Mestre Anderson "Astro da Maldade" - Campeão de MMA' />
       </div>
 
       <div class="quick-actions-wrap">
