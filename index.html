@@ -26,7 +26,7 @@
       --text-muted: #9aa6b8;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -58,7 +58,6 @@
       letter-spacing: 0.08em;
     }
 
-    /* HEADER DESKTOP LARGO (1080px) */
     header {
       position: sticky;
       top: 0;
@@ -441,6 +440,19 @@
       margin-bottom: 1.2rem;
     }
 
+    .reminder-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
     .badge-status {
       padding: 0.4rem 0.85rem;
       font-family: 'Inter', sans-serif;
@@ -470,11 +482,6 @@
       clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
     }
 
-    .round-card.today-fight {
-      border: 1.5px solid var(--neon-red-bright);
-      box-shadow: 0 0 20px rgba(255, 46, 76, 0.24);
-    }
-
     .checkin-cta {
       width: 100%;
       margin-top: 0.75rem;
@@ -490,9 +497,7 @@
     }
 
     .c-present { background: #16a34a; color: #fff; }
-    .c-absent  { background: rgba(255, 46, 76, 0.2); color: #fda4af; border: 1px solid var(--neon-red-bright); }
     .c-now     { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); color: #fff; }
-    .c-locked  { background: #1c222c; color: #64748b; }
 
     .kpi-grid {
       display: grid;
@@ -546,6 +551,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.85rem;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .modal-backdrop {
@@ -704,6 +715,16 @@
           </div>
         </div>
 
+        <div id="aluno-reminder-box" class="reminder-box" style="display:none;">
+          <div>
+            <div style="font-size:0.75rem; color:#fcd34d; text-transform:uppercase; font-weight:700;">Aviso do Mestre Anderson</div>
+            <div id="aluno-reminder-text" style="font-size:0.95rem; color:#fff; margin-top:2px;"></div>
+          </div>
+          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.5rem 0.85rem; font-size:0.82rem;" onclick="dismissStudentReminder()">
+            Entendido
+          </button>
+        </div>
+
         <div class="arena-card">
           <h3>Tabela Semanal de Presença</h3>
           <p style="color:var(--text-muted); font-size:0.9rem;">
@@ -749,7 +770,7 @@
         <form id="form-login-adm" autocomplete="off" onsubmit="handleLogin(event, 'adm')">
           <div class="field-group">
             <label class="field-label" for="login-adm-user">Usuário do Mestre</label>
-            <input id="login-adm-user" class="field-input" type="text"  required autocomplete="off" />
+            <input id="login-adm-user" class="field-input" type="text" required autocomplete="off" />
           </div>
           <div class="field-group">
             <label class="field-label" for="login-adm-pass">Senha (segure o olho para ver)</label>
@@ -807,6 +828,10 @@
               <div class="field-group">
                 <label class="field-label" for="cad-user">Usuário MMA (nome.mma)</label>
                 <input id="cad-user" class="field-input" type="text" placeholder="Ex: lucas.mma" required autocomplete="off" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-whatsapp">WhatsApp do Atleta (com DDD)</label>
+                <input id="cad-whatsapp" class="field-input" type="tel" placeholder="Ex: 79999999999" required autocomplete="off" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="cad-pass">Senha Inicial (segure o olho para ver)</label>
@@ -933,6 +958,13 @@
       return clean.endsWith('.mma') ? clean : `${clean}.mma`;
     }
 
+    function formatWhatsAppUrl(rawPhone, text) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      const fullPhone = digits.startsWith('55') ? digits : `55${digits}`;
+      return `https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`;
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -948,7 +980,7 @@
         if (form) form.reset();
       });
 
-      ['login-aluno-user', 'login-aluno-pass', 'login-adm-user', 'login-adm-pass', 'cad-nome', 'cad-user', 'cad-pass'].forEach(inputId => {
+      ['login-aluno-user', 'login-aluno-pass', 'login-adm-user', 'login-adm-pass', 'cad-nome', 'cad-user', 'cad-whatsapp', 'cad-pass'].forEach(inputId => {
         const inp = document.getElementById(inputId);
         if (inp) {
           inp.value = '';
@@ -996,25 +1028,47 @@
       return Math.round((venc - baseHoje) / 86400000);
     }
 
-    async function loadAdmAthletes() {
-      if (!sbClient || !isMasterAccount()) {
-        resetAdmDashboard();
-        return;
+    async function fetchAthletesList() {
+      if (currentSession && currentSession.access_token) {
+        try {
+          const res = await fetch(`${WORKER_URL}/admin/list-athletes`, {
+            headers: {
+              'Authorization': `Bearer ${currentSession.access_token}`
+            }
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (Array.isArray(payload.athletes)) {
+              return payload.athletes;
+            }
+          }
+        } catch (_) {}
       }
 
-      try {
+      if (sbClient) {
         const { data, error } = await sbClient
           .from('perfis')
           .select('*')
           .neq('usuario_mma', 'anderson.mma')
           .order('nome_completo', { ascending: true });
-
-        if (error || !Array.isArray(data) || data.length === 0) {
-          resetAdmDashboard();
-          return;
+        if (!error && Array.isArray(data)) {
+          return data;
         }
+      }
 
+      return [];
+    }
+
+    async function loadAdmAthletes() {
+      if (!isMasterAccount()) {
+        resetAdmDashboard();
+        return;
+      }
+
+      try {
+        const data = await fetchAthletesList();
         const atletas = data.filter(item => item.role !== 'admin' && item.role !== 'mestre');
+
         if (atletas.length === 0) {
           resetAdmDashboard();
           return;
@@ -1055,8 +1109,10 @@
 
         const listaEl = document.getElementById('adm-lista-atletas');
         listaEl.innerHTML = atletas.map(atleta => {
+          const idSeguro = escapeHtml(atleta.id || '');
           const nomeSeguro = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
           const usuarioSeguro = escapeHtml(atleta.usuario_mma || '');
+          const whatsSeguro = escapeHtml(atleta.whatsapp || 'Sem WhatsApp');
           const diaVenc = String(atleta.dia_vencimento || 15).padStart(2, '0');
           const statusPlano = String(atleta.status_plano || 'ativo').toLowerCase();
           const diasFaltando = diasAteProximoVencimento(atleta.dia_vencimento);
@@ -1076,17 +1132,105 @@
             <div class="fighter-row">
               <div>
                 <strong style="font-size:1rem;">${nomeSeguro}</strong>
-                <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro} &bull; WhatsApp: ${whatsSeguro}</div>
                 <div style="margin-top:6px;"><span class="badge-status ${badgeClass}">${badgeText}</span></div>
               </div>
-              <button type="button" class="fight-btn fight-btn-steel" style="padding:0.6rem 0.95rem; font-size:0.86rem;" onclick="alert('Lembrete registrado para ${nomeSeguro}.')">
-                Enviar Lembrete
-              </button>
+              <div class="row-actions">
+                <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.85rem; font-size:0.84rem;" onclick="handleSendReminder('${idSeguro}', '${nomeSeguro}', '${escapeHtml(atleta.whatsapp || '')}', '${diaVenc}')">
+                  Enviar Lembrete
+                </button>
+                <button type="button" class="fight-btn fight-btn-red" style="padding:0.55rem 0.85rem; font-size:0.84rem;" onclick="handleDeleteAthlete('${idSeguro}', '${usuarioSeguro}', this)">
+                  Excluir
+                </button>
+              </div>
             </div>
           `;
         }).join('');
       } catch (_) {
         resetAdmDashboard();
+      }
+    }
+
+    async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc) {
+      if (!currentSession || !currentSession.access_token) {
+        alert('Sessão expirada. Faça login novamente.');
+        return;
+      }
+
+      const mensagem = `Fala ${nomeAtleta}, aqui é o Mestre Anderson (Striker MMA). Passando para lembrar do seu treino e do vencimento do plano todo dia ${diaVenc}. Bora pra cima!`;
+
+      try {
+        await fetch(`${WORKER_URL}/admin/send-reminder`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({
+            id: athleteId,
+            mensagem
+          })
+        });
+      } catch (_) {}
+
+      const waUrl = formatWhatsAppUrl(whatsappAtleta, mensagem);
+      if (waUrl) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        alert(`Lembrete gravado no acesso do aluno para ${nomeAtleta}, mas este atleta não tem número de WhatsApp cadastrado.`);
+      }
+    }
+
+    async function dismissStudentReminder() {
+      if (sbClient && currentSession && currentSession.user) {
+        try {
+          await sbClient
+            .from('perfis')
+            .update({ lembrete_lido: true })
+            .eq('id', currentSession.user.id);
+        } catch (_) {}
+      }
+      document.getElementById('aluno-reminder-box').style.display = 'none';
+    }
+
+    async function handleDeleteAthlete(athleteId, usuarioMma, btn) {
+      if (!athleteId) return;
+      if (!confirm(`Deseja realmente excluir o atleta ${usuarioMma}? Esta ação remove o acesso e o perfil.`)) {
+        return;
+      }
+
+      if (!currentSession || !currentSession.access_token) {
+        alert('Sessão expirada. Faça login novamente.');
+        return;
+      }
+
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Excluindo...';
+
+      try {
+        const res = await fetch(`${WORKER_URL}/admin/delete-athlete`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({ id: athleteId })
+        });
+
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          alert(payload.error || 'Erro ao excluir atleta.');
+          btn.disabled = false;
+          btn.textContent = originalText;
+          return;
+        }
+
+        await loadAdmAthletes();
+      } catch (_) {
+        alert('Erro de rede ao tentar excluir o atleta.');
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     }
 
@@ -1131,10 +1275,22 @@
       document.getElementById('adm-login-panel').style.display = isMaster ? 'none' : 'block';
       document.getElementById('adm-area-logada').style.display = isMaster ? 'block' : 'none';
 
+      const reminderBox = document.getElementById('aluno-reminder-box');
+      const reminderText = document.getElementById('aluno-reminder-text');
+
       if (isLogged) {
         const handle = (currentSession.user.email || '').replace('@striker.local', '');
         const nomeExibicao = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
         document.getElementById('aluno-nome-display').textContent = nomeExibicao;
+
+        if (currentProfile && currentProfile.lembrete_msg && !currentProfile.lembrete_lido) {
+          reminderText.textContent = currentProfile.lembrete_msg;
+          reminderBox.style.display = 'flex';
+        } else {
+          reminderBox.style.display = 'none';
+        }
+      } else if (reminderBox) {
+        reminderBox.style.display = 'none';
       }
 
       if (isMaster) {
@@ -1220,6 +1376,7 @@
       const msgEl = document.getElementById('msg-cadastro-atleta');
       const nome = document.getElementById('cad-nome').value.trim();
       const usuarioMma = normalizeMmaHandle(document.getElementById('cad-user').value);
+      const whatsapp = document.getElementById('cad-whatsapp').value.replace(/\D/g, '');
       const senha = document.getElementById('cad-pass').value;
       const diaVencimento = Number(document.getElementById('cad-vencimento').value || 15);
 
@@ -1249,6 +1406,7 @@
             nome_completo: nome,
             usuario_mma: usuarioMma,
             email_interno: `${usuarioMma}@striker.local`,
+            whatsapp,
             password: senha,
             dia_vencimento: diaVencimento
           })
