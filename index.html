@@ -6,7 +6,7 @@
   <title>STRIKER MMA | Anderson "Astro da Maldade"</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Rajdhani:wght@600;700&display=swap');
 
     :root {
       --bg-arena: #06070a;
@@ -17,7 +17,7 @@
       --neon-red: #e11d38;
       --neon-red-bright: #ff2e4c;
       --neon-red-deep: #9f0d22;
-      --neon-red-glow: rgba(255, 46, 76, 0.34);
+      --neon-red-glow: rgba(255, 46, 76, 0.36);
       --fire-amber: #f59e0b;
       --neon-green: #22c55e;
       --text-main: #f1f5f9;
@@ -42,14 +42,14 @@
       position: relative;
       line-height: 1.45;
       background-image:
-        radial-gradient(ellipse 75% 46% at 50% 0%, rgba(225, 29, 56, 0.2) 0%, rgba(159, 13, 34, 0.07) 45%, rgba(6, 7, 10, 0.96) 85%),
+        radial-gradient(ellipse 75% 46% at 50% 0%, rgba(225, 29, 56, 0.22) 0%, rgba(159, 13, 34, 0.08) 45%, rgba(6, 7, 10, 0.96) 85%),
         radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.85) 100%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='wire1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.26'/%3E%3Cstop offset='50%25' stop-color='%2394a3b8' stop-opacity='0.13'/%3E%3Cstop offset='100%25' stop-color='%231e293b' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3ClinearGradient id='wire2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e2e8f0' stop-opacity='0.22'/%3E%3Cstop offset='50%25' stop-color='%2364748b' stop-opacity='0.11'/%3E%3Cstop offset='100%25' stop-color='%230f172a' stop-opacity='0.18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 32 L16 14 L32 32 L48 14 L64 32 M0 64 L16 46 L32 64 L48 46 L64 64' stroke='%23000000' stroke-opacity='0.75' stroke-width='3.2' transform='translate(1,2)'/%3E%3Cpath d='M0 0 L16 18 L32 0 L48 18 L64 0 M0 32 L16 50 L32 32 L48 50 L64 32' stroke='%23000000' stroke-opacity='0.75' stroke-width='3.2' transform='translate(1,2)'/%3E%3Cpath d='M-2 34 L16 14 L32 32 L48 14 L66 34 M-2 66 L16 46 L32 64 L48 46 L66 66' stroke='url(%23wire1)' stroke-width='1.9'/%3E%3Cpath d='M-2 -2 L16 18 L32 0 L48 18 L66 -2 M-2 30 L16 50 L32 32 L48 50 L66 30' stroke='url(%23wire2)' stroke-width='1.9'/%3E%3Cpath d='M13 15 L19 17 M45 15 L51 17 M13 47 L19 49 M45 47 L51 49' stroke='%23ffffff' stroke-opacity='0.32' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
     }
 
     .display-font {
-      font-family: 'Rajdhani', sans-serif;
+      font-family: 'Oswald', 'Rajdhani', sans-serif;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -59,21 +59,20 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(6, 7, 10, 0.92);
+      background: rgba(6, 7, 10, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
     }
 
     .nav-wrap {
-      max-width: 1080px;
+      max-width: 480px;
       margin: 0 auto;
       padding: 0.7rem 1rem;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
     }
 
     .brand {
@@ -83,8 +82,8 @@
     }
 
     .logo-octo {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       background: #090b0f;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       clip-path: polygon(22% 0%, 78% 0%, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0% 78%, 0% 22%);
@@ -105,10 +104,10 @@
     }
 
     .brand-title {
-      font-size: 1.52rem;
+      font-size: 1.55rem;
       line-height: 1.05;
       color: #ffffff;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
     }
 
     .brand-sub {
@@ -121,22 +120,21 @@
     }
 
     .view-switcher {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       width: 100%;
-      max-width: 440px;
     }
 
     .tab-btn {
-      flex: 1;
-      background: rgba(18, 22, 30, 0.92);
+      background: rgba(18, 22, 30, 0.94);
       border: 1px solid var(--steel-border);
-      color: #cbd5e1;
-      padding: 0.62rem 0.65rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+      color: #e2e8f0;
+      padding: 0.62rem 0.55rem;
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: 0.92rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
       clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
@@ -145,7 +143,7 @@
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
-      border-color: rgba(255, 160, 173, 0.7);
+      border-color: rgba(255, 160, 173, 0.75);
       color: #fff;
       box-shadow: 0 0 18px var(--neon-red-glow);
     }
@@ -156,7 +154,7 @@
     }
 
     main {
-      max-width: 1080px;
+      max-width: 480px;
       margin: 0 auto;
       padding: 1rem 1rem 2.5rem;
     }
@@ -177,44 +175,25 @@
 
     .champion-stage {
       position: relative;
-      max-width: 490px;
-      margin: 0 auto 2.2rem;
+      width: 100%;
+      margin: 0 auto 2.1rem;
       padding: 0.45rem;
-      background: linear-gradient(180deg, rgba(255, 46, 76, 0.22) 0%, rgba(22, 27, 37, 0.88) 50%, rgba(12, 15, 21, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(255, 46, 76, 0.24) 0%, rgba(22, 27, 37, 0.9) 50%, rgba(12, 15, 21, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(225, 29, 56, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(225, 29, 56, 0.18);
     }
 
     .champion-stage img {
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       max-height: 360px;
       object-fit: cover;
-      object-position: 50% 22%;
+      object-position: 50% 20%;
       background-color: #07080b;
       clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
       filter: contrast(1.03) saturate(0.98);
-    }
-
-    @media (max-width: 600px) {
-      .logo-octo {
-        width: 58px;
-        height: 58px;
-      }
-      .brand-title {
-        font-size: 1.3rem;
-      }
-      .champion-stage {
-        max-width: 360px;
-        margin-bottom: 2.1rem;
-      }
-      .champion-stage img {
-        aspect-ratio: 1 / 1;
-        max-height: 330px;
-        object-position: 50% 20%;
-      }
     }
 
     .fight-btn {
@@ -223,15 +202,16 @@
       align-items: center;
       justify-content: center;
       gap: 0.65rem;
-      padding: 0.95rem 1.35rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
+      width: 100%;
+      padding: 0.96rem 1.4rem;
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: 1.08rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       cursor: pointer;
       border: none;
-      clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
+      clip-path: polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px);
       transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -240,59 +220,76 @@
     }
 
     .fight-btn-red {
-      background: linear-gradient(180deg, var(--neon-red-bright) 0%, var(--neon-red) 58%, var(--neon-red-deep) 100%);
-      color: #fff;
-      box-shadow: 0 8px 24px var(--neon-red-glow);
+      background:
+        radial-gradient(ellipse at 50% 55%, rgba(225, 29, 56, 0.34) 0%, rgba(45, 7, 13, 0.92) 72%, rgba(18, 4, 8, 0.98) 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 72, 98, 0.85);
+      box-shadow:
+        inset 0 0 18px rgba(255, 46, 76, 0.45),
+        0 0 22px rgba(255, 46, 76, 0.42),
+        0 10px 24px rgba(0, 0, 0, 0.8);
     }
 
     .fight-btn-red:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 10px 28px rgba(255, 46, 76, 0.5);
+      filter: brightness(1.1);
+      box-shadow:
+        inset 0 0 24px rgba(255, 46, 76, 0.6),
+        0 0 28px rgba(255, 46, 76, 0.6),
+        0 12px 26px rgba(0, 0, 0, 0.85);
     }
 
     .fight-btn-steel {
-      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 55%, #cbd5e1 100%);
       color: #090c10;
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.65);
     }
 
     .fight-btn-steel:hover {
-      filter: brightness(1.04);
+      filter: brightness(1.05);
     }
 
     .quick-actions-wrap {
-      margin-bottom: 1.3rem;
+      margin-bottom: 1.35rem;
     }
 
     .cta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1fr;
       gap: 0.95rem;
     }
 
     .arena-card {
-      background: var(--surface-card);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.97) 100%);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-left: 3px solid var(--neon-red);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-left: 3.5px solid var(--neon-red-bright);
       padding: 1.15rem 1.25rem;
       clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.72);
     }
 
     .arena-card h3 {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1.12rem;
+      font-family: 'Oswald', 'Rajdhani', sans-serif;
+      font-size: 1.18rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
       color: #fff;
     }
 
@@ -300,7 +297,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.45rem 0;
+      padding: 0.48rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.08);
       font-size: 0.9rem;
     }
@@ -309,9 +306,8 @@
       border-bottom: none;
     }
 
-    /* LOGIN E FORMULÁRIOS */
     .auth-box {
-      max-width: 440px;
+      width: 100%;
       margin: 0 auto 1.4rem;
       background: var(--surface-dark);
       border: 1px solid var(--steel-border);
@@ -389,7 +385,6 @@
     .status-msg.err { color: #fda4af; }
     .status-msg.ok  { color: #86efac; }
 
-    /* ÁREA DO ALUNO */
     .athlete-banner {
       background: var(--surface-dark);
       backdrop-filter: blur(8px);
@@ -420,7 +415,7 @@
 
     .week-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
       margin-top: 1.1rem;
     }
@@ -442,10 +437,10 @@
       width: 100%;
       margin-top: 0.75rem;
       padding: 0.68rem 0.5rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       border: none;
       cursor: pointer;
@@ -457,10 +452,9 @@
     .c-now     { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); color: #fff; }
     .c-locked  { background: #1c222c; color: #64748b; }
 
-    /* PAINEL ADM */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
       margin-bottom: 1.35rem;
     }
@@ -473,7 +467,7 @@
     }
 
     .kpi-num {
-      font-family: 'Rajdhani', sans-serif;
+      font-family: 'Oswald', 'Rajdhani', sans-serif;
       font-weight: 700;
       font-size: 2.05rem;
       line-height: 1.1;
@@ -481,7 +475,7 @@
 
     .adm-grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: 1fr;
       gap: 1rem;
       margin-bottom: 1.2rem;
     }
@@ -502,7 +496,13 @@
       gap: 0.85rem;
     }
 
+    .fighter-row .fight-btn {
+      width: auto;
+    }
+
     footer {
+      max-width: 480px;
+      margin: 0 auto;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.8rem;
@@ -595,7 +595,7 @@
               <button type="button" class="hold-eye-btn" data-target="login-aluno-pass" aria-label="Segure para ver senha">👁</button>
             </div>
           </div>
-          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar no Tatame</button>
+          <button type="submit" class="fight-btn fight-btn-red">Entrar no Tatame</button>
           <div id="msg-login-aluno" class="status-msg"></div>
         </form>
       </div>
@@ -608,7 +608,7 @@
           </div>
           <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
             <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
-            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.9rem; font-size:0.78rem;" onclick="logoutUser()">Sair</button>
+            <button type="button" class="fight-btn fight-btn-steel" style="width:auto; padding:0.55rem 0.9rem; font-size:0.82rem;" onclick="logoutUser()">Sair</button>
           </div>
         </div>
 
@@ -666,7 +666,7 @@
               <button type="button" class="hold-eye-btn" data-target="login-adm-pass" aria-label="Segure para ver senha">👁</button>
             </div>
           </div>
-          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar como ADM Mestre</button>
+          <button type="submit" class="fight-btn fight-btn-red">Entrar como ADM Mestre</button>
           <div id="msg-login-adm" class="status-msg"></div>
         </form>
       </div>
@@ -681,7 +681,7 @@
             <span style="font-size:0.9rem;">
               Alertar ausência após: <strong style="background:#080a0f; border:1px solid var(--neon-red-bright); padding:0.35rem 0.7rem;">14 DIAS</strong>
             </span>
-            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.9rem; font-size:0.78rem;" onclick="logoutUser()">Sair</button>
+            <button type="button" class="fight-btn fight-btn-steel" style="width:auto; padding:0.55rem 0.9rem; font-size:0.82rem;" onclick="logoutUser()">Sair</button>
           </div>
         </div>
 
@@ -733,7 +733,7 @@
                   <option value="25">Dia 25</option>
                 </select>
               </div>
-              <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Cadastrar Atleta</button>
+              <button type="submit" class="fight-btn fight-btn-red">Cadastrar Atleta</button>
               <div id="msg-cadastro-atleta" class="status-msg"></div>
             </form>
           </div>
@@ -744,7 +744,7 @@
                 <strong style="font-size:1rem;">Rafael Santos</strong>
                 <div style="margin-top:4px;"><span class="badge-status st-red">Atrasado 4 dias</span></div>
               </div>
-              <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.82rem;" onclick="alert('Lembrete de mensalidade enviado para Rafael Santos.')">
+              <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.86rem;" onclick="alert('Lembrete de mensalidade enviado para Rafael Santos.')">
                 Cobrar Lembrete
               </button>
             </div>
@@ -754,7 +754,7 @@
                 <strong style="font-size:1rem;">Marcos Vinícius</strong>
                 <div style="margin-top:4px;"><span class="badge-status st-amber">16 dias sem treinar</span></div>
               </div>
-              <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.82rem;" onclick="alert('Convite de retorno ao tatame registrado para Marcos Vinícius.')">
+              <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.86rem;" onclick="alert('Convite de retorno ao tatame registrado para Marcos Vinícius.')">
                 Chamar p/ Tatame
               </button>
             </div>
@@ -802,7 +802,6 @@
       syncAuthPanels();
     }
 
-    /* BOTÃO DE SEGURAR PARA VER SENHA */
     document.querySelectorAll('.hold-eye-btn').forEach(btn => {
       const inputId = btn.getAttribute('data-target');
       const input = document.getElementById(inputId);
@@ -991,7 +990,6 @@
       btn.disabled = false;
     }
 
-    /* PROTEÇÃO CONTRA INSPEÇÃO BÁSICA (F12 / MENU DE CONTEXTO) */
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => {
       if (
