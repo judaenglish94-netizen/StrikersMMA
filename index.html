@@ -936,6 +936,24 @@
     let deferredInstallPrompt = null;
     let dialogResolver = null;
 
+    const TRAINING_SCHEDULE = {
+      segunda: { modalidade: 'MMA', horario: '19:00' },
+      quarta:  { modalidade: 'MMA', horario: '19:00' },
+      sexta:   { modalidade: 'MMA', horario: '19:00' },
+      sabado:  { modalidade: 'Geral', horario: '09:30' }
+    };
+
+    function getCurrentWeekStartIso() {
+      const now = new Date();
+      const day = now.getDay();
+      const diffToMonday = day === 0 ? -6 : 1 - day;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      const y = monday.getFullYear();
+      const m = String(monday.getMonth() + 1).padStart(2, '0');
+      const d = String(monday.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function resolveDialog(result) {
       const modal = document.getElementById('dialog-modal');
       modal.classList.remove('open');
@@ -1091,6 +1109,46 @@
         '<div class="empty-state">Nenhum atleta cadastrado ainda.</div>';
     }
 
+    function resetAttendanceGrid() {
+      document.querySelectorAll('#aluno-week-grid .checkin-cta').forEach(btn => {
+        btn.className = 'checkin-cta c-now';
+        btn.textContent = 'MARCAR PRESENÇA';
+        btn.disabled = false;
+      });
+    }
+
+    async function loadWeeklyAttendance(userId) {
+      resetAttendanceGrid();
+      if (!sbClient || !userId) return;
+
+      const weekStart = getCurrentWeekStartIso();
+      try {
+        const { data, error } = await sbClient
+          .from('presencas_semanais')
+          .select('dia_semana, status')
+          .eq('aluno_id', userId)
+          .eq('semana_inicio', weekStart);
+
+        if (error || !Array.isArray(data)) return;
+
+        const presentes = new Set(
+          data
+            .filter(row => String(row.status || '').toLowerCase() === 'presente')
+            .map(row => String(row.dia_semana || '').toLowerCase())
+        );
+
+        document.querySelectorAll('#aluno-week-grid .checkin-cta').forEach(btn => {
+          const attr = btn.getAttribute('onclick') || '';
+          const match = attr.match(/marcarPresenca\('([^']+)'/);
+          const dia = match ? match[1].toLowerCase() : '';
+          if (dia && presentes.has(dia)) {
+            btn.className = 'checkin-cta c-present';
+            btn.textContent = '✓ PRESENTE';
+          }
+        });
+      } catch (_) {}
+    }
+
     function isMasterAccount() {
       return Boolean(
         currentSession &&
@@ -1238,7 +1296,7 @@
 
     async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc) {
       if (!currentSession || !currentSession.access_token) {
-        await showArenaNotice('Sessão Expirada', 'Sua sessão do Mestre expirou. Faça login novamente.');
+        await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
         return;
       }
 
@@ -1264,7 +1322,7 @@
       } else {
         await showArenaNotice(
           'Lembrete no Portal',
-          `Lembrete registrado no acesso do aluno para ${nomeAtleta}. Este atleta ainda não possui número de WhatsApp cadastrado.`
+          `Lembrete registado no acesso do aluno para ${nomeAtleta}. Este atleta ainda não possui número de WhatsApp registado.`
         );
       }
     }
@@ -1292,7 +1350,7 @@
       if (!confirmed) return;
 
       if (!currentSession || !currentSession.access_token) {
-        await showArenaNotice('Sessão Expirada', 'Sua sessão do Mestre expirou. Faça login novamente.');
+        await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
         return;
       }
 
@@ -1381,8 +1439,11 @@
         } else {
           reminderBox.style.display = 'none';
         }
-      } else if (reminderBox) {
-        reminderBox.style.display = 'none';
+
+        loadWeeklyAttendance(currentSession.user.id);
+      } else {
+        if (reminderBox) reminderBox.style.display = 'none';
+        resetAttendanceGrid();
       }
 
       if (isMaster) {
@@ -1422,7 +1483,7 @@
       }
 
       if (isAdmMode && authEmail !== 'anderson.mma@striker.local') {
-        msgEl.textContent = 'Apenas anderson.mma pode acessar o comando do mestre.';
+        msgEl.textContent = 'Apenas anderson.mma pode aceder ao comando do mestre.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -1433,7 +1494,7 @@
         return;
       }
 
-      msgEl.textContent = 'Autenticando...';
+      msgEl.textContent = 'A autenticar...';
       msgEl.className = 'status-msg';
 
       const { data, error } = await sbClient.auth.signInWithPassword({
@@ -1460,6 +1521,7 @@
       currentProfile = null;
       resetAllFormsAndMessages();
       resetAdmDashboard();
+      resetAttendanceGrid();
       syncAuthPanels();
     }
 
@@ -1479,12 +1541,12 @@
       }
 
       if (!currentSession || !currentSession.access_token) {
-        msgEl.textContent = 'Sessão do mestre expirada. Entre novamente.';
+        msgEl.textContent = 'Sessão do mestre expirada. Inicie sessão novamente.';
         msgEl.className = 'status-msg err';
         return;
       }
 
-      msgEl.textContent = 'Cadastrando atleta via Worker...';
+      msgEl.textContent = 'A registar atleta via Worker...';
       msgEl.className = 'status-msg';
 
       try {
@@ -1506,13 +1568,13 @@
 
         const payload = await res.json().catch(() => ({}));
         if (!res.ok) {
-          msgEl.textContent = payload.error || 'Falha ao cadastrar atleta no Worker.';
+          msgEl.textContent = payload.error || 'Falha ao registar atleta no Worker.';
           msgEl.className = 'status-msg err';
           return;
         }
 
         document.getElementById('form-cadastrar-atleta').reset();
-        msgEl.textContent = `Atleta ${usuarioMma} cadastrado com sucesso!`;
+        msgEl.textContent = `Atleta ${usuarioMma} registado com sucesso!`;
         msgEl.className = 'status-msg ok';
         await loadAdmAthletes();
       } catch (_) {
@@ -1522,6 +1584,10 @@
     }
 
     async function marcarPresenca(dia, btn) {
+      const normalizedDay = String(dia || '').toLowerCase();
+      const sched = TRAINING_SCHEDULE[normalizedDay] || { modalidade: 'MMA', horario: '19:00' };
+      const weekStart = getCurrentWeekStartIso();
+
       if (!sbClient || !currentSession || !currentSession.user) {
         btn.className = 'checkin-cta c-present';
         btn.textContent = '✓ PRESENTE';
@@ -1530,16 +1596,28 @@
 
       btn.disabled = true;
       try {
-        await sbClient.from('presencas_semanais').upsert({
-          user_id: currentSession.user.id,
-          dia_semana: dia,
-          status: 'presente',
-          atualizado_em: new Date().toISOString()
-        }, { onConflict: 'user_id,dia_semana' });
-      } catch (_) {}
-      btn.className = 'checkin-cta c-present';
-      btn.textContent = '✓ PRESENTE';
-      btn.disabled = false;
+        const { error } = await sbClient
+          .from('presencas_semanais')
+          .upsert({
+            aluno_id: currentSession.user.id,
+            semana_inicio: weekStart,
+            dia_semana: normalizedDay,
+            modalidade: sched.modalidade,
+            horario: sched.horario,
+            status: 'presente'
+          }, { onConflict: 'aluno_id,semana_inicio,dia_semana' });
+
+        if (error) {
+          await showArenaNotice('Erro ao Gravar Presença', error.message || 'Não foi possível registar a presença na base de dados.');
+          btn.disabled = false;
+          return;
+        }
+
+        await loadWeeklyAttendance(currentSession.user.id);
+      } catch (_) {
+        await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Supabase para registar a presença.');
+        btn.disabled = false;
+      }
     }
 
     document.addEventListener('contextmenu', e => e.preventDefault());
@@ -1555,6 +1633,7 @@
 
     resetAllFormsAndMessages();
     resetAdmDashboard();
+    resetAttendanceGrid();
 
     if (sbClient) {
       sbClient.auth.getSession().then(({ data }) => {
@@ -1574,6 +1653,7 @@
           currentProfile = null;
           resetAllFormsAndMessages();
           resetAdmDashboard();
+          resetAttendanceGrid();
           syncAuthPanels();
         }
       });
