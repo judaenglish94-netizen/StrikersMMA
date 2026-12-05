@@ -1,0 +1,21 @@
+{
+  "name": "STRIKER MMA",
+  "short_name": "Striker MMA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06070a",
+  "theme_color": "#06070a",
+  "icons": [
+    {
+      "src": "strikerslogo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "strikerslogo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
