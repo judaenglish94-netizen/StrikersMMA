@@ -659,10 +659,10 @@
 
       <div class="quick-actions-wrap">
         <div class="cta-grid">
-          <button class="fight-btn fight-btn-red" onclick="switchView('aluno', document.querySelector('.tab-btn[data-view=\"aluno\"]'))">
+          <button id="btn-acessar-sistema" type="button" class="fight-btn fight-btn-red" onclick="goToLoginSection()">
             Acessar Sistema
           </button>
-          <button id="btn-baixar-app" class="fight-btn fight-btn-steel" onclick="handleInstallClick()">
+          <button id="btn-baixar-app" type="button" class="fight-btn fight-btn-steel" onclick="handleInstallClick()">
             Baixar App
           </button>
         </div>
@@ -1414,6 +1414,20 @@
         await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Worker para excluir o atleta.');
         btn.disabled = false;
         btn.textContent = originalText;
+      }
+    }
+
+    function goToLoginSection() {
+      const alunoBtn = document.querySelector('.tab-btn[data-view="aluno"]');
+      switchView('aluno', alunoBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const isLogged = Boolean(currentSession && currentSession.user);
+      if (!isLogged) {
+        const userInput = document.getElementById('login-aluno-user');
+        if (userInput) {
+          setTimeout(() => userInput.focus({ preventScroll: true }), 120);
+        }
       }
     }
 
