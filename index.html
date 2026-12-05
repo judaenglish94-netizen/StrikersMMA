@@ -1117,16 +1117,49 @@
       });
     }
 
+    async function resolveAlunoAcademiaId(user) {
+      if (!sbClient || !user) return null;
+
+      const { data: byId } = await sbClient
+        .from('alunos_academia')
+        .select('id')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (byId && byId.id) return byId.id;
+
+      const { data: byPerfil } = await sbClient
+        .from('alunos_academia')
+        .select('id')
+        .eq('perfil_id', user.id)
+        .maybeSingle();
+
+      if (byPerfil && byPerfil.id) return byPerfil.id;
+
+      const { data: inserted, error: insertErr } = await sbClient
+        .from('alunos_academia')
+        .upsert({ id: user.id, perfil_id: user.id }, { onConflict: 'id', ignoreDuplicates: true })
+        .select('id')
+        .maybeSingle();
+
+      if (!insertErr && inserted && inserted.id) return inserted.id;
+      return user.id;
+    }
+
     async function loadWeeklyAttendance(userId) {
       resetAttendanceGrid();
       if (!sbClient || !userId) return;
 
       const weekStart = getCurrentWeekStartIso();
       try {
+        const alunoId = currentSession && currentSession.user
+          ? await resolveAlunoAcademiaId(currentSession.user)
+          : userId;
+
         const { data, error } = await sbClient
           .from('presencas_semanais')
           .select('dia_semana, status')
-          .eq('aluno_id', userId)
+          .eq('aluno_id', alunoId)
           .eq('semana_inicio', weekStart);
 
         if (error || !Array.isArray(data)) return;
@@ -1596,10 +1629,12 @@
 
       btn.disabled = true;
       try {
+        const alunoId = await resolveAlunoAcademiaId(currentSession.user);
+
         const { error } = await sbClient
           .from('presencas_semanais')
           .upsert({
-            aluno_id: currentSession.user.id,
+            aluno_id: alunoId,
             semana_inicio: weekStart,
             dia_semana: normalizedDay,
             modalidade: sched.modalidade,
