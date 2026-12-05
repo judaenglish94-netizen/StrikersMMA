@@ -525,6 +525,16 @@
     .adm-list {
       display: grid;
       gap: 0.75rem;
+      align-content: start;
+    }
+
+    .empty-state {
+      background: var(--surface-card);
+      border: 1px dashed var(--steel-border);
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
     .fighter-row {
@@ -665,15 +675,15 @@
         <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
           Entre com seu usuário no formato <strong>nome.mma</strong> (ex.: <code>carlos.mma</code>).
         </p>
-        <form id="form-login-aluno" onsubmit="handleLogin(event, 'aluno')">
+        <form id="form-login-aluno" autocomplete="off" onsubmit="handleLogin(event, 'aluno')">
           <div class="field-group">
             <label class="field-label" for="login-aluno-user">Usuário MMA</label>
-            <input id="login-aluno-user" class="field-input" type="text" placeholder="ex: carlos.mma" required autocomplete="username" />
+            <input id="login-aluno-user" class="field-input" type="text" placeholder="ex: carlos.mma" required autocomplete="off" />
           </div>
           <div class="field-group">
             <label class="field-label" for="login-aluno-pass">Senha (segure o olho para ver)</label>
             <div class="pass-wrap">
-              <input id="login-aluno-pass" class="field-input" type="password" placeholder="Digite sua senha" required autocomplete="current-password" />
+              <input id="login-aluno-pass" class="field-input" type="password" placeholder="Digite sua senha" required autocomplete="new-password" />
               <button type="button" class="hold-eye-btn" data-target="login-aluno-pass" aria-label="Segure para ver senha">👁</button>
             </div>
           </div>
@@ -704,17 +714,17 @@
             <div class="round-card">
               <div class="display-font" style="font-size:1.02rem;">SEGUNDA</div>
               <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-              <button class="checkin-cta c-present" onclick="marcarPresenca('segunda', this)">✓ PRESENTE</button>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('segunda', this)">MARCAR PRESENÇA</button>
             </div>
 
             <div class="round-card">
               <div class="display-font" style="font-size:1.02rem;">QUARTA</div>
               <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-              <button class="checkin-cta c-absent" onclick="marcarPresenca('quarta', this)">✕ FALTA</button>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('quarta', this)">MARCAR PRESENÇA</button>
             </div>
 
-            <div class="round-card today-fight">
-              <div class="display-font" style="font-size:1.02rem; color:#fda4af;">SEXTA (HOJE)</div>
+            <div class="round-card">
+              <div class="display-font" style="font-size:1.02rem;">SEXTA</div>
               <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
               <button class="checkin-cta c-now" onclick="marcarPresenca('sexta', this)">MARCAR PRESENÇA</button>
             </div>
@@ -722,7 +732,7 @@
             <div class="round-card">
               <div class="display-font" style="font-size:1.02rem;">SÁBADO</div>
               <div style="font-size:0.8rem; color:var(--text-muted);">09:30 &bull; Geral</div>
-              <button class="checkin-cta c-locked" onclick="marcarPresenca('sabado', this)">MARCAR PRESENÇA</button>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('sabado', this)">MARCAR PRESENÇA</button>
             </div>
           </div>
         </div>
@@ -736,15 +746,15 @@
         <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
           Acesso restrito ao Mestre Anderson (<code>anderson.mma</code>).
         </p>
-        <form id="form-login-adm" onsubmit="handleLogin(event, 'adm')">
+        <form id="form-login-adm" autocomplete="off" onsubmit="handleLogin(event, 'adm')">
           <div class="field-group">
             <label class="field-label" for="login-adm-user">Usuário do Mestre</label>
-            <input id="login-adm-user" class="field-input" type="text" value="anderson.mma" required autocomplete="username" />
+            <input id="login-adm-user" class="field-input" type="text" placeholder="ex: anderson.mma" required autocomplete="off" />
           </div>
           <div class="field-group">
             <label class="field-label" for="login-adm-pass">Senha (segure o olho para ver)</label>
             <div class="pass-wrap">
-              <input id="login-adm-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="current-password" />
+              <input id="login-adm-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="new-password" />
               <button type="button" class="hold-eye-btn" data-target="login-adm-pass" aria-label="Segure para ver senha">👁</button>
             </div>
           </div>
@@ -769,19 +779,19 @@
 
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div id="kpi-ativos" class="kpi-num">42</div>
+            <div id="kpi-ativos" class="kpi-num">0</div>
             <div style="font-size:0.82rem; color:var(--text-muted);">Ativos no Tatame</div>
           </div>
           <div class="kpi-box" style="border-bottom-color:#f59e0b;">
-            <div id="kpi-vencendo" class="kpi-num" style="color:#fcd34d;">5</div>
+            <div id="kpi-vencendo" class="kpi-num" style="color:#fcd34d;">0</div>
             <div style="font-size:0.82rem; color:var(--text-muted);">Vencendo em 3 dias</div>
           </div>
           <div class="kpi-box" style="border-bottom-color:var(--neon-red-bright);">
-            <div id="kpi-atraso" class="kpi-num" style="color:#fda4af;">3</div>
+            <div id="kpi-atraso" class="kpi-num" style="color:#fda4af;">0</div>
             <div style="font-size:0.82rem; color:var(--text-muted);">Em Atraso</div>
           </div>
           <div class="kpi-box" style="border-bottom-color:#38bdf8;">
-            <div id="kpi-sumidos" class="kpi-num" style="color:#7dd3fc;">4</div>
+            <div id="kpi-sumidos" class="kpi-num" style="color:#7dd3fc;">0</div>
             <div style="font-size:0.82rem; color:var(--text-muted);">Sumidos (+14d)</div>
           </div>
         </div>
@@ -789,19 +799,19 @@
         <div class="adm-grid-2">
           <div class="arena-card">
             <h3>Cadastrar Novo Atleta</h3>
-            <form id="form-cadastrar-atleta" onsubmit="handleCreateAthlete(event)">
+            <form id="form-cadastrar-atleta" autocomplete="off" onsubmit="handleCreateAthlete(event)">
               <div class="field-group">
                 <label class="field-label" for="cad-nome">Nome Completo</label>
-                <input id="cad-nome" class="field-input" type="text" placeholder="Ex: Lucas Rocha" required />
+                <input id="cad-nome" class="field-input" type="text" placeholder="Ex: Lucas Rocha" required autocomplete="off" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="cad-user">Usuário MMA (nome.mma)</label>
-                <input id="cad-user" class="field-input" type="text" placeholder="Ex: lucas.mma" required />
+                <input id="cad-user" class="field-input" type="text" placeholder="Ex: lucas.mma" required autocomplete="off" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="cad-pass">Senha Inicial (segure o olho para ver)</label>
                 <div class="pass-wrap">
-                  <input id="cad-pass" class="field-input" type="password" placeholder="Defina a senha inicial" required />
+                  <input id="cad-pass" class="field-input" type="password" placeholder="Defina a senha inicial" required autocomplete="new-password" />
                   <button type="button" class="hold-eye-btn" data-target="cad-pass" aria-label="Segure para ver senha">👁</button>
                 </div>
               </div>
@@ -821,25 +831,7 @@
           </div>
 
           <div class="adm-list" id="adm-lista-atletas">
-            <div class="fighter-row">
-              <div>
-                <strong style="font-size:1rem;">Rafael Santos</strong>
-                <div style="margin-top:4px;"><span class="badge-status st-red">Atrasado 4 dias</span></div>
-              </div>
-              <button class="fight-btn fight-btn-red" style="padding:0.65rem 1rem; font-size:0.92rem;" onclick="alert('Lembrete de mensalidade enviado para Rafael Santos.')">
-                Cobrar Lembrete
-              </button>
-            </div>
-
-            <div class="fighter-row">
-              <div>
-                <strong style="font-size:1rem;">Marcos Vinícius</strong>
-                <div style="margin-top:4px;"><span class="badge-status st-amber">16 dias sem treinar</span></div>
-              </div>
-              <button class="fight-btn fight-btn-steel" style="padding:0.65rem 1rem; font-size:0.92rem;" onclick="alert('Convite de retorno ao tatame registrado para Marcos Vinícius.')">
-                Chamar p/ Tatame
-              </button>
-            </div>
+            <div class="empty-state">Nenhum atleta cadastrado ainda.</div>
           </div>
         </div>
       </div>
@@ -941,6 +933,163 @@
       return clean.endsWith('.mma') ? clean : `${clean}.mma`;
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function resetAllFormsAndMessages() {
+      ['form-login-aluno', 'form-login-adm', 'form-cadastrar-atleta'].forEach(formId => {
+        const form = document.getElementById(formId);
+        if (form) form.reset();
+      });
+
+      ['login-aluno-user', 'login-aluno-pass', 'login-adm-user', 'login-adm-pass', 'cad-nome', 'cad-user', 'cad-pass'].forEach(inputId => {
+        const inp = document.getElementById(inputId);
+        if (inp) {
+          inp.value = '';
+          if (inp.id.includes('pass')) inp.type = 'password';
+        }
+      });
+
+      ['msg-login-aluno', 'msg-login-adm', 'msg-cadastro-atleta'].forEach(msgId => {
+        const msg = document.getElementById(msgId);
+        if (msg) {
+          msg.textContent = '';
+          msg.className = 'status-msg';
+        }
+      });
+    }
+
+    function resetAdmDashboard() {
+      document.getElementById('kpi-ativos').textContent = '0';
+      document.getElementById('kpi-vencendo').textContent = '0';
+      document.getElementById('kpi-atraso').textContent = '0';
+      document.getElementById('kpi-sumidos').textContent = '0';
+      document.getElementById('adm-lista-atletas').innerHTML =
+        '<div class="empty-state">Nenhum atleta cadastrado ainda.</div>';
+    }
+
+    function isMasterAccount() {
+      return Boolean(
+        currentSession &&
+        currentSession.user &&
+        (
+          currentSession.user.email === 'anderson.mma@striker.local' ||
+          (currentProfile && (currentProfile.role === 'admin' || currentProfile.role === 'mestre'))
+        )
+      );
+    }
+
+    function diasAteProximoVencimento(diaVencimento) {
+      const dia = Number(diaVencimento || 15);
+      const hoje = new Date();
+      const baseHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+      let venc = new Date(hoje.getFullYear(), hoje.getMonth(), dia);
+      if (venc < baseHoje) {
+        venc = new Date(hoje.getFullYear(), hoje.getMonth() + 1, dia);
+      }
+      return Math.round((venc - baseHoje) / 86400000);
+    }
+
+    async function loadAdmAthletes() {
+      if (!sbClient || !isMasterAccount()) {
+        resetAdmDashboard();
+        return;
+      }
+
+      try {
+        const { data, error } = await sbClient
+          .from('perfis')
+          .select('*')
+          .neq('usuario_mma', 'anderson.mma')
+          .order('nome_completo', { ascending: true });
+
+        if (error || !Array.isArray(data) || data.length === 0) {
+          resetAdmDashboard();
+          return;
+        }
+
+        const atletas = data.filter(item => item.role !== 'admin' && item.role !== 'mestre');
+        if (atletas.length === 0) {
+          resetAdmDashboard();
+          return;
+        }
+
+        let ativos = 0;
+        let vencendo = 0;
+        let atraso = 0;
+        let sumidos = 0;
+
+        const hojeMs = Date.now();
+
+        atletas.forEach(atleta => {
+          const statusPlano = String(atleta.status_plano || 'ativo').toLowerCase();
+          const diasFaltando = diasAteProximoVencimento(atleta.dia_vencimento);
+
+          if (statusPlano === 'atrasado') {
+            atraso += 1;
+          } else {
+            ativos += 1;
+            if (diasFaltando >= 0 && diasFaltando <= 3) {
+              vencendo += 1;
+            }
+          }
+
+          if (atleta.ultimo_treino) {
+            const diasSemTreinar = Math.floor((hojeMs - new Date(atleta.ultimo_treino).getTime()) / 86400000);
+            if (diasSemTreinar >= 14) {
+              sumidos += 1;
+            }
+          }
+        });
+
+        document.getElementById('kpi-ativos').textContent = String(ativos);
+        document.getElementById('kpi-vencendo').textContent = String(vencendo);
+        document.getElementById('kpi-atraso').textContent = String(atraso);
+        document.getElementById('kpi-sumidos').textContent = String(sumidos);
+
+        const listaEl = document.getElementById('adm-lista-atletas');
+        listaEl.innerHTML = atletas.map(atleta => {
+          const nomeSeguro = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
+          const usuarioSeguro = escapeHtml(atleta.usuario_mma || '');
+          const diaVenc = String(atleta.dia_vencimento || 15).padStart(2, '0');
+          const statusPlano = String(atleta.status_plano || 'ativo').toLowerCase();
+          const diasFaltando = diasAteProximoVencimento(atleta.dia_vencimento);
+
+          let badgeClass = 'st-green';
+          let badgeText = `Ativo • Venc. dia ${diaVenc}`;
+
+          if (statusPlano === 'atrasado') {
+            badgeClass = 'st-red';
+            badgeText = `Em atraso • Venc. dia ${diaVenc}`;
+          } else if (diasFaltando >= 0 && diasFaltando <= 3) {
+            badgeClass = 'st-amber';
+            badgeText = diasFaltando === 0 ? 'Vence hoje' : `Vence em ${diasFaltando}d (dia ${diaVenc})`;
+          }
+
+          return `
+            <div class="fighter-row">
+              <div>
+                <strong style="font-size:1rem;">${nomeSeguro}</strong>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro}</div>
+                <div style="margin-top:6px;"><span class="badge-status ${badgeClass}">${badgeText}</span></div>
+              </div>
+              <button type="button" class="fight-btn fight-btn-steel" style="padding:0.6rem 0.95rem; font-size:0.86rem;" onclick="alert('Lembrete registrado para ${nomeSeguro}.')">
+                Enviar Lembrete
+              </button>
+            </div>
+          `;
+        }).join('');
+      } catch (_) {
+        resetAdmDashboard();
+      }
+    }
+
     function switchView(viewId, btn) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -974,10 +1123,7 @@
 
     function syncAuthPanels() {
       const isLogged = Boolean(currentSession && currentSession.user);
-      const isMaster = isLogged && (
-        currentSession.user.email === 'anderson.mma@striker.local' ||
-        (currentProfile && (currentProfile.role === 'admin' || currentProfile.role === 'mestre'))
-      );
+      const isMaster = isMasterAccount();
 
       document.getElementById('aluno-login-panel').style.display = isLogged ? 'none' : 'block';
       document.getElementById('aluno-area-logada').style.display = isLogged ? 'block' : 'none';
@@ -989,6 +1135,12 @@
         const handle = (currentSession.user.email || '').replace('@striker.local', '');
         const nomeExibicao = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
         document.getElementById('aluno-nome-display').textContent = nomeExibicao;
+      }
+
+      if (isMaster) {
+        loadAdmAthletes();
+      } else {
+        resetAdmDashboard();
       }
     }
 
@@ -1048,8 +1200,7 @@
       }
 
       currentSession = data.session;
-      msgEl.textContent = 'Acesso liberado!';
-      msgEl.className = 'status-msg ok';
+      resetAllFormsAndMessages();
       await loadUserProfile(data.user);
     }
 
@@ -1059,6 +1210,8 @@
       }
       currentSession = null;
       currentProfile = null;
+      resetAllFormsAndMessages();
+      resetAdmDashboard();
       syncAuthPanels();
     }
 
@@ -1108,9 +1261,10 @@
           return;
         }
 
+        document.getElementById('form-cadastrar-atleta').reset();
         msgEl.textContent = `Atleta ${usuarioMma} cadastrado com sucesso!`;
         msgEl.className = 'status-msg ok';
-        document.getElementById('form-cadastrar-atleta').reset();
+        await loadAdmAthletes();
       } catch (_) {
         msgEl.textContent = 'Erro de rede ao comunicar com o Worker.';
         msgEl.className = 'status-msg err';
@@ -1149,6 +1303,9 @@
       }
     });
 
+    resetAllFormsAndMessages();
+    resetAdmDashboard();
+
     if (sbClient) {
       sbClient.auth.getSession().then(({ data }) => {
         currentSession = data.session || null;
@@ -1165,6 +1322,8 @@
           loadUserProfile(currentSession.user);
         } else {
           currentProfile = null;
+          resetAllFormsAndMessages();
+          resetAdmDashboard();
           syncAuthPanels();
         }
       });
