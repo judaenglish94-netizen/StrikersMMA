@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>STRIKER MMA | Anderson "Astro da Maldade"</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap');
+
+    :root {
+      --bg-arena: #06070a;
+      --surface-dark: rgba(13, 16, 22, 0.94);
+      --surface-card: rgba(17, 21, 29, 0.96);
+      --steel-light: #e2e8f0;
+      --steel-border: #2f3746;
+      --neon-red: #e11d38;
+      --neon-red-bright: #ff2e4c;
+      --neon-red-deep: #9f0d22;
+      --neon-red-glow: rgba(255, 46, 76, 0.32);
+      --fire-amber: #f59e0b;
+      --neon-green: #22c55e;
+      --text-main: #f1f5f9;
+      --text-muted: #9aa6b8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-arena);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(ellipse 75% 46% at 50% 0%, rgba(225, 29, 56, 0.2) 0%, rgba(159, 13, 34, 0.08) 45%, rgba(6, 7, 10, 0.96) 85%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.85) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='wire1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.24'/%3E%3Cstop offset='50%25' stop-color='%2394a3b8' stop-opacity='0.12'/%3E%3Cstop offset='100%25' stop-color='%231e293b' stop-opacity='0.18'/%3E%3C/linearGradient%3E%3ClinearGradient id='wire2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e2e8f0' stop-opacity='0.2'/%3E%3Cstop offset='50%25' stop-color='%2364748b' stop-opacity='0.1'/%3E%3Cstop offset='100%25' stop-color='%230f172a' stop-opacity='0.16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 32 L16 14 L32 32 L48 14 L64 32 M0 64 L16 46 L32 64 L48 46 L64 64' stroke='%23000000' stroke-opacity='0.75' stroke-width='3.2' transform='translate(1,2)'/%3E%3Cpath d='M0 0 L16 18 L32 0 L48 18 L64 0 M0 32 L16 50 L32 32 L48 50 L64 32' stroke='%23000000' stroke-opacity='0.75' stroke-width='3.2' transform='translate(1,2)'/%3E%3Cpath d='M-2 34 L16 14 L32 32 L48 14 L66 34 M-2 66 L16 46 L32 64 L48 46 L66 66' stroke='url(%23wire1)' stroke-width='1.9'/%3E%3Cpath d='M-2 -2 L16 18 L32 0 L48 18 L66 -2 M-2 30 L16 50 L32 32 L48 50 L66 30' stroke='url(%23wire2)' stroke-width='1.9'/%3E%3Cpath d='M13 15 L19 17 M45 15 L51 17 M13 47 L19 49 M45 47 L51 49' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    .display-font {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 7, 10, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-octo {
+      width: 64px;
+      height: 64px;
+      background: #090b0f;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      clip-path: polygon(22% 0%, 78% 0%, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0% 78%, 0% 22%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(255, 46, 76, 0.24);
+    }
+
+    .logo-octo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.14);
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      line-height: 1.1;
+      color: #ffffff;
+      letter-spacing: 0.09em;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ff6b7e;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .view-switcher {
+      display: flex;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: rgba(18, 22, 30, 0.96);
+      border: 1px solid var(--steel-border);
+      color: #f1f5f9;
+      padding: 0.62rem 0.75rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
+      border-color: rgba(255, 160, 173, 0.8);
+      color: #ffffff;
+      box-shadow: 0 0 16px var(--neon-red-glow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: #cbd5e1;
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.35rem 1.25rem 2.8rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: slamIn 0.24s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes slamIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .champion-stage {
+      position: relative;
+      max-width: 490px;
+      margin: 0 auto 1.5rem;
+      padding: 0.45rem;
+      background: linear-gradient(180deg, rgba(255, 46, 76, 0.22) 0%, rgba(22, 27, 37, 0.9) 50%, rgba(12, 15, 21, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(225, 29, 56, 0.16);
+    }
+
+    .champion-stage img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: 50% 22%;
+      background-color: #07080b;
+      clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+      filter: contrast(1.03) saturate(0.98);
+    }
+
+    .fight-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.88rem 1.4rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      line-height: 1.15;
+      cursor: pointer;
+      border: none;
+      clip-path: polygon(13px 0%, 100% 0%, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0% 100%, 0% 13px);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .fight-btn:active {
+      transform: scale(0.98);
+    }
+
+    .fight-btn-red {
+      background: linear-gradient(180deg, #991126 0%, #520813 55%, #2a040a 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+      border: 1.5px solid #ff4761;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 180, 190, 0.32),
+        inset 0 0 14px rgba(255, 46, 76, 0.3),
+        0 0 18px rgba(255, 46, 76, 0.3),
+        0 10px 22px rgba(0, 0, 0, 0.82);
+    }
+
+    .fight-btn-red:hover {
+      filter: brightness(1.09);
+    }
+
+    .fight-btn-steel {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 58%, #cbd5e1 100%);
+      color: #090c10;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12), 0 10px 20px rgba(0, 0, 0, 0.68);
+    }
+
+    .fight-btn-steel:hover {
+      filter: brightness(1.04);
+    }
+
+    .fight-btn-dark {
+      background: linear-gradient(180deg, #1b2230 0%, #0f131c 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .fight-btn-dark:hover {
+      border-color: var(--neon-red-bright);
+    }
+
+    .quick-actions-wrap {
+      margin-bottom: 1.35rem;
+    }
+
+    .cta-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.95rem;
+    }
+
+    .vitrine-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .v-stat-pill {
+      background: linear-gradient(180deg, rgba(20, 25, 34, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 2px solid var(--neon-red-bright);
+      padding: 0.85rem 1rem;
+      text-align: center;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px);
+    }
+
+    .v-stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .v-stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-2-vitrine {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .arena-card {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.97) 100%);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-left: 3px solid var(--neon-red-bright);
+      padding: 1.35rem 1.4rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
+    }
+
+    .arena-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+      color: #ffffff;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .day-pill {
+      background: #0c1017;
+      border: 1px solid var(--steel-border);
+      color: #cbd5e1;
+      padding: 0.38rem 0.72rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      transition: all 0.18s ease;
+    }
+
+    .day-pill.active {
+      background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
+      border-color: rgba(255, 160, 173, 0.85);
+      color: #ffffff;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.48rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+      gap: 0.75rem;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .mod-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.52rem;
+      background: rgba(255, 46, 76, 0.14);
+      border: 1px solid rgba(255, 71, 97, 0.4);
+      color: #fda4af;
+    }
+
+    .modality-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .modality-item {
+      background: rgba(10, 13, 19, 0.92);
+      border: 1px solid var(--steel-border);
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modality-item strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .modality-item span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ff6b7e;
+      white-space: nowrap;
+    }
+
+    .price-tier {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.62rem 0.75rem;
+      background: rgba(10, 13, 19, 0.92);
+      border: 1px solid var(--steel-border);
+      margin-bottom: 0.55rem;
+    }
+
+    .price-tier:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .price-tier.featured {
+      border-color: rgba(255, 71, 97, 0.65);
+      background: rgba(225, 29, 56, 0.1);
+    }
+
+    .price-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 780px) {
+      .cta-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+      .grid-2-vitrine {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-wrap {
+        padding: 0.65rem 0.9rem;
+        gap: 0.75rem;
+      }
+      .logo-octo {
+        width: 58px;
+        height: 58px;
+      }
+      .brand-title {
+        font-size: 1.34rem;
+      }
+      .view-switcher {
+        max-width: 100%;
+      }
+      main {
+        padding: 0.9rem 0.9rem 2.2rem;
+      }
+      .champion-stage {
+        max-width: 360px;
+        margin-bottom: 1.4rem;
+      }
+      .champion-stage img {
+        aspect-ratio: 1 / 1;
+        max-height: 330px;
+        object-position: 50% 20%;
+      }
+      .vitrine-stats-bar {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+      .modality-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auth-box {
+      max-width: 450px;
+      margin: 0 auto 1.4rem;
+      background: var(--surface-dark);
+      border: 1px solid var(--steel-border);
+      border-top: 3px solid var(--neon-red-bright);
+      padding: 1.4rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+
+    .field-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 0.74rem 0.85rem;
+      background: #090c11;
+      border: 1px solid var(--steel-border);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--neon-red-bright);
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap .field-input {
+      padding-right: 2.85rem;
+    }
+
+    .hold-eye-btn {
+      position: absolute;
+      right: 0.45rem;
+      background: #171c26;
+      border: 1px solid var(--steel-border);
+      color: #e2e8f0;
+      width: 2.15rem;
+      height: 2.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.95rem;
+    }
+
+    .hold-eye-btn:active {
+      background: var(--neon-red);
+      color: #ffffff;
+    }
+
+    .status-msg {
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      min-height: 1.2rem;
+      color: #93c5fd;
+    }
+
+    .status-msg.err { color: #fda4af; }
+    .status-msg.ok  { color: #86efac; }
+
+    .athlete-banner {
+      background: var(--surface-dark);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--steel-border);
+      border-left: 4px solid var(--neon-green);
+      padding: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .reminder-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .badge-status {
+      padding: 0.4rem 0.85rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .st-green { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #22c55e; }
+    .st-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid #f59e0b; }
+    .st-red   { background: rgba(255, 46, 76, 0.2); color: #fda4af; border: 1px solid var(--neon-red-bright); }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    .round-card {
+      background: #0e1219;
+      border: 1px solid var(--steel-border);
+      padding: 1rem 0.85rem;
+      text-align: center;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    }
+
+    .checkin-cta {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.68rem 0.5rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .c-present { background: #16a34a; color: #fff; }
+    .c-now     { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); color: #fff; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .kpi-box {
+      background: var(--surface-card);
+      border: 1px solid var(--steel-border);
+      border-bottom: 3px solid #e2e8f0;
+      padding: 1rem;
+    }
+
+    .kpi-num {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .adm-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .adm-list {
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+    }
+
+    .empty-state {
+      background: var(--surface-card);
+      border: 1px dashed var(--steel-border);
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .fighter-row {
+      background: var(--surface-card);
+      border: 1px solid var(--steel-border);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 4, 7, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, #161b26 0%, #0b0e14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid var(--neon-red-bright);
+      padding: 1.35rem;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .dialog-msg {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .guide-step {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--neon-red-bright);
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .guide-step strong {
+      display: block;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 1.2rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(6, 7, 10, 0.92);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo-octo">
+          <img src="strikerslogo.png" alt="Logo Striker MMA" />
+        </div>
+        <div>
+          <div class="brand-title display-font">STRIKER MMA</div>
+          <div class="brand-sub">Astro da Maldade &bull; Campeão de MMA</div>
+        </div>
+      </div>
+
+      <div class="view-switcher">
+        <button class="tab-btn active" data-view="vitrine" onclick="switchView('vitrine', this)">Vitrine</button>
+        <button class="tab-btn" data-view="aluno" onclick="switchView('aluno', this)">Aluno</button>
+        <button class="tab-btn" data-view="adm" onclick="switchView('adm', this)">ADM Mestre</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. VITRINE -->
+    <section id="view-vitrine" class="view-section active">
+      <div class="champion-stage">
+        <img src="fotoastro.png" alt='Mestre Anderson "Astro da Maldade" - Campeão de MMA' />
+      </div>
+
+      <div class="quick-actions-wrap">
+        <div class="cta-grid-3">
+          <button id="btn-acessar-sistema" type="button" class="fight-btn fight-btn-red" onclick="goToLoginSection()">
+            Acessar Sistema
+          </button>
+          <button id="btn-aula-experimental" type="button" class="fight-btn fight-btn-steel" onclick="openTrialModal()">
+            Aula Experimental Grátis
+          </button>
+          <button id="btn-baixar-app" type="button" class="fight-btn fight-btn-dark" onclick="handleInstallClick()">
+            Baixar App
+          </button>
+        </div>
+      </div>
+
+      <div class="vitrine-stats-bar">
+        <div class="v-stat-pill">
+          <div class="v-stat-num">37 AULAS</div>
+          <div class="v-stat-label">Por semana &bull; Manhã, tarde e noite</div>
+        </div>
+        <div class="v-stat-pill">
+          <div class="v-stat-num">SEG A SÁB</div>
+          <div class="v-stat-label">5 modalidades no tatame</div>
+        </div>
+        <div class="v-stat-pill">
+          <div class="v-stat-num">GRÁTIS</div>
+          <div class="v-stat-label">1ª aula experimental agendada</div>
+        </div>
+      </div>
+
+      <div class="grid-2-vitrine">
+        <div class="arena-card">
+          <h3>Grade de Horários</h3>
+          <div class="day-tabs" id="vitrine-day-tabs">
+            <button type="button" class="day-pill active" data-day="seg" onclick="selectVitrineDay('seg', this)">SEG</button>
+            <button type="button" class="day-pill" data-day="ter" onclick="selectVitrineDay('ter', this)">TER</button>
+            <button type="button" class="day-pill" data-day="qua" onclick="selectVitrineDay('qua', this)">QUA</button>
+            <button type="button" class="day-pill" data-day="qui" onclick="selectVitrineDay('qui', this)">QUI</button>
+            <button type="button" class="day-pill" data-day="sex" onclick="selectVitrineDay('sex', this)">SEX</button>
+            <button type="button" class="day-pill" data-day="sab" onclick="selectVitrineDay('sab', this)">SÁB</button>
+          </div>
+          <div id="vitrine-schedule-list"></div>
+        </div>
+
+        <div class="arena-card">
+          <h3>Modalidades na Semana</h3>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:0.8rem;">
+            Total de <strong style="color:#fff;">37 treinos semanais</strong> distribuídos entre trocação, queda e chão:
+          </p>
+          <div class="modality-grid">
+            <div class="modality-item">
+              <strong>Muay Thai</strong>
+              <span>17 aulas/sem</span>
+            </div>
+            <div class="modality-item">
+              <strong>MMA</strong>
+              <span>12 aulas/sem</span>
+            </div>
+            <div class="modality-item">
+              <strong>Boxe</strong>
+              <span>3 aulas/sem</span>
+            </div>
+            <div class="modality-item">
+              <strong>Kickboxing</strong>
+              <span>3 aulas/sem</span>
+            </div>
+            <div class="modality-item" style="grid-column: 1 / -1;">
+              <strong>Jiu-Jitsu</strong>
+              <span>2 aulas/sem</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="arena-card">
+          <h3>Planos Mensais</h3>
+          <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:0.75rem;">
+            Escolha quantas modalidades deseja treinar no mês:
+          </p>
+          <div class="price-tier">
+            <span style="font-size:0.9rem; font-weight:600;">1 Modalidade</span>
+            <span class="price-val">R$ 140<small style="font-size:0.72rem; color:var(--text-muted);">/mês</small></span>
+          </div>
+          <div class="price-tier">
+            <span style="font-size:0.9rem; font-weight:600;">2 Modalidades</span>
+            <span class="price-val">R$ 120<small style="font-size:0.72rem; color:var(--text-muted);">/mês</small></span>
+          </div>
+          <div class="price-tier featured">
+            <span style="font-size:0.9rem; font-weight:700; color:#fff;">3 Modalidades</span>
+            <span class="price-val" style="color:#ff6b7e;">R$ 110<small style="font-size:0.72rem; color:#fda4af;">/mês</small></span>
+          </div>
+        </div>
+
+        <div class="arena-card">
+          <h3>Localização</h3>
+          <p style="color:#ffffff; font-weight:700; font-size:0.95rem; margin-bottom:0.35rem;">
+            Av. Gov. Paulo Barreto, 878
+          </p>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.95rem;">
+            Farolândia &bull; Aracaju - SE
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Av.+Gov.+Paulo+Barreto,+878,+Farol%C3%A2ndia,+Aracaju+-+SE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fight-btn fight-btn-steel"
+            style="width:100%; padding:0.65rem 1rem; font-size:0.88rem;"
+          >
+            Abrir no Mapa
+          </a>
+        </div>
+
+        <div class="arena-card">
+          <h3>Presença &amp; Mensalidade</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.75rem;">
+            Check-in direto no celular, controle de frequência e lembretes automáticos do Mestre Anderson antes do vencimento.
+          </p>
+          <button
+            type="button"
+            class="fight-btn fight-btn-red"
+            style="width:100%; padding:0.65rem 1rem; font-size:0.88rem;"
+            onclick="openTrialModal()"
+          >
+            Marcar Aula Experimental
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ÁREA DO ALUNO -->
+    <section id="view-aluno" class="view-section">
+      <div id="aluno-login-panel" class="auth-box">
+        <h3 class="display-font" style="font-size:1.25rem; margin-bottom:0.4rem;">Acesso do Atleta</h3>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
+          Entre com seu usuário no formato <strong>nome.mma</strong> (ex.: <code>carlos.mma</code>).
+        </p>
+        <form id="form-login-aluno" autocomplete="off" onsubmit="handleLogin(event, 'aluno')">
+          <div class="field-group">
+            <label class="field-label" for="login-aluno-user">Usuário MMA</label>
+            <input id="login-aluno-user" class="field-input" type="text" placeholder="ex: carlos.mma" required autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="login-aluno-pass">Senha (segure o olho para ver)</label>
+            <div class="pass-wrap">
+              <input id="login-aluno-pass" class="field-input" type="password" placeholder="Digite sua senha" required autocomplete="new-password" />
+              <button type="button" class="hold-eye-btn" data-target="login-aluno-pass" aria-label="Segure para ver senha">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar no Tatame</button>
+          <div id="msg-login-aluno" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div id="aluno-area-logada" style="display:none;">
+        <div class="athlete-banner">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
+            <h2 id="aluno-nome-display" class="display-font" style="font-size:1.4rem;">Atleta</h2>
+          </div>
+          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
+            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.95rem; font-size:0.88rem;" onclick="logoutUser()">Sair</button>
+          </div>
+        </div>
+
+        <div id="aluno-reminder-box" class="reminder-box" style="display:none;">
+          <div>
+            <div style="font-size:0.75rem; color:#fcd34d; text-transform:uppercase; font-weight:700;">Aviso do Mestre Anderson</div>
+            <div id="aluno-reminder-text" style="font-size:0.95rem; color:#fff; margin-top:2px;"></div>
+          </div>
+          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.5rem 0.85rem; font-size:0.82rem;" onclick="dismissStudentReminder()">
+            Entendido
+          </button>
+        </div>
+
+        <div class="arena-card">
+          <h3>Tabela Semanal de Presença</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            Confirme sua presença no dia do treino. Sem marcação até o fim do dia, registra falta automaticamente.
+          </p>
+
+          <div class="week-grid" id="aluno-week-grid">
+            <div class="round-card">
+              <div class="display-font" style="font-size:1.02rem;">SEGUNDA</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('segunda', this)">MARCAR PRESENÇA</button>
+            </div>
+
+            <div class="round-card">
+              <div class="display-font" style="font-size:1.02rem;">QUARTA</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('quarta', this)">MARCAR PRESENÇA</button>
+            </div>
+
+            <div class="round-card">
+              <div class="display-font" style="font-size:1.02rem;">SEXTA</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('sexta', this)">MARCAR PRESENÇA</button>
+            </div>
+
+            <div class="round-card">
+              <div class="display-font" style="font-size:1.02rem;">SÁBADO</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">09:30 &bull; Geral</div>
+              <button class="checkin-cta c-now" onclick="marcarPresenca('sabado', this)">MARCAR PRESENÇA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ADM MESTRE -->
+    <section id="view-adm" class="view-section">
+      <div id="adm-login-panel" class="auth-box">
+        <h3 class="display-font" style="font-size:1.25rem; margin-bottom:0.4rem;">Comando do Mestre</h3>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
+          Acesso restrito ao Mestre Anderson (<code>anderson.mma</code>).
+        </p>
+        <form id="form-login-adm" autocomplete="off" onsubmit="handleLogin(event, 'adm')">
+          <div class="field-group">
+            <label class="field-label" for="login-adm-user">Usuário do Mestre</label>
+            <input id="login-adm-user" class="field-input" type="text" required autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="login-adm-pass">Senha (segure o olho para ver)</label>
+            <div class="pass-wrap">
+              <input id="login-adm-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="new-password" />
+              <button type="button" class="hold-eye-btn" data-target="login-adm-pass" aria-label="Segure para ver senha">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar como ADM Mestre</button>
+          <div id="msg-login-adm" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div id="adm-area-logada" style="display:none;">
+        <div class="athlete-banner" style="border-left-color: var(--neon-red-bright);">
+          <div>
+            <div style="font-size:0.75rem; color:#fda4af; text-transform:uppercase; font-weight:700;">Comando Geral</div>
+            <h2 id="adm-nome-display" class="display-font" style="font-size:1.4rem;">Mestre Anderson &bull; ADM</h2>
+          </div>
+          <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:0.9rem;">
+              Alertar ausência após: <strong style="background:#080a0f; border:1px solid var(--neon-red-bright); padding:0.35rem 0.7rem;">14 DIAS</strong>
+            </span>
+            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.95rem; font-size:0.88rem;" onclick="logoutUser()">Sair</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div id="kpi-ativos" class="kpi-num">0</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Ativos no Tatame</div>
+          </div>
+          <div class="kpi-box" style="border-bottom-color:#f59e0b;">
+            <div id="kpi-vencendo" class="kpi-num" style="color:#fcd34d;">0</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Vencendo em 3 dias</div>
+          </div>
+          <div class="kpi-box" style="border-bottom-color:var(--neon-red-bright);">
+            <div id="kpi-atraso" class="kpi-num" style="color:#fda4af;">0</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Em Atraso</div>
+          </div>
+          <div class="kpi-box" style="border-bottom-color:#38bdf8;">
+            <div id="kpi-sumidos" class="kpi-num" style="color:#7dd3fc;">0</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Sumidos (+14d)</div>
+          </div>
+        </div>
+
+        <div class="adm-grid-2">
+          <div class="arena-card">
+            <h3>Cadastrar Novo Atleta</h3>
+            <form id="form-cadastrar-atleta" autocomplete="off" onsubmit="handleCreateAthlete(event)">
+              <div class="field-group">
+                <label class="field-label" for="cad-nome">Nome Completo</label>
+                <input id="cad-nome" class="field-input" type="text" placeholder="Ex: Lucas Rocha" required autocomplete="off" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-user">Usuário MMA (nome.mma)</label>
+                <input id="cad-user" class="field-input" type="text" placeholder="Ex: lucas.mma" required autocomplete="off" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-whatsapp">WhatsApp do Atleta (com DDD)</label>
+                <input id="cad-whatsapp" class="field-input" type="tel" placeholder="Ex: 79999999999" required autocomplete="off" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-pass">Senha Inicial (segure o olho para ver)</label>
+                <div class="pass-wrap">
+                  <input id="cad-pass" class="field-input" type="password" placeholder="Defina a senha inicial" required autocomplete="new-password" />
+                  <button type="button" class="hold-eye-btn" data-target="cad-pass" aria-label="Segure para ver senha">👁</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cad-vencimento">Dia do Vencimento</label>
+                <select id="cad-vencimento" class="field-select">
+                  <option value="5">Dia 05</option>
+                  <option value="10">Dia 10</option>
+                  <option value="15" selected>Dia 15</option>
+                  <option value="20">Dia 20</option>
+                  <option value="25">Dia 25</option>
+                </select>
+              </div>
+              <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Cadastrar Atleta</button>
+              <div id="msg-cadastro-atleta" class="status-msg"></div>
+            </form>
+          </div>
+
+          <div class="adm-list" id="adm-lista-atletas">
+            <div class="empty-state">Nenhum atleta cadastrado ainda.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE AULA EXPERIMENTAL (NÚMERO PROTEGIDO VIA WORKER) -->
+  <div id="trial-modal" class="modal-backdrop" onclick="if(event.target === this) closeTrialModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <h3 class="display-font" style="font-size:1.22rem;">Agendar Aula Experimental</h3>
+        <button type="button" onclick="closeTrialModal()" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1rem;">
+        Primeira aula gratuita com o Mestre Anderson. Preencha abaixo para falar direto com a equipe sem expor contatos no código.
+      </p>
+      <form id="form-aula-experimental" autocomplete="off" onsubmit="handleTrialSubmit(event)">
+        <div class="field-group">
+          <label class="field-label" for="trial-nome">Seu Nome</label>
+          <input id="trial-nome" class="field-input" type="text" placeholder="Ex: Rafael Santos" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trial-perfil">Perfil do Praticante</label>
+          <select id="trial-perfil" class="field-select">
+            <option value="Aluno (vou treinar)">Aluno (vou treinar)</option>
+            <option value="Responsável (aluno menor)">Responsável (pai/mãe de menor)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trial-modalidade">Modalidade de Interesse</label>
+          <select id="trial-modalidade" class="field-select">
+            <option value="MMA">MMA (12 aulas/semana)</option>
+            <option value="Muay Thai">Muay Thai (17 aulas/semana)</option>
+            <option value="Boxe">Boxe (3 aulas/semana)</option>
+            <option value="Kickboxing">Kickboxing (3 aulas/semana)</option>
+            <option value="Jiu-Jitsu">Jiu-Jitsu (2 aulas/semana)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trial-turno">Turno Preferido</label>
+          <select id="trial-turno" class="field-select">
+            <option value="Manhã (07h00 às 10h30)">Manhã (07h00 às 10h30)</option>
+            <option value="Tarde (15h00)">Tarde (15h00)</option>
+            <option value="Noite (18h00 às 20h00)" selected>Noite (18h00 às 20h00)</option>
+            <option value="Sábado (Treino Geral)">Sábado (Treino Geral)</option>
+          </select>
+        </div>
+        <button id="btn-submit-trial" type="submit" class="fight-btn fight-btn-red" style="width:100%;">
+          Falar com o Professor
+        </button>
+        <div id="msg-trial" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO E AVISO ESTILIZADO -->
+  <div id="dialog-modal" class="modal-backdrop" onclick="if(event.target === this) resolveDialog(false)">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <h3 id="dialog-title" class="display-font" style="font-size:1.22rem;">Aviso do Sistema</h3>
+        <button type="button" onclick="resolveDialog(false)" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+      <p id="dialog-message" class="dialog-msg"></p>
+      <div id="dialog-actions" class="dialog-actions"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE INSTALAÇÃO ANDROID & IPHONE -->
+  <div id="install-modal" class="modal-backdrop" onclick="if(event.target === this) closeInstallModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+        <h3 class="display-font" style="font-size:1.25rem;">Instalar App Striker MMA</h3>
+        <button type="button" onclick="closeInstallModal()" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+
+      <div id="android-direct-wrap" style="display:none; margin-bottom:1rem;">
+        <button type="button" class="fight-btn fight-btn-red" style="width:100%;" onclick="triggerNativeInstall()">
+          Instalar Agora no Android
+        </button>
+      </div>
+
+      <div class="guide-step">
+        <strong>Android (Google Chrome)</strong>
+        Toque no menu <b>&#8942;</b> (canto superior direito) e selecione <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela inicial"</b>.
+      </div>
+
+      <div class="guide-step" style="border-left-color:#e2e8f0;">
+        <strong>iPhone / iPad (Safari)</strong>
+        Toque no ícone <b>Compartilhar</b> (quadrado com seta para cima na barra inferior) e escolha <b>"Adicionar à Tela de Início"</b>.
+      </div>
+
+      <button type="button" class="fight-btn fight-btn-steel" style="width:100%; margin-top:0.4rem;" onclick="closeInstallModal()">
+        Fechar
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    STRIKER MMA &bull; Mestre Anderson "Astro da Maldade" &bull; Farolândia, Aracaju - SE &bull; Tech Basis
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://xhdbdbwxqwxlpnffkgku.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SQeEN2ri23KpDMeGQi4OvA_aAuyo1eJ';
+    const WORKER_URL = 'https://strikermma.judaenglish94.workers.dev';
+
+    const sbClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    let currentSession = null;
+    let currentProfile = null;
+    let deferredInstallPrompt = null;
+    let dialogResolver = null;
+
+    const VITRINE_SCHEDULES = {
+      seg: [
+        { hora: '07:00', modalidade: 'Muay Thai' },
+        { hora: '09:00', modalidade: 'MMA' },
+        { hora: '10:30', modalidade: 'MMA' },
+        { hora: '15:00', modalidade: 'Muay Thai' },
+        { hora: '18:00', modalidade: 'Boxe' },
+        { hora: '19:00', modalidade: 'Muay Thai & Kickboxing' },
+        { hora: '20:00', modalidade: 'MMA' }
+      ],
+      ter: [
+        { hora: 'Manhã / Tarde', modalidade: 'Muay Thai & MMA (grade semanal)' },
+        { hora: 'Noite', modalidade: 'Boxe, Muay Thai & Jiu-Jitsu' }
+      ],
+      qua: [
+        { hora: '07:00', modalidade: 'Muay Thai' },
+        { hora: '09:00', modalidade: 'MMA' },
+        { hora: '10:30', modalidade: 'MMA' },
+        { hora: '15:00', modalidade: 'Muay Thai' },
+        { hora: '18:00', modalidade: 'Boxe' },
+        { hora: '19:00', modalidade: 'Muay Thai & Kickboxing' },
+        { hora: '20:00', modalidade: 'MMA' }
+      ],
+      qui: [
+        { hora: 'Manhã / Tarde', modalidade: 'Muay Thai & MMA (grade semanal)' },
+        { hora: 'Noite', modalidade: 'Boxe, Muay Thai & Jiu-Jitsu' }
+      ],
+      sex: [
+        { hora: '07:00', modalidade: 'Muay Thai' },
+        { hora: '09:00', modalidade: 'MMA' },
+        { hora: '10:30', modalidade: 'MMA' },
+        { hora: '15:00', modalidade: 'Muay Thai' },
+        { hora: '19:00', modalidade: 'Muay Thai & Kickboxing' },
+        { hora: '20:00', modalidade: 'MMA' }
+      ],
+      sab: [
+        { hora: '09:30', modalidade: 'Treino Geral & Sparring' }
+      ]
+    };
+
+    const TRAINING_SCHEDULE = {
+      segunda: { modalidade: 'MMA', horario: '19:00' },
+      quarta:  { modalidade: 'MMA', horario: '19:00' },
+      sexta:   { modalidade: 'MMA', horario: '19:00' },
+      sabado:  { modalidade: 'Geral', horario: '09:30' }
+    };
+
+    function selectVitrineDay(dayKey, btn) {
+      document.querySelectorAll('#vitrine-day-tabs .day-pill').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const listEl = document.getElementById('vitrine-schedule-list');
+      if (!listEl) return;
+      const items = VITRINE_SCHEDULES[dayKey] || VITRINE_SCHEDULES.seg;
+      listEl.innerHTML = items.map(item => `
+        <div class="schedule-row">
+          <strong>${escapeHtml(item.hora)}</strong>
+          <span class="mod-tag">${escapeHtml(item.modalidade)}</span>
+        </div>
+      `).join('');
+    }
+
+    function openTrialModal() {
+      const form = document.getElementById('form-aula-experimental');
+      const msg = document.getElementById('msg-trial');
+      if (form) form.reset();
+      if (msg) {
+        msg.textContent = '';
+        msg.className = 'status-msg';
+      }
+      document.getElementById('trial-modal').classList.add('open');
+      setTimeout(() => {
+        const inp = document.getElementById('trial-nome');
+        if (inp) inp.focus({ preventScroll: true });
+      }, 100);
+    }
+
+    function closeTrialModal() {
+      document.getElementById('trial-modal').classList.remove('open');
+    }
+
+    async function handleTrialSubmit(event) {
+      event.preventDefault();
+      const nome = document.getElementById('trial-nome').value.trim();
+      const perfil = document.getElementById('trial-perfil').value;
+      const modalidade = document.getElementById('trial-modalidade').value;
+      const turno = document.getElementById('trial-turno').value;
+      const msgEl = document.getElementById('msg-trial');
+      const btn = document.getElementById('btn-submit-trial');
+
+      if (!nome) {
+        msgEl.textContent = 'Informe seu nome para continuar.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      btn.disabled = true;
+      msgEl.textContent = 'Conectando com o atendimento do Mestre Anderson...';
+      msgEl.className = 'status-msg';
+
+      const payloadBody = {
+        nome,
+        perfil,
+        modalidade,
+        turno
+      };
+
+      const endpoints = [`${WORKER_URL}/public/experimental`, `${WORKER_URL}/experimental`];
+      let redirectUrl = '';
+
+      for (const endpoint of endpoints) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payloadBody)
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            if (data && data.url) {
+              redirectUrl = data.url;
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+
+      btn.disabled = false;
+
+      if (redirectUrl) {
+        closeTrialModal();
+        window.open(redirectUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      msgEl.textContent = 'Configure a rota /public/experimental com a Secret WHATSAPP_MESTRE no Worker para abrir o WhatsApp com número oculto.';
+      msgEl.className = 'status-msg err';
+    }
+
+    function getCurrentWeekStartIso() {
+      const now = new Date();
+      const day = now.getDay();
+      const diffToMonday = day === 0 ? -6 : 1 - day;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      const y = monday.getFullYear();
+      const m = String(monday.getMonth() + 1).padStart(2, '0');
+      const d = String(monday.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function resolveDialog(result) {
+      const modal = document.getElementById('dialog-modal');
+      modal.classList.remove('open');
+      if (dialogResolver) {
+        const fn = dialogResolver;
+        dialogResolver = null;
+        fn(result);
+      }
+    }
+
+    function showArenaNotice(title, message) {
+      return new Promise((resolve) => {
+        dialogResolver = resolve;
+        document.getElementById('dialog-title').textContent = title || 'Aviso do Sistema';
+        document.getElementById('dialog-message').textContent = message || '';
+        const actionsEl = document.getElementById('dialog-actions');
+        actionsEl.innerHTML = '';
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'fight-btn fight-btn-red';
+        okBtn.style.padding = '0.6rem 1.1rem';
+        okBtn.style.fontSize = '0.88rem';
+        okBtn.textContent = 'Entendido';
+        okBtn.onclick = () => resolveDialog(true);
+        actionsEl.appendChild(okBtn);
+        document.getElementById('dialog-modal').classList.add('open');
+      });
+    }
+
+    function showArenaConfirm(title, message, confirmLabel = 'Confirmar') {
+      return new Promise((resolve) => {
+        dialogResolver = resolve;
+        document.getElementById('dialog-title').textContent = title || 'Confirmar Ação';
+        document.getElementById('dialog-message').textContent = message || '';
+        const actionsEl = document.getElementById('dialog-actions');
+        actionsEl.innerHTML = '';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'fight-btn fight-btn-steel';
+        cancelBtn.style.padding = '0.6rem 1.05rem';
+        cancelBtn.style.fontSize = '0.88rem';
+        cancelBtn.textContent = 'Cancelar';
+        cancelBtn.onclick = () => resolveDialog(false);
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'fight-btn fight-btn-red';
+        okBtn.style.padding = '0.6rem 1.05rem';
+        okBtn.style.fontSize = '0.88rem';
+        okBtn.textContent = confirmLabel;
+        okBtn.onclick = () => resolveDialog(true);
+
+        actionsEl.appendChild(cancelBtn);
+        actionsEl.appendChild(okBtn);
+        document.getElementById('dialog-modal').classList.add('open');
+      });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const directWrap = document.getElementById('android-direct-wrap');
+      if (directWrap) directWrap.style.display = 'block';
+    });
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        closeInstallModal();
+      }
+    }
+
+    function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        triggerNativeInstall();
+        return;
+      }
+      document.getElementById('install-modal').classList.add('open');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('install-modal').classList.remove('open');
+    }
+
+    function normalizeMmaLogin(rawUser) {
+      const clean = String(rawUser || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!clean) return '';
+      const handle = clean.endsWith('.mma') ? clean : `${clean}.mma`;
+      return `${handle}@striker.local`;
+    }
+
+    function normalizeMmaHandle(rawUser) {
+      const clean = String(rawUser || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!clean) return '';
+      return clean.endsWith('.mma') ? clean : `${clean}.mma`;
+    }
+
+    function formatWhatsAppUrl(rawPhone, text) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      const fullPhone = digits.startsWith('55') ? digits : `55${digits}`;
+      return `https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function resetAllFormsAndMessages() {
+      ['form-login-aluno', 'form-login-adm', 'form-cadastrar-atleta'].forEach(formId => {
+        const form = document.getElementById(formId);
+        if (form) form.reset();
+      });
+
+      ['login-aluno-user', 'login-aluno-pass', 'login-adm-user', 'login-adm-pass', 'cad-nome', 'cad-user', 'cad-whatsapp', 'cad-pass'].forEach(inputId => {
+        const inp = document.getElementById(inputId);
+        if (inp) {
+          inp.value = '';
+          if (inp.id.includes('pass')) inp.type = 'password';
+        }
+      });
+
+      ['msg-login-aluno', 'msg-login-adm', 'msg-cadastro-atleta'].forEach(msgId => {
+        const msg = document.getElementById(msgId);
+        if (msg) {
+          msg.textContent = '';
+          msg.className = 'status-msg';
+        }
+      });
+    }
+
+    function resetAdmDashboard() {
+      document.getElementById('kpi-ativos').textContent = '0';
+      document.getElementById('kpi-vencendo').textContent = '0';
+      document.getElementById('kpi-atraso').textContent = '0';
+      document.getElementById('kpi-sumidos').textContent = '0';
+      document.getElementById('adm-lista-atletas').innerHTML =
+        '<div class="empty-state">Nenhum atleta cadastrado ainda.</div>';
+    }
+
+    function resetAttendanceGrid() {
+      document.querySelectorAll('#aluno-week-grid .checkin-cta').forEach(btn => {
+        btn.className = 'checkin-cta c-now';
+        btn.textContent = 'MARCAR PRESENÇA';
+        btn.disabled = false;
+      });
+    }
+
+    async function resolveAlunoAcademiaId(user) {
+      if (!sbClient || !user) return null;
+
+      const { data: byId } = await sbClient
+        .from('alunos_academia')
+        .select('id')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (byId && byId.id) return byId.id;
+
+      const { data: byPerfil } = await sbClient
+        .from('alunos_academia')
+        .select('id')
+        .eq('perfil_id', user.id)
+        .maybeSingle();
+
+      if (byPerfil && byPerfil.id) return byPerfil.id;
+
+      const { data: inserted, error: insertErr } = await sbClient
+        .from('alunos_academia')
+        .upsert({ id: user.id, perfil_id: user.id }, { onConflict: 'id', ignoreDuplicates: true })
+        .select('id')
+        .maybeSingle();
+
+      if (!insertErr && inserted && inserted.id) return inserted.id;
+      return user.id;
+    }
+
+    async function loadWeeklyAttendance(userId) {
+      resetAttendanceGrid();
+      if (!sbClient || !userId) return;
+
+      const weekStart = getCurrentWeekStartIso();
+      try {
+        const alunoId = currentSession && currentSession.user
+          ? await resolveAlunoAcademiaId(currentSession.user)
+          : userId;
+
+        const { data, error } = await sbClient
+          .from('presencas_semanais')
+          .select('dia_semana, status')
+          .eq('aluno_id', alunoId)
+          .eq('semana_inicio', weekStart);
+
+        if (error || !Array.isArray(data)) return;
+
+        const presentes = new Set(
+          data
+            .filter(row => String(row.status || '').toLowerCase() === 'presente')
+            .map(row => String(row.dia_semana || '').toLowerCase())
+        );
+
+        document.querySelectorAll('#aluno-week-grid .checkin-cta').forEach(btn => {
+          const attr = btn.getAttribute('onclick') || '';
+          const match = attr.match(/marcarPresenca\('([^']+)'/);
+          const dia = match ? match[1].toLowerCase() : '';
+          if (dia && presentes.has(dia)) {
+            btn.className = 'checkin-cta c-present';
+            btn.textContent = '✓ PRESENTE';
+          }
+        });
+      } catch (_) {}
+    }
+
+    function isMasterAccount() {
+      return Boolean(
+        currentSession &&
+        currentSession.user &&
+        (
+          currentSession.user.email === 'anderson.mma@striker.local' ||
+          (currentProfile && (currentProfile.role === 'admin' || currentProfile.role === 'mestre'))
+        )
+      );
+    }
+
+    function diasAteProximoVencimento(diaVencimento) {
+      const dia = Number(diaVencimento || 15);
+      const hoje = new Date();
+      const baseHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+      let venc = new Date(hoje.getFullYear(), hoje.getMonth(), dia);
+      if (venc < baseHoje) {
+        venc = new Date(hoje.getFullYear(), hoje.getMonth() + 1, dia);
+      }
+      return Math.round((venc - baseHoje) / 86400000);
+    }
+
+    async function fetchAthletesList() {
+      if (currentSession && currentSession.access_token) {
+        try {
+          const res = await fetch(`${WORKER_URL}/admin/list-athletes`, {
+            headers: {
+              'Authorization': `Bearer ${currentSession.access_token}`
+            }
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (Array.isArray(payload.athletes)) {
+              return payload.athletes;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (sbClient) {
+        const { data, error } = await sbClient
+          .from('perfis')
+          .select('*')
+          .neq('usuario_mma', 'anderson.mma')
+          .order('nome_completo', { ascending: true });
+        if (!error && Array.isArray(data)) {
+          return data;
+        }
+      }
+
+      return [];
+    }
+
+    async function loadAdmAthletes() {
+      if (!isMasterAccount()) {
+        resetAdmDashboard();
+        return;
+      }
+
+      try {
+        const data = await fetchAthletesList();
+        const atletas = data.filter(item => item.role !== 'admin' && item.role !== 'mestre');
+
+        if (atletas.length === 0) {
+          resetAdmDashboard();
+          return;
+        }
+
+        let ativos = 0;
+        let vencendo = 0;
+        let atraso = 0;
+        let sumidos = 0;
+
+        const hojeMs = Date.now();
+
+        atletas.forEach(atleta => {
+          const statusPlano = String(atleta.status_plano || 'ativo').toLowerCase();
+          const diasFaltando = diasAteProximoVencimento(atleta.dia_vencimento);
+
+          if (statusPlano === 'atrasado') {
+            atraso += 1;
+          } else {
+            ativos += 1;
+            if (diasFaltando >= 0 && diasFaltando <= 3) {
+              vencendo += 1;
+            }
+          }
+
+          if (atleta.ultimo_treino) {
+            const diasSemTreinar = Math.floor((hojeMs - new Date(atleta.ultimo_treino).getTime()) / 86400000);
+            if (diasSemTreinar >= 14) {
+              sumidos += 1;
+            }
+          }
+        });
+
+        document.getElementById('kpi-ativos').textContent = String(ativos);
+        document.getElementById('kpi-vencendo').textContent = String(vencendo);
+        document.getElementById('kpi-atraso').textContent = String(atraso);
+        document.getElementById('kpi-sumidos').textContent = String(sumidos);
+
+        const listaEl = document.getElementById('adm-lista-atletas');
+        listaEl.innerHTML = atletas.map(atleta => {
+          const idSeguro = escapeHtml(atleta.id || '');
+          const nomeSeguro = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
+          const usuarioSeguro = escapeHtml(atleta.usuario_mma || '');
+          const whatsSeguro = escapeHtml(atleta.whatsapp || 'Sem WhatsApp');
+          const diaVenc = String(atleta.dia_vencimento || 15).padStart(2, '0');
+          const statusPlano = String(atleta.status_plano || 'ativo').toLowerCase();
+          const diasFaltando = diasAteProximoVencimento(atleta.dia_vencimento);
+
+          let badgeClass = 'st-green';
+          let badgeText = `Ativo • Venc. dia ${diaVenc}`;
+
+          if (statusPlano === 'atrasado') {
+            badgeClass = 'st-red';
+            badgeText = `Em atraso • Venc. dia ${diaVenc}`;
+          } else if (diasFaltando >= 0 && diasFaltando <= 3) {
+            badgeClass = 'st-amber';
+            badgeText = diasFaltando === 0 ? 'Vence hoje' : `Vence em ${diasFaltando}d (dia ${diaVenc})`;
+          }
+
+          return `
+            <div class="fighter-row">
+              <div>
+                <strong style="font-size:1rem;">${nomeSeguro}</strong>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro} &bull; WhatsApp: ${whatsSeguro}</div>
+                <div style="margin-top:6px;"><span class="badge-status ${badgeClass}">${badgeText}</span></div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.85rem; font-size:0.84rem;" onclick="handleSendReminder('${idSeguro}', '${nomeSeguro}', '${escapeHtml(atleta.whatsapp || '')}', '${diaVenc}')">
+                  Enviar Lembrete
+                </button>
+                <button type="button" class="fight-btn fight-btn-red" style="padding:0.55rem 0.85rem; font-size:0.84rem;" onclick="handleDeleteAthlete('${idSeguro}', '${usuarioSeguro}', this)">
+                  Excluir
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (_) {
+        resetAdmDashboard();
+      }
+    }
+
+    async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc) {
+      if (!currentSession || !currentSession.access_token) {
+        await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
+        return;
+      }
+
+      const mensagem = `Fala ${nomeAtleta}, aqui é o Mestre Anderson (Striker MMA). Passando para lembrar do seu treino e do vencimento do plano todo dia ${diaVenc}. Bora pra cima!`;
+
+      try {
+        await fetch(`${WORKER_URL}/admin/send-reminder`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({
+            id: athleteId,
+            mensagem
+          })
+        });
+      } catch (_) {}
+
+      const waUrl = formatWhatsAppUrl(whatsappAtleta, mensagem);
+      if (waUrl) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        await showArenaNotice(
+          'Lembrete no Portal',
+          `Lembrete registado no acesso do aluno para ${nomeAtleta}. Este atleta ainda não possui número de WhatsApp registado.`
+        );
+      }
+    }
+
+    async function dismissStudentReminder() {
+      if (sbClient && currentSession && currentSession.user) {
+        try {
+          await sbClient
+            .from('perfis')
+            .update({ lembrete_lido: true })
+            .eq('id', currentSession.user.id);
+        } catch (_) {}
+      }
+      document.getElementById('aluno-reminder-box').style.display = 'none';
+    }
+
+    async function handleDeleteAthlete(athleteId, usuarioMma, btn) {
+      if (!athleteId) return;
+
+      const confirmed = await showArenaConfirm(
+        'Excluir Atleta',
+        `Deseja realmente excluir o atleta ${usuarioMma}? Esta ação remove o acesso e o perfil.`,
+        'Excluir Atleta'
+      );
+      if (!confirmed) return;
+
+      if (!currentSession || !currentSession.access_token) {
+        await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
+        return;
+      }
+
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Excluindo...';
+
+      try {
+        const res = await fetch(`${WORKER_URL}/admin/delete-athlete`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({ id: athleteId })
+        });
+
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          await showArenaNotice('Falha na Exclusão', payload.error || 'Erro ao excluir atleta.');
+          btn.disabled = false;
+          btn.textContent = originalText;
+          return;
+        }
+
+        await loadAdmAthletes();
+      } catch (_) {
+        await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Worker para excluir o atleta.');
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    function goToLoginSection() {
+      const alunoBtn = document.querySelector('.tab-btn[data-view="aluno"]');
+      switchView('aluno', alunoBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const isLogged = Boolean(currentSession && currentSession.user);
+      if (!isLogged) {
+        const userInput = document.getElementById('login-aluno-user');
+        if (userInput) {
+          setTimeout(() => userInput.focus({ preventScroll: true }), 120);
+        }
+      }
+    }
+
+    function switchView(viewId, btn) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      const targetBtn = btn || document.querySelector(`.tab-btn[data-view="${viewId}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+      syncAuthPanels();
+    }
+
+    document.querySelectorAll('.hold-eye-btn').forEach(btn => {
+      const inputId = btn.getAttribute('data-target');
+      const input = document.getElementById(inputId);
+      if (!input) return;
+
+      const showPass = (e) => {
+        e.preventDefault();
+        input.type = 'text';
+      };
+      const hidePass = () => {
+        input.type = 'password';
+      };
+
+      btn.addEventListener('pointerdown', showPass);
+      btn.addEventListener('mousedown', showPass);
+      btn.addEventListener('touchstart', showPass, { passive: false });
+
+      ['pointerup', 'pointerleave', 'pointercancel', 'mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(evt => {
+        btn.addEventListener(evt, hidePass);
+      });
+    });
+
+    function syncAuthPanels() {
+      const isLogged = Boolean(currentSession && currentSession.user);
+      const isMaster = isMasterAccount();
+
+      document.getElementById('aluno-login-panel').style.display = isLogged ? 'none' : 'block';
+      document.getElementById('aluno-area-logada').style.display = isLogged ? 'block' : 'none';
+
+      document.getElementById('adm-login-panel').style.display = isMaster ? 'none' : 'block';
+      document.getElementById('adm-area-logada').style.display = isMaster ? 'block' : 'none';
+
+      const reminderBox = document.getElementById('aluno-reminder-box');
+      const reminderText = document.getElementById('aluno-reminder-text');
+
+      if (isLogged) {
+        const handle = (currentSession.user.email || '').replace('@striker.local', '');
+        const nomeExibicao = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
+        document.getElementById('aluno-nome-display').textContent = nomeExibicao;
+
+        if (currentProfile && currentProfile.lembrete_msg && !currentProfile.lembrete_lido) {
+          reminderText.textContent = currentProfile.lembrete_msg;
+          reminderBox.style.display = 'flex';
+        } else {
+          reminderBox.style.display = 'none';
+        }
+
+        loadWeeklyAttendance(currentSession.user.id);
+      } else {
+        if (reminderBox) reminderBox.style.display = 'none';
+        resetAttendanceGrid();
+      }
+
+      if (isMaster) {
+        loadAdmAthletes();
+      } else {
+        resetAdmDashboard();
+      }
+    }
+
+    async function loadUserProfile(user) {
+      if (!sbClient || !user) return;
+      try {
+        const { data } = await sbClient
+          .from('perfis')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+        currentProfile = data || null;
+      } catch (_) {
+        currentProfile = null;
+      }
+      syncAuthPanels();
+    }
+
+    async function handleLogin(event, mode) {
+      event.preventDefault();
+      const isAdmMode = mode === 'adm';
+      const userInput = document.getElementById(isAdmMode ? 'login-adm-user' : 'login-aluno-user').value;
+      const passInput = document.getElementById(isAdmMode ? 'login-adm-pass' : 'login-aluno-pass').value;
+      const msgEl = document.getElementById(isAdmMode ? 'msg-login-adm' : 'msg-login-aluno');
+
+      const authEmail = normalizeMmaLogin(userInput);
+      if (!authEmail || !passInput) {
+        msgEl.textContent = 'Preencha usuário (.mma) e senha.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      if (isAdmMode && authEmail !== 'anderson.mma@striker.local') {
+        msgEl.textContent = 'Apenas anderson.mma pode aceder ao comando do mestre.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      if (!sbClient) {
+        msgEl.textContent = 'Cliente Supabase não carregado.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      msgEl.textContent = 'A autenticar...';
+      msgEl.className = 'status-msg';
+
+      const { data, error } = await sbClient.auth.signInWithPassword({
+        email: authEmail,
+        password: passInput
+      });
+
+      if (error) {
+        msgEl.textContent = 'Usuário ou senha inválidos.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      currentSession = data.session;
+      resetAllFormsAndMessages();
+      await loadUserProfile(data.user);
+    }
+
+    async function logoutUser() {
+      if (sbClient) {
+        await sbClient.auth.signOut();
+      }
+      currentSession = null;
+      currentProfile = null;
+      resetAllFormsAndMessages();
+      resetAdmDashboard();
+      resetAttendanceGrid();
+      syncAuthPanels();
+    }
+
+    async function handleCreateAthlete(event) {
+      event.preventDefault();
+      const msgEl = document.getElementById('msg-cadastro-atleta');
+      const nome = document.getElementById('cad-nome').value.trim();
+      const usuarioMma = normalizeMmaHandle(document.getElementById('cad-user').value);
+      const whatsapp = document.getElementById('cad-whatsapp').value.replace(/\D/g, '');
+      const senha = document.getElementById('cad-pass').value;
+      const diaVencimento = Number(document.getElementById('cad-vencimento').value || 15);
+
+      if (!nome || !usuarioMma || !senha) {
+        msgEl.textContent = 'Preencha nome, usuário.mma e senha inicial.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      if (!currentSession || !currentSession.access_token) {
+        msgEl.textContent = 'Sessão do mestre expirada. Inicie sessão novamente.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      msgEl.textContent = 'A registar atleta via Worker...';
+      msgEl.className = 'status-msg';
+
+      try {
+        const res = await fetch(`${WORKER_URL}/admin/create-athlete`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({
+            nome_completo: nome,
+            usuario_mma: usuarioMma,
+            email_interno: `${usuarioMma}@striker.local`,
+            whatsapp,
+            password: senha,
+            dia_vencimento: diaVencimento
+          })
+        });
+
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          msgEl.textContent = payload.error || 'Falha ao registar atleta no Worker.';
+          msgEl.className = 'status-msg err';
+          return;
+        }
+
+        document.getElementById('form-cadastrar-atleta').reset();
+        msgEl.textContent = `Atleta ${usuarioMma} registado com sucesso!`;
+        msgEl.className = 'status-msg ok';
+        await loadAdmAthletes();
+      } catch (_) {
+        msgEl.textContent = 'Erro de rede ao comunicar com o Worker.';
+        msgEl.className = 'status-msg err';
+      }
+    }
+
+    async function marcarPresenca(dia, btn) {
+      const normalizedDay = String(dia || '').toLowerCase();
+      const sched = TRAINING_SCHEDULE[normalizedDay] || { modalidade: 'MMA', horario: '19:00' };
+      const weekStart = getCurrentWeekStartIso();
+
+      if (!sbClient || !currentSession || !currentSession.user) {
+        btn.className = 'checkin-cta c-present';
+        btn.textContent = '✓ PRESENTE';
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const alunoId = await resolveAlunoAcademiaId(currentSession.user);
+
+        const { error } = await sbClient
+          .from('presencas_semanais')
+          .upsert({
+            aluno_id: alunoId,
+            semana_inicio: weekStart,
+            dia_semana: normalizedDay,
+            modalidade: sched.modalidade,
+            horario: sched.horario,
+            status: 'presente'
+          }, { onConflict: 'aluno_id,semana_inicio,dia_semana' });
+
+        if (error) {
+          await showArenaNotice('Erro ao Gravar Presença', error.message || 'Não foi possível registar a presença na base de dados.');
+          btn.disabled = false;
+          return;
+        }
+
+        await loadWeeklyAttendance(currentSession.user.id);
+      } catch (_) {
+        await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Supabase para registar a presença.');
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key))
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    selectVitrineDay('seg', document.querySelector('#vitrine-day-tabs .day-pill[data-day="seg"]'));
+    resetAllFormsAndMessages();
+    resetAdmDashboard();
+    resetAttendanceGrid();
+
+    if (sbClient) {
+      sbClient.auth.getSession().then(({ data }) => {
+        currentSession = data.session || null;
+        if (currentSession && currentSession.user) {
+          loadUserProfile(currentSession.user);
+        } else {
+          syncAuthPanels();
+        }
+      });
+
+      sbClient.auth.onAuthStateChange((_event, session) => {
+        currentSession = session || null;
+        if (currentSession && currentSession.user) {
+          loadUserProfile(currentSession.user);
+        } else {
+          currentProfile = null;
+          resetAllFormsAndMessages();
+          resetAdmDashboard();
+          resetAttendanceGrid();
+          syncAuthPanels();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
