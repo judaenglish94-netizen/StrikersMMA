@@ -130,18 +130,18 @@
       max-width: 440px;
     }
 
+    /* Botão não selecionado = branco; selecionado = vermelho */
     .tab-btn {
       flex: 1;
-      background: rgba(18, 22, 30, 0.96);
-      border: 1px solid var(--steel-border);
-      color: #f1f5f9;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border: 1px solid #ffffff;
+      color: #090c10;
       padding: 0.62rem 0.75rem;
       font-family: 'Oswald', sans-serif;
       font-size: 0.94rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
       cursor: pointer;
       clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
       transition: all 0.2s ease;
@@ -149,14 +149,14 @@
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
-      border-color: rgba(255, 160, 173, 0.8);
+      border-color: rgba(255, 160, 173, 0.85);
       color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
       box-shadow: 0 0 16px var(--neon-red-glow);
     }
 
     .tab-btn:hover:not(.active) {
-      border-color: #cbd5e1;
-      color: #ffffff;
+      filter: brightness(0.96);
     }
 
     main {
@@ -226,6 +226,7 @@
       transform: scale(0.98);
     }
 
+    /* Selecionado / ação principal em vermelho */
     .fight-btn-red {
       background: linear-gradient(180deg, #991126 0%, #520813 55%, #2a040a 100%);
       color: #ffffff;
@@ -242,27 +243,19 @@
       filter: brightness(1.09);
     }
 
-    .fight-btn-steel {
+    /* Padrão não selecionado em branco de alto contraste */
+    .fight-btn-steel,
+    .fight-btn-dark {
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 58%, #cbd5e1 100%);
       color: #090c10;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-      border: 1px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12), 0 10px 20px rgba(0, 0, 0, 0.68);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14), 0 10px 20px rgba(0, 0, 0, 0.68);
     }
 
-    .fight-btn-steel:hover {
-      filter: brightness(1.04);
-    }
-
-    .fight-btn-dark {
-      background: linear-gradient(180deg, #1b2230 0%, #0f131c 100%);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.75);
-    }
-
+    .fight-btn-steel:hover,
     .fight-btn-dark:hover {
-      border-color: var(--neon-red-bright);
+      filter: brightness(0.96);
     }
 
     .fight-btn-green {
@@ -364,10 +357,11 @@
       margin-bottom: 0.85rem;
     }
 
+    /* Dia não selecionado = branco; dia selecionado = vermelho */
     .day-pill {
-      background: #0c1017;
-      border: 1px solid var(--steel-border);
-      color: #cbd5e1;
+      background: #f8fafc;
+      border: 1px solid #ffffff;
+      color: #090c10;
       padding: 0.38rem 0.72rem;
       font-family: 'Oswald', sans-serif;
       font-size: 0.84rem;
@@ -571,9 +565,9 @@
     .hold-eye-btn {
       position: absolute;
       right: 0.45rem;
-      background: #171c26;
-      border: 1px solid var(--steel-border);
-      color: #e2e8f0;
+      background: #f8fafc;
+      border: 1px solid #ffffff;
+      color: #090c10;
       width: 2.15rem;
       height: 2.15rem;
       display: grid;
@@ -585,6 +579,7 @@
 
     .hold-eye-btn:active {
       background: var(--neon-red);
+      border-color: var(--neon-red-bright);
       color: #ffffff;
     }
 
@@ -663,13 +658,13 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      border: none;
+      border: 1px solid #ffffff;
       cursor: pointer;
       clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
 
-    .c-present { background: #16a34a; color: #fff; }
-    .c-now     { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); color: #fff; }
+    .c-present { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); border-color: #ff9aa8; color: #fff; }
+    .c-now     { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: #090c10; }
 
     .kpi-grid {
       display: grid;
@@ -1118,7 +1113,6 @@
           </div>
         </div>
 
-        <!-- ÁREA EXCLUSIVA DO ADM: FREQUÊNCIA MANUAL + FALTOSOS (14 DIAS) -->
         <div class="adm-grid-2 adm-section-gap">
           <div class="arena-card">
             <h3>Marcar Presença do Atleta (ADM)</h3>
@@ -1146,7 +1140,6 @@
           </div>
         </div>
 
-        <!-- ÁREA EXCLUSIVA DO ADM: INADIMPLÊNCIA & CONFIRMAÇÃO DE PAGAMENTOS -->
         <div class="arena-card adm-section-gap">
           <h3>Inadimplência &amp; Confirmação de Pagamentos</h3>
           <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:0.85rem;">
@@ -1157,7 +1150,6 @@
           </div>
         </div>
 
-        <!-- CADASTRO & LISTA GERAL DE ATLETAS -->
         <div class="adm-grid-2">
           <div class="arena-card">
             <h3>Cadastrar Novo Atleta</h3>
@@ -1204,12 +1196,12 @@
     </section>
   </main>
 
-  <!-- MODAL DE AULA EXPERIMENTAL (NÚMERO PROTEGIDO VIA WORKER) -->
+  <!-- MODAL DE AULA EXPERIMENTAL -->
   <div id="trial-modal" class="modal-backdrop" onclick="if(event.target === this) closeTrialModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
         <h3 class="display-font" style="font-size:1.22rem;">Agendar Aula Experimental</h3>
-        <button type="button" onclick="closeTrialModal()" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+        <button type="button" onclick="closeTrialModal()" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
       </div>
       <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1rem;">
         Primeira aula gratuita com o Mestre Anderson. Envio direto pelo canal protegido do sistema.
@@ -1258,7 +1250,7 @@
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
         <h3 id="dialog-title" class="display-font" style="font-size:1.22rem;">Aviso do Sistema</h3>
-        <button type="button" onclick="resolveDialog(false)" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+        <button type="button" onclick="resolveDialog(false)" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
       </div>
       <p id="dialog-message" class="dialog-msg"></p>
       <div id="dialog-actions" class="dialog-actions"></div>
@@ -1270,7 +1262,7 @@
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
         <h3 class="display-font" style="font-size:1.25rem;">Instalar App Striker MMA</h3>
-        <button type="button" onclick="closeInstallModal()" style="background:none; border:1px solid var(--steel-border); color:#fff; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+        <button type="button" onclick="closeInstallModal()" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
       </div>
 
       <div id="android-direct-wrap" style="display:none; margin-bottom:1rem;">
@@ -1361,6 +1353,22 @@
       sabado:  { label: 'SÁBADO',  modalidade: 'Geral', horario: '09:30' }
     };
 
+    function buildExperimentalWhatsAppMessage({ nome, perfil, modalidade, turno }) {
+      return [
+        '🥊 *STRIKER MMA — AULA EXPERIMENTAL GRÁTIS* 💪',
+        '',
+        'Olá, Mestre Anderson! 🔥 Novo pedido de aula experimental enviado pelo site:',
+        '',
+        `- *Nome:* ${nome}`,
+        `- *Modalidade:* ${modalidade}`,
+        `- *Horário:* ${turno}`,
+        `- *Estilo:* ${modalidade}`,
+        `- *Contato feito por:* ${perfil}`,
+        '',
+        '🥋 Agendamento solicitado para avaliação no tatame. Vamos alinhar os próximos passos!'
+      ].join('\n');
+    }
+
     function selectVitrineDay(dayKey, btn) {
       document.querySelectorAll('#vitrine-day-tabs .day-pill').forEach(el => el.classList.remove('active'));
       if (btn) btn.classList.add('active');
@@ -1435,6 +1443,13 @@
         return;
       }
 
+      const mensagemFormatada = buildExperimentalWhatsAppMessage({
+        nome,
+        perfil,
+        modalidade,
+        turno
+      });
+
       btn.disabled = true;
       msgEl.textContent = 'Gerando contato protegido com o Mestre Anderson...';
       msgEl.className = 'status-msg';
@@ -1444,7 +1459,8 @@
         nome,
         perfil,
         modalidade,
-        turno
+        turno,
+        mensagem_formatada: mensagemFormatada
       }, false);
 
       btn.disabled = false;
