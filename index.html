@@ -130,7 +130,6 @@
       max-width: 440px;
     }
 
-    /* Botão não selecionado = branco; selecionado = vermelho */
     .tab-btn {
       flex: 1;
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
@@ -226,7 +225,6 @@
       transform: scale(0.98);
     }
 
-    /* Selecionado / ação principal em vermelho */
     .fight-btn-red {
       background: linear-gradient(180deg, #991126 0%, #520813 55%, #2a040a 100%);
       color: #ffffff;
@@ -243,7 +241,6 @@
       filter: brightness(1.09);
     }
 
-    /* Padrão não selecionado em branco de alto contraste */
     .fight-btn-steel,
     .fight-btn-dark {
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 58%, #cbd5e1 100%);
@@ -262,6 +259,17 @@
       background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
       color: #ffffff;
       border: 1px solid #4ade80;
+    }
+
+    .fight-btn-amber {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      color: #090c10;
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .fight-btn-amber:hover {
+      filter: brightness(1.06);
     }
 
     .quick-actions-wrap {
@@ -340,6 +348,14 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
     }
 
+    .arena-card.highlight-alert {
+      border: 1.5px solid rgba(255, 46, 76, 0.75);
+      border-left: 5px solid var(--neon-red-bright);
+      background:
+        linear-gradient(180deg, rgba(62, 11, 20, 0.55) 0%, rgba(15, 18, 25, 0.98) 100%);
+      box-shadow: 0 0 24px rgba(225, 29, 56, 0.22), 0 14px 30px rgba(0, 0, 0, 0.8);
+    }
+
     .arena-card h3 {
       font-family: 'Oswald', sans-serif;
       font-size: 1.12rem;
@@ -357,7 +373,6 @@
       margin-bottom: 0.85rem;
     }
 
-    /* Dia não selecionado = branco; dia selecionado = vermelho */
     .day-pill {
       background: #f8fafc;
       border: 1px solid #ffffff;
@@ -607,6 +622,10 @@
       margin-bottom: 1.2rem;
     }
 
+    .athlete-banner.non-active {
+      border-left-color: var(--fire-amber);
+    }
+
     .reminder-box {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid #f59e0b;
@@ -618,6 +637,14 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.85rem;
+    }
+
+    .payment-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-left: 4px solid var(--fire-amber);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
     }
 
     .badge-status {
@@ -633,6 +660,7 @@
     .st-green { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #22c55e; }
     .st-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid #f59e0b; }
     .st-red   { background: rgba(255, 46, 76, 0.2); color: #fda4af; border: 1px solid var(--neon-red-bright); }
+    .st-blue  { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid #38bdf8; }
 
     .week-grid {
       display: grid;
@@ -722,6 +750,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.85rem;
+    }
+
+    .fighter-row.alert-row {
+      border-color: rgba(255, 71, 97, 0.65);
+      background: rgba(38, 9, 15, 0.75);
     }
 
     .row-actions {
@@ -958,7 +991,7 @@
         <div class="arena-card">
           <h3>Presença &amp; Mensalidade</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.75rem;">
-            Check-in direto no celular, controle de frequência e lembretes automáticos do Mestre Anderson antes do vencimento.
+            Check-in direto no celular, controle de frequência e lembretes do Mestre Anderson antes do vencimento.
           </p>
           <button
             type="button"
@@ -997,25 +1030,58 @@
       </div>
 
       <div id="aluno-area-logada" style="display:none;">
-        <div class="athlete-banner">
+        <div id="aluno-banner" class="athlete-banner">
           <div>
             <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
             <h2 id="aluno-nome-display" class="display-font" style="font-size:1.4rem;">Atleta</h2>
           </div>
           <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
             <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
+            <button
+              id="btn-falar-mestre-aluno"
+              type="button"
+              class="fight-btn fight-btn-amber"
+              style="display:none; padding:0.55rem 0.95rem; font-size:0.85rem;"
+              onclick="handleStudentTalkToMaster()"
+            >
+              Falar com o mestre
+            </button>
             <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.95rem; font-size:0.88rem;" onclick="logoutUser()">Sair</button>
           </div>
         </div>
 
         <div id="aluno-reminder-box" class="reminder-box" style="display:none;">
           <div>
-            <div style="font-size:0.75rem; color:#fcd34d; text-transform:uppercase; font-weight:700;">Aviso do Mestre Anderson</div>
-            <div id="aluno-reminder-text" style="font-size:0.95rem; color:#fff; margin-top:2px;"></div>
+            <div id="aluno-reminder-label" style="font-size:0.75rem; color:#fcd34d; text-transform:uppercase; font-weight:700;">Aviso do Mestre Anderson</div>
+            <div id="aluno-reminder-text" style="font-size:0.95rem; color:#fff; margin-top:2px; white-space:pre-line;"></div>
           </div>
           <button type="button" class="fight-btn fight-btn-steel" style="padding:0.5rem 0.85rem; font-size:0.82rem;" onclick="dismissStudentReminder()">
             Entendido
           </button>
+        </div>
+
+        <!-- CAIXINHA "JÁ PAGUEI" QUANDO HOUVER LEMBRETE DE PAGAMENTO OU PENDÊNCIA -->
+        <div id="aluno-payment-box" class="payment-box" style="display:none;">
+          <div style="font-size:0.76rem; color:#fcd34d; text-transform:uppercase; font-weight:700; margin-bottom:0.35rem;">
+            Confirmação de Mensalidade pelo Aluno
+          </div>
+          <p id="aluno-payment-hint" style="font-size:0.88rem; color:#e2e8f0; margin-bottom:0.8rem;">
+            Já efetuou o pagamento? Escolha a forma e marque <strong>Já paguei</strong> para avisar a confirmação do Mestre Anderson.
+          </p>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+            <select id="aluno-forma-pagamento" class="field-select" style="width:auto; min-width:170px; padding:0.58rem 0.75rem; font-size:0.88rem;" aria-label="Forma de pagamento">
+              <option value="PIX">PIX</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Outro / Acordo">Outro / Acordo</option>
+            </select>
+            <label style="display:inline-flex; align-items:center; gap:0.45rem; cursor:pointer; font-size:0.92rem; font-weight:700; color:#ffffff; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); padding:0.55rem 0.85rem;">
+              <input id="chk-ja-paguei" type="checkbox" style="width:18px; height:18px; accent-color:#22c55e; cursor:pointer;" onchange="handleStudentAlreadyPaid(this)" />
+              <span>Já paguei</span>
+            </label>
+          </div>
+          <div id="aluno-payment-status" class="status-msg" style="margin-top:0.55rem;"></div>
         </div>
 
         <div class="arena-card">
@@ -1113,6 +1179,20 @@
           </div>
         </div>
 
+        <!-- SEÇÃO EM DESTAQUE: ALUNOS INADIMPLENTES -->
+        <div id="adm-inadimplentes-destaque" class="arena-card highlight-alert adm-section-gap">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+            <h3 style="margin-bottom:0; color:#fda4af;">Alunos Inadimplentes</h3>
+            <span id="adm-inadimplentes-count" class="badge-status st-red">0 em atraso</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:0.85rem;">
+            Atletas com pagamento não confirmado ou vencimento em atraso. Confirme o pagamento e a forma recebida para ativar o status.
+          </p>
+          <div id="adm-inadimplentes-lista" class="adm-list">
+            <div class="empty-state">Nenhum aluno inadimplente no momento.</div>
+          </div>
+        </div>
+
         <div class="adm-grid-2 adm-section-gap">
           <div class="arena-card">
             <h3>Marcar Presença do Atleta (ADM)</h3>
@@ -1132,7 +1212,7 @@
           <div class="arena-card">
             <h3>Controle de Faltosos (Ciclo 14 Dias)</h3>
             <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:0.75rem;">
-              Atletas sem treino há 14 dias ou mais para facilitar o contato direto do professor.
+              Atletas sem treino há 14 dias ou mais. Mensagem de volta ao tatame desvinculada da cobrança.
             </p>
             <div id="adm-faltosos-lista" class="adm-list">
               <div class="empty-state">Nenhum atleta com ausência de 14+ dias no momento.</div>
@@ -1143,7 +1223,7 @@
         <div class="arena-card adm-section-gap">
           <h3>Inadimplência &amp; Confirmação de Pagamentos</h3>
           <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:0.85rem;">
-            Acompanhamento baseado no dia de vencimento de cada atleta. Confirme aqui <strong>qualquer forma de pagamento</strong> recebida.
+            Acompanhamento baseado no dia de vencimento de cada atleta. Confirme aqui <strong>não só o pagamento, mas também a forma</strong> recebida.
           </p>
           <div id="adm-inadimplencia-lista" class="adm-list">
             <div class="empty-state">Nenhum atleta cadastrado para controle de vencimentos.</div>
@@ -1404,7 +1484,7 @@
 
     async function requestProtectedMasterWhatsApp(payloadObj, useAdminAuth = false) {
       const headers = { 'Content-Type': 'application/json' };
-      if (useAdminAuth && currentSession && currentSession.access_token) {
+      if (currentSession && currentSession.access_token) {
         headers['Authorization'] = `Bearer ${currentSession.access_token}`;
       }
 
@@ -1488,6 +1568,152 @@
           'Canal Protegido via Worker',
           'Configure a Secret WHATSAPP_MESTRE no Cloudflare Worker para abrir o link direto sem expor o telefone no site.'
         );
+      }
+    }
+
+    async function handleStudentTalkToMaster() {
+      if (!currentSession || !currentSession.access_token) {
+        await showArenaNotice('Sessão Expirada', 'Entre novamente com seu usuário .mma para falar com o Mestre.');
+        return;
+      }
+
+      const nomeAluno = (currentProfile && currentProfile.nome_completo) || 'Atleta';
+      const statusAtual = (currentProfile && currentProfile.status_plano) || 'pendente';
+
+      try {
+        const res = await fetch(`${WORKER_URL}/student/whatsapp-link`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({
+            nome: nomeAluno,
+            status_plano: statusAtual
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.url) {
+          window.open(data.url, '_blank', 'noopener,noreferrer');
+          return;
+        }
+      } catch (_) {}
+
+      await showArenaNotice(
+        'Contato com o Mestre Anderson',
+        'Não foi possível abrir o link direto do WhatsApp no momento. Tente novamente em instantes.'
+      );
+    }
+
+    async function handleStudentAlreadyPaid(checkbox) {
+      const statusEl = document.getElementById('aluno-payment-status');
+      const formaSel = document.getElementById('aluno-forma-pagamento');
+      const formaInformada = formaSel ? formaSel.value : 'PIX';
+
+      if (!checkbox.checked) {
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.className = 'status-msg';
+        }
+        return;
+      }
+
+      if (!currentSession || !currentSession.access_token) {
+        checkbox.checked = false;
+        await showArenaNotice('Sessão Necessária', 'Faça login novamente para enviar a confirmação de pagamento.');
+        return;
+      }
+
+      checkbox.disabled = true;
+      if (statusEl) {
+        statusEl.textContent = 'Enviando aviso de "Já paguei" para o Mestre Anderson...';
+        statusEl.className = 'status-msg';
+      }
+
+      let saved = false;
+      try {
+        const res = await fetch(`${WORKER_URL}/student/report-payment`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentSession.access_token}`
+          },
+          body: JSON.stringify({
+            forma_pagamento: formaInformada
+          })
+        });
+        if (res.ok) {
+          const payload = await res.json().catch(() => ({}));
+          if (payload && payload.profile) {
+            currentProfile = payload.profile;
+          } else if (currentProfile) {
+            currentProfile.pagamento_sinalizado_em = new Date().toISOString();
+            currentProfile.pagamento_forma_informada = formaInformada;
+            currentProfile.lembrete_lido = true;
+          }
+          saved = true;
+        }
+      } catch (_) {}
+
+      checkbox.disabled = false;
+
+      if (!saved) {
+        checkbox.checked = false;
+        if (statusEl) {
+          statusEl.textContent = 'Não foi possível registrar agora. Tente novamente.';
+          statusEl.className = 'status-msg err';
+        }
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Marcado como "Já paguei" (${formaInformada}). Aguardando a confirmação do Mestre Anderson na plataforma.`;
+        statusEl.className = 'status-msg ok';
+      }
+      renderStudentPaymentBox();
+    }
+
+    function renderStudentPaymentBox() {
+      const box = document.getElementById('aluno-payment-box');
+      const chk = document.getElementById('chk-ja-paguei');
+      const formaSel = document.getElementById('aluno-forma-pagamento');
+      const statusEl = document.getElementById('aluno-payment-status');
+      if (!box || !chk || !currentProfile) return;
+
+      const statusPlano = String(currentProfile.status_plano || 'ativo').toLowerCase();
+      const temLembretePagamento =
+        !currentProfile.lembrete_lido &&
+        String(currentProfile.lembrete_tipo || '').toLowerCase() === 'pagamento';
+      const precisaPagamento = temLembretePagamento || statusPlano !== 'ativo';
+
+      if (!precisaPagamento) {
+        box.style.display = 'none';
+        chk.checked = false;
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.className = 'status-msg';
+        }
+        return;
+      }
+
+      box.style.display = 'block';
+      const jaSinalizou = Boolean(currentProfile.pagamento_sinalizado_em);
+      chk.checked = jaSinalizou;
+
+      if (currentProfile.pagamento_forma_informada && formaSel) {
+        const matchOpt = Array.from(formaSel.options).find(o => o.value === currentProfile.pagamento_forma_informada);
+        if (matchOpt) formaSel.value = matchOpt.value;
+      }
+
+      if (statusEl) {
+        if (jaSinalizou) {
+          const formaTxt = currentProfile.pagamento_forma_informada || 'informada';
+          statusEl.textContent = `Você marcou "Já paguei" (${formaTxt}). O Mestre Anderson confirmará o recebimento e a forma na plataforma.`;
+          statusEl.className = 'status-msg ok';
+        } else {
+          statusEl.textContent = '';
+          statusEl.className = 'status-msg';
+        }
       }
     }
 
@@ -1654,6 +1880,9 @@
       document.getElementById('kpi-vencendo').textContent = '0';
       document.getElementById('kpi-atraso').textContent = '0';
       document.getElementById('kpi-sumidos').textContent = '0';
+      document.getElementById('adm-inadimplentes-count').textContent = '0 em atraso';
+      document.getElementById('adm-inadimplentes-lista').innerHTML =
+        '<div class="empty-state">Nenhum aluno inadimplente no momento.</div>';
       document.getElementById('adm-lista-atletas').innerHTML =
         '<div class="empty-state">Nenhum atleta cadastrado ainda.</div>';
       document.getElementById('adm-faltosos-lista').innerHTML =
@@ -2023,9 +2252,97 @@
                 type="button"
                 class="fight-btn fight-btn-steel"
                 style="padding:0.5rem 0.8rem; font-size:0.82rem;"
-                onclick="handleSendReminder('${idSeg}', '${nomeSeg}', '${whatsSeg}', '${diaVenc}')"
+                onclick="handleSendReminder('${idSeg}', '${nomeSeg}', '${whatsSeg}', '${diaVenc}', 'falta', ${diasAusente})"
               >
-                Cobrar / Chamar
+                Chamar pro Tatame
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPaymentActionRow(atleta, info, selectPrefix) {
+      const idSeg = escapeHtml(atleta.id || '');
+      const nomeSeg = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
+      const userSeg = escapeHtml(atleta.usuario_mma || '');
+      const diaStr = String(info.diaVenc).padStart(2, '0');
+      const selectId = `${selectPrefix}-${idSeg.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+      const defaultMethod = atleta.pagamento_forma_informada || atleta.forma_pagamento || 'PIX';
+
+      const sinalBadge = atleta.pagamento_sinalizado_em
+        ? `<span class="badge-status st-blue">Aluno marcou "Já paguei" (${escapeHtml(atleta.pagamento_forma_informada || 'Forma informada')})</span>`
+        : '';
+
+      return {
+        selectId,
+        defaultMethod,
+        sinalBadge,
+        html: `
+          <div class="row-actions">
+            <select id="${selectId}" class="field-select" style="width:auto; padding:0.5rem 0.65rem; font-size:0.84rem;" aria-label="Forma de pagamento">
+              <option value="PIX" ${defaultMethod === 'PIX' ? 'selected' : ''}>PIX</option>
+              <option value="Dinheiro" ${defaultMethod === 'Dinheiro' ? 'selected' : ''}>Dinheiro</option>
+              <option value="Cartão de Crédito" ${defaultMethod === 'Cartão de Crédito' ? 'selected' : ''}>Cartão de Crédito</option>
+              <option value="Cartão de Débito" ${defaultMethod === 'Cartão de Débito' ? 'selected' : ''}>Cartão de Débito</option>
+              <option value="Outro / Acordo" ${defaultMethod === 'Outro / Acordo' ? 'selected' : ''}>Outro / Acordo</option>
+            </select>
+            <button
+              type="button"
+              class="fight-btn fight-btn-green"
+              style="padding:0.52rem 0.85rem; font-size:0.82rem;"
+              onclick="handleConfirmPayment('${idSeg}', '${nomeSeg}', '${selectId}', this)"
+            >
+              Confirmar Pagamento
+            </button>
+          </div>
+        `
+      };
+    }
+
+    function renderInadimplentesHighlightSection(atletas) {
+      const wrap = document.getElementById('adm-inadimplentes-lista');
+      const countEl = document.getElementById('adm-inadimplentes-count');
+      if (!wrap) return;
+
+      const inadimplentes = atletas.filter(a => getPaymentCycleInfo(a).isOverdue);
+      if (countEl) {
+        countEl.textContent = `${inadimplentes.length} em atraso`;
+      }
+
+      if (!inadimplentes.length) {
+        wrap.innerHTML = '<div class="empty-state">Nenhum aluno inadimplente no momento.</div>';
+        return;
+      }
+
+      wrap.innerHTML = inadimplentes.map(atleta => {
+        const info = getPaymentCycleInfo(atleta);
+        const nomeSeg = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
+        const userSeg = escapeHtml(atleta.usuario_mma || '');
+        const whatsSeg = escapeHtml(atleta.whatsapp || '');
+        const diaStr = String(info.diaVenc).padStart(2, '0');
+        const atrasoDias = info.diasAposVencMesAtual > 0 ? `${info.diasAposVencMesAtual}d após venc.` : 'Em atraso';
+        const action = buildPaymentActionRow(atleta, info, 'dest-pay');
+
+        return `
+          <div class="fighter-row alert-row">
+            <div>
+              <strong>${nomeSeg}</strong>
+              <div style="font-size:0.8rem; color:var(--text-muted);">${userSeg} &bull; Vencimento dia ${diaStr}</div>
+              <div style="margin-top:6px; display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <span class="badge-status st-red">Inadimplente • ${atrasoDias}</span>
+                ${action.sinalBadge}
+              </div>
+            </div>
+            <div class="row-actions">
+              ${action.html}
+              <button
+                type="button"
+                class="fight-btn fight-btn-steel"
+                style="padding:0.5rem 0.78rem; font-size:0.8rem;"
+                onclick="handleSendReminder('${escapeHtml(atleta.id || '')}', '${nomeSeg}', '${whatsSeg}', '${diaStr}', 'pagamento')"
+              >
+                Cobrar
               </button>
             </div>
           </div>
@@ -2051,11 +2368,10 @@
 
       wrap.innerHTML = sorted.map(atleta => {
         const info = getPaymentCycleInfo(atleta);
-        const idSeg = escapeHtml(atleta.id || '');
         const nomeSeg = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
         const userSeg = escapeHtml(atleta.usuario_mma || '');
         const diaStr = String(info.diaVenc).padStart(2, '0');
-        const selectId = `pay-method-${idSeg.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+        const action = buildPaymentActionRow(atleta, info, 'pay-method');
 
         let badgeClass = 'st-green';
         let badgeLabel = `Em dia • Venc. dia ${diaStr} (em ${info.diasAteProx}d)`;
@@ -2070,29 +2386,16 @@
         }
 
         return `
-          <div class="fighter-row">
+          <div class="fighter-row ${info.isOverdue ? 'alert-row' : ''}">
             <div>
               <strong>${nomeSeg}</strong>
               <div style="font-size:0.8rem; color:var(--text-muted);">${userSeg} &bull; Vencimento todo dia ${diaStr}</div>
-              <div style="margin-top:6px;"><span class="badge-status ${badgeClass}">${badgeLabel}</span></div>
+              <div style="margin-top:6px; display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <span class="badge-status ${badgeClass}">${badgeLabel}</span>
+                ${action.sinalBadge}
+              </div>
             </div>
-            <div class="row-actions">
-              <select id="${selectId}" class="field-select" style="width:auto; padding:0.5rem 0.65rem; font-size:0.84rem;" aria-label="Forma de pagamento">
-                <option value="PIX">PIX</option>
-                <option value="Dinheiro">Dinheiro</option>
-                <option value="Cartão de Crédito">Cartão de Crédito</option>
-                <option value="Cartão de Débito">Cartão de Débito</option>
-                <option value="Outro / Acordo">Outro / Acordo</option>
-              </select>
-              <button
-                type="button"
-                class="fight-btn fight-btn-green"
-                style="padding:0.52rem 0.85rem; font-size:0.82rem;"
-                onclick="handleConfirmPayment('${idSeg}', '${nomeSeg}', '${selectId}', this)"
-              >
-                Confirmar Pagamento
-              </button>
-            </div>
+            ${action.html}
           </div>
         `;
       }).join('');
@@ -2103,9 +2406,9 @@
       const formaPagamento = sel ? sel.value : 'PIX';
 
       const confirmed = await showArenaConfirm(
-        'Confirmar Pagamento',
-        `Confirmar recebimento de pagamento (${formaPagamento}) para ${nomeAtleta} e marcar o plano como ativo?`,
-        'Confirmar Recebimento'
+        'Confirmar Pagamento e Forma',
+        `Confirmar pagamento de ${nomeAtleta} via ${formaPagamento} e definir o status como ativo?`,
+        'Confirmar Pagamento'
       );
       if (!confirmed) return;
 
@@ -2138,7 +2441,13 @@
         try {
           const { error } = await sbClient
             .from('perfis')
-            .update({ status_plano: 'ativo', lembrete_lido: true })
+            .update({
+              status_plano: 'ativo',
+              forma_pagamento: formaPagamento,
+              pagamento_sinalizado_em: null,
+              pagamento_forma_informada: null,
+              lembrete_lido: true
+            })
             .eq('id', athleteId);
           if (!error) updated = true;
         } catch (_) {}
@@ -2158,7 +2467,7 @@
       await loadAdmAthletes();
       await showArenaNotice(
         'Pagamento Confirmado',
-        `Pagamento via ${formaPagamento} confirmado para ${nomeAtleta}. O status do atleta agora consta como ativo.`
+        `Pagamento de ${nomeAtleta} confirmado na forma ${formaPagamento}. Status atualizado para ativo.`
       );
     }
 
@@ -2207,6 +2516,7 @@
         document.getElementById('kpi-sumidos').textContent = String(sumidos);
 
         populateAdmAthleteSelect(atletas);
+        renderInadimplentesHighlightSection(atletas);
         renderFaltososSection(atletas);
         renderInadimplenciaSection(atletas);
 
@@ -2230,16 +2540,23 @@
             badgeText = payInfo.diasAteProx === 0 ? 'Vence hoje' : `Vence em ${payInfo.diasAteProx}d (dia ${diaVenc})`;
           }
 
+          const sinalTag = atleta.pagamento_sinalizado_em
+            ? `<span class="badge-status st-blue">Marcou "Já paguei"</span>`
+            : '';
+
           return `
-            <div class="fighter-row">
+            <div class="fighter-row ${payInfo.isOverdue ? 'alert-row' : ''}">
               <div>
                 <strong style="font-size:1rem;">${nomeSeguro}</strong>
                 <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro} &bull; WhatsApp: ${whatsSeguro}</div>
-                <div style="margin-top:6px;"><span class="badge-status ${badgeClass}">${badgeText}</span></div>
+                <div style="margin-top:6px; display:flex; gap:0.45rem; flex-wrap:wrap;">
+                  <span class="badge-status ${badgeClass}">${badgeText}</span>
+                  ${sinalTag}
+                </div>
               </div>
               <div class="row-actions">
-                <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.85rem; font-size:0.84rem;" onclick="handleSendReminder('${idSeguro}', '${nomeSeguro}', '${escapeHtml(atleta.whatsapp || '')}', '${diaVenc}')">
-                  Enviar Lembrete
+                <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.85rem; font-size:0.82rem;" onclick="handleSendReminder('${idSeguro}', '${nomeSeguro}', '${escapeHtml(atleta.whatsapp || '')}', '${diaVenc}', 'pagamento')">
+                  Cobrar Mensalidade
                 </button>
                 <button type="button" class="fight-btn fight-btn-red" style="padding:0.55rem 0.85rem; font-size:0.84rem;" onclick="handleDeleteAthlete('${idSeguro}', '${usuarioSeguro}', this)">
                   Excluir
@@ -2253,16 +2570,44 @@
       }
     }
 
-    async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc) {
+    function buildLocalFallbackMessage({ tipo, nomeAtleta, diaVenc, diasAusente }) {
+      const primeiro = String(nomeAtleta || 'Atleta').trim().split(/\s+/)[0];
+      if (tipo === 'falta') {
+        const trechoDias = Number(diasAusente) > 0
+          ? `Já faz *${diasAusente} dias* desde o seu último treino por aqui.`
+          : 'Sentimos sua falta nos últimos treinos por aqui.';
+        return [
+          `🥊 *STRIKER MMA — BORA VOLTAR PRO TATAME?* 💪`,
+          ``,
+          `Fala, *${primeiro}*! Tudo certo por aí?`,
+          `${trechoDias} O tatame tá te esperando pra retomar o ritmo no seu tempo! 🔥`,
+          ``,
+          `🥋 Qual dia dessa semana você cola pra treinar com a equipe?`
+        ].join('\n');
+      }
+
+      return [
+        `🥊 *STRIKER MMA — LEMBRETE DA MENSALIDADE* 💪`,
+        ``,
+        `Fala, *${primeiro}*! Passando só pra dar aquele toque leve sobre a sua mensalidade (vencimento dia *${diaVenc}*).`,
+        `Se já tiver feito o acerto, pode marcar *"Já paguei"* lá na sua Área do Aluno ou responder esta mensagem aqui com: *Paguei* ✅`,
+        ``,
+        `🔥 Tamo junto no tatame!`
+      ].join('\n');
+    }
+
+    async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc, tipo = 'pagamento', diasAusente = null) {
       if (!currentSession || !currentSession.access_token) {
         await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
         return;
       }
 
-      const mensagem = `Fala ${nomeAtleta}, aqui é o Mestre Anderson (Striker MMA). Passando para lembrar do seu treino e do vencimento do plano todo dia ${diaVenc}. Bora pra cima!`;
+      const tipoNormalizado = tipo === 'falta' ? 'falta' : 'pagamento';
+      let mensagemFinal = buildLocalFallbackMessage({ tipo: tipoNormalizado, nomeAtleta, diaVenc, diasAusente });
+      let workerWhatsAppUrl = '';
 
       try {
-        await fetch(`${WORKER_URL}/admin/send-reminder`, {
+        const res = await fetch(`${WORKER_URL}/admin/send-reminder`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -2270,18 +2615,26 @@
           },
           body: JSON.stringify({
             id: athleteId,
-            mensagem
+            tipo: tipoNormalizado,
+            nome: nomeAtleta,
+            dia_vencimento: Number(diaVenc || 15),
+            dias_ausente: diasAusente
           })
         });
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data && data.mensagem_enviada) mensagemFinal = data.mensagem_enviada;
+          if (data && data.whatsapp_url) workerWhatsAppUrl = data.whatsapp_url;
+        }
       } catch (_) {}
 
-      const waUrl = formatWhatsAppUrl(whatsappAtleta, mensagem);
+      const waUrl = workerWhatsAppUrl || formatWhatsAppUrl(whatsappAtleta, mensagemFinal);
       if (waUrl) {
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       } else {
         await showArenaNotice(
           'Lembrete no Portal',
-          `Lembrete registado no acesso do aluno para ${nomeAtleta}. Este atleta ainda não possui número de WhatsApp registado.`
+          `Lembrete registrado no acesso do aluno para ${nomeAtleta}. Este atleta ainda não possui número de WhatsApp cadastrado.`
         );
       }
     }
@@ -2295,7 +2648,11 @@
             .eq('id', currentSession.user.id);
         } catch (_) {}
       }
+      if (currentProfile) {
+        currentProfile.lembrete_lido = true;
+      }
       document.getElementById('aluno-reminder-box').style.display = 'none';
+      renderStudentPaymentBox();
     }
 
     async function handleDeleteAthlete(athleteId, usuarioMma, btn) {
@@ -2388,6 +2745,32 @@
       });
     });
 
+    function syncStudentStatusBadgeAndContact() {
+      const bannerEl = document.getElementById('aluno-banner');
+      const badgeEl = document.getElementById('aluno-plano-badge');
+      const talkBtn = document.getElementById('btn-falar-mestre-aluno');
+      if (!badgeEl || !bannerEl || !talkBtn) return;
+
+      const rawStatus = (currentProfile && currentProfile.status_plano)
+        ? String(currentProfile.status_plano).toLowerCase()
+        : 'ativo';
+
+      const isActive = rawStatus === 'ativo';
+
+      if (isActive) {
+        bannerEl.classList.remove('non-active');
+        badgeEl.className = 'badge-status st-green';
+        badgeEl.textContent = 'Plano Ativo';
+        talkBtn.style.display = 'none';
+      } else {
+        bannerEl.classList.add('non-active');
+        const isOverdue = rawStatus === 'inadimplente' || rawStatus === 'atrasado';
+        badgeEl.className = isOverdue ? 'badge-status st-red' : 'badge-status st-amber';
+        badgeEl.textContent = isOverdue ? 'Inadimplente' : `Status: ${rawStatus.toUpperCase()}`;
+        talkBtn.style.display = 'inline-flex';
+      }
+    }
+
     function syncAuthPanels() {
       const isLogged = Boolean(currentSession && currentSession.user);
       const isMaster = isMasterAccount();
@@ -2399,23 +2782,37 @@
       document.getElementById('adm-area-logada').style.display = isMaster ? 'block' : 'none';
 
       const reminderBox = document.getElementById('aluno-reminder-box');
+      const reminderLabel = document.getElementById('aluno-reminder-label');
       const reminderText = document.getElementById('aluno-reminder-text');
+      const paymentBox = document.getElementById('aluno-payment-box');
+      const talkBtn = document.getElementById('btn-falar-mestre-aluno');
 
       if (isLogged) {
         const handle = (currentSession.user.email || '').replace('@striker.local', '');
         const nomeExibicao = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
         document.getElementById('aluno-nome-display').textContent = nomeExibicao;
 
+        syncStudentStatusBadgeAndContact();
+
         if (currentProfile && currentProfile.lembrete_msg && !currentProfile.lembrete_lido) {
+          const isFalta = String(currentProfile.lembrete_tipo || '').toLowerCase() === 'falta';
+          if (reminderLabel) {
+            reminderLabel.textContent = isFalta
+              ? 'Convite de Volta ao Tatame • Mestre Anderson'
+              : 'Lembrete de Mensalidade • Mestre Anderson';
+          }
           reminderText.textContent = currentProfile.lembrete_msg;
           reminderBox.style.display = 'flex';
         } else {
           reminderBox.style.display = 'none';
         }
 
+        renderStudentPaymentBox();
         loadWeeklyAttendance(currentSession.user.id);
       } else {
         if (reminderBox) reminderBox.style.display = 'none';
+        if (paymentBox) paymentBox.style.display = 'none';
+        if (talkBtn) talkBtn.style.display = 'none';
         resetAttendanceGrid();
       }
 
