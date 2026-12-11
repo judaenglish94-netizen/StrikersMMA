@@ -552,14 +552,16 @@
       display: block;
     }
 
-    .role-guard-box {
-      max-width: 520px;
-      margin: 0 auto 1.3rem;
-      background: linear-gradient(180deg, rgba(35, 27, 14, 0.95) 0%, rgba(12, 15, 21, 0.98) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      border-left: 4px solid var(--fire-amber);
-      padding: 1.3rem 1.4rem;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+   .role-guard-box {
+  max-width: 520px;
+  margin: 0 auto 1.3rem;
+  background: linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-left: 4px solid var(--neon-red-bright);
+  padding: 1.3rem 1.4rem;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
+}
     }
 
     @media (max-width: 780px) {
@@ -1176,19 +1178,21 @@
     <section id="view-aluno" class="view-section">
       <!-- Guarda exibida quando a sessão ativa pertence ao Mestre -->
       <div id="master-in-student-guard" class="role-guard-box" style="display:none;">
-        <div class="team-kicker" style="color:#fcd34d;">Separação de Perfis</div>
-        <h3 class="display-font" style="font-size:1.22rem; margin-bottom:0.4rem;">Sessão do Mestre Ativa</h3>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
-          Você está conectado na conta de <strong style="color:#fff;">Mestre Anderson</strong>. Para entrar como atleta sem misturar os acessos, encerre a sessão do Mestre e faça login na conta do aluno.
-        </p>
-        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-          <button type="button" class="fight-btn fight-btn-amber" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="logoutMasterAndOpenStudentLogin()">
-            Sair do Mestre e Entrar como Aluno
-          </button>
-          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="switchView('adm', document.querySelector('.tab-btn[data-view=\"adm\"]'))">
-            Voltar para ADM Mestre
-          </button>
-        </div>
+  <div class="team-kicker">Separação de Perfis</div>
+  <h3 class="display-font" style="font-size:1.22rem; margin-bottom:0.4rem;">Sessão do Mestre Ativa</h3>
+  <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+    Você está conectado na conta de <strong style="color:#fff;">Mestre Anderson</strong>. Para entrar como atleta sem misturar os acessos, encerre a sessão do Mestre e faça login na conta do aluno.
+  </p>
+  <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+    <button type="button" class="fight-btn fight-btn-red" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="logoutMasterAndOpenStudentLogin()">
+      Sair do Mestre e Entrar como Aluno
+    </button>
+    <button type="button" class="fight-btn fight-btn-steel" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="switchView('adm', document.querySelector('.tab-btn[data-view=\"adm\"]'))">
+      Voltar para ADM Mestre
+    </button>
+  </div>
+</div>
+      </div>
       </div>
 
       <div id="aluno-login-panel" class="auth-box">
