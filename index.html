@@ -225,6 +225,11 @@
       transform: scale(0.98);
     }
 
+    .fight-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .fight-btn-red {
       background: linear-gradient(180deg, #991126 0%, #520813 55%, #2a040a 100%);
       color: #ffffff;
@@ -237,7 +242,7 @@
         0 10px 22px rgba(0, 0, 0, 0.82);
     }
 
-    .fight-btn-red:hover {
+    .fight-btn-red:hover:not(:disabled) {
       filter: brightness(1.09);
     }
 
@@ -250,8 +255,8 @@
       box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14), 0 10px 20px rgba(0, 0, 0, 0.68);
     }
 
-    .fight-btn-steel:hover,
-    .fight-btn-dark:hover {
+    .fight-btn-steel:hover:not(:disabled),
+    .fight-btn-dark:hover:not(:disabled) {
       filter: brightness(0.96);
     }
 
@@ -268,7 +273,7 @@
       box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
     }
 
-    .fight-btn-amber:hover {
+    .fight-btn-amber:hover:not(:disabled) {
       filter: brightness(1.06);
     }
 
@@ -626,6 +631,18 @@
       border-left-color: var(--fire-amber);
     }
 
+    .carimbo-tag {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px dashed rgba(74, 222, 128, 0.55);
+    }
+
     .reminder-box {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid #f59e0b;
@@ -782,7 +799,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(3, 4, 7, 0.86);
+      background: rgba(3, 4, 7, 0.88);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -803,6 +820,35 @@
       padding: 1.35rem;
       clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .termo-box {
+      max-width: 540px;
+      border-top: 3px solid var(--neon-green);
+    }
+
+    .termo-scroll {
+      max-height: 52vh;
+      overflow-y: auto;
+      background: rgba(8, 11, 16, 0.92);
+      border: 1px solid var(--steel-border);
+      padding: 1rem;
+      margin-bottom: 0.95rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .termo-scroll p {
+      margin-bottom: 0.75rem;
+    }
+
+    .termo-scroll p:last-child {
+      margin-bottom: 0;
+    }
+
+    .termo-scroll strong {
+      color: #ffffff;
     }
 
     .dialog-msg {
@@ -1034,6 +1080,7 @@
           <div>
             <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
             <h2 id="aluno-nome-display" class="display-font" style="font-size:1.4rem;">Atleta</h2>
+            <div id="aluno-termo-carimbo-display" class="carimbo-tag" style="display:none;"></div>
           </div>
           <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
             <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
@@ -1276,6 +1323,51 @@
     </section>
   </main>
 
+  <!-- MODAL OBRIGATÓRIO DE PRIMEIRO ACESSO: TERMO DE ADESÃO SUAVE -->
+  <div id="termo-modal" class="modal-backdrop">
+    <div class="modal-box termo-box">
+      <div style="margin-bottom:0.75rem;">
+        <div style="font-size:0.74rem; color:#86efac; text-transform:uppercase; font-weight:700; letter-spacing:0.06em;">
+          Primeiro Acesso &bull; Validação Obrigatória
+        </div>
+        <h3 class="display-font" style="font-size:1.22rem; margin-top:2px;">Termo de Adesão — Striker MMA</h3>
+      </div>
+
+      <div class="termo-scroll">
+        <p><strong>TERMO DE ADESÃO E RESPONSABILIDADE DE SAÚDE — STRIKER MMA</strong></p>
+        <p>
+          Eu, na condição de atleta/praticante (ou responsável legal, quando aplicável), declaro que adiro voluntariamente às atividades físicas e treinos ministrados na <strong>Striker MMA</strong>, sob orientação do <strong>Mestre Anderson ("Astro da Maldade")</strong>, na <strong>Av. Gov. Paulo Barreto, 878 — Farolândia, Aracaju - SE</strong>.
+        </p>
+        <p>
+          <strong>1. Ciência da Saúde e Aptidão Médica</strong><br />
+          Atesto que estou ciente e assumo o cuidado com a minha saúde, comprometendo-me a procurar avaliação médica e, assim que obtiver o atestado/liberação, estar apto para as atividades físicas e treinos de artes marciais, informando ao professor qualquer condição física ou orientação médica relevante.
+        </p>
+        <p>
+          <strong>2. Regras do Tatame e Frequência</strong><br />
+          Comprometo-me a respeitar as orientações técnicas, o espaço coletivo, os colegas de treino e as regras de frequência e mensalidade combinadas no plano escolhido.
+        </p>
+        <p>
+          <strong>3. Validação Digital (1º Acesso + WhatsApp)</strong><br />
+          Confirmo que este aceite fica registrado com data, hora e carimbo digital no sistema e será concluído no WhatsApp com a resposta <strong>"Eu concordo"</strong>.
+        </p>
+      </div>
+
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.85rem;">
+        Ao clicar em <strong style="color:#fff;">Confirmar</strong>, seu aceite será salvo e o WhatsApp abrirá para você responder <strong style="color:#86efac;">Eu concordo</strong>.
+      </p>
+
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button id="btn-confirmar-termo" type="button" class="fight-btn fight-btn-green" style="flex:1;" onclick="handleConfirmTermoAdesao(this)">
+          Confirmar
+        </button>
+        <button type="button" class="fight-btn fight-btn-steel" style="padding:0.85rem 1rem; font-size:0.88rem;" onclick="logoutUser()">
+          Sair
+        </button>
+      </div>
+      <div id="msg-termo-status" class="status-msg"></div>
+    </div>
+  </div>
+
   <!-- MODAL DE AULA EXPERIMENTAL -->
   <div id="trial-modal" class="modal-backdrop" onclick="if(event.target === this) closeTrialModal()">
     <div class="modal-box">
@@ -1449,6 +1541,18 @@
       ].join('\n');
     }
 
+    function buildTermoWhatsAppMessage(nomeCompleto) {
+      const primeiroNome = String(nomeCompleto || 'Atleta').trim().split(/\s+/)[0];
+      return [
+        '🥊 *STRIKER MMA — CONFIRMAÇÃO DO TERMO DE ADESÃO* 💪',
+        '',
+        `Fala, *${primeiroNome}*! Você acabou de confirmar o Termo de Adesão no seu primeiro acesso ao sistema da *Striker MMA* (ciência da saúde e aptidão física para os treinos).`,
+        '',
+        'Para concluir o registro desta confirmação por aqui, por favor responda esta mensagem com:',
+        '*Eu concordo* ✅'
+      ].join('\n');
+    }
+
     function selectVitrineDay(dayKey, btn) {
       document.querySelectorAll('#vitrine-day-tabs .day-pill').forEach(el => el.classList.remove('active'));
       if (btn) btn.classList.add('active');
@@ -1603,6 +1707,144 @@
         'Contato com o Mestre Anderson',
         'Não foi possível abrir o link direto do WhatsApp no momento. Tente novamente em instantes.'
       );
+    }
+
+    function openTermoModalIfNeeded() {
+      const termoModal = document.getElementById('termo-modal');
+      if (!termoModal) return;
+
+      const isLogged = Boolean(currentSession && currentSession.user);
+      const isMaster = isMasterAccount();
+      const alunoViewAtiva = document.getElementById('view-aluno')?.classList.contains('active');
+
+      if (!isLogged || isMaster || !alunoViewAtiva) {
+        termoModal.classList.remove('open');
+        return;
+      }
+
+      const jaAceitou = Boolean(currentProfile && currentProfile.termo_aceito_em);
+      if (jaAceitou) {
+        termoModal.classList.remove('open');
+      } else {
+        const msgEl = document.getElementById('msg-termo-status');
+        if (msgEl) {
+          msgEl.textContent = '';
+          msgEl.className = 'status-msg';
+        }
+        termoModal.classList.add('open');
+      }
+    }
+
+    async function handleConfirmTermoAdesao(btn) {
+      if (!currentSession || !currentSession.user) {
+        await showArenaNotice('Sessão Necessária', 'Faça login novamente para confirmar o Termo de Adesão.');
+        return;
+      }
+
+      const msgEl = document.getElementById('msg-termo-status');
+      const handle = (currentSession.user.email || '').replace('@striker.local', '');
+      const nomeAtleta = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
+      const nowIso = new Date().toISOString();
+      const dataFormatada = new Date().toLocaleString('pt-BR');
+      const carimboLocal = `VALIDADO DIGITALMENTE • 1º ACESSO + WHATSAPP • ${nomeAtleta.toUpperCase()} • ${dataFormatada}`;
+
+      btn.disabled = true;
+      btn.textContent = 'Confirmando...';
+      if (msgEl) {
+        msgEl.textContent = 'Registrando aceite e gerando carimbo digital...';
+        msgEl.className = 'status-msg';
+      }
+
+      let saved = false;
+      let waUrl = '';
+      let carimboFinal = carimboLocal;
+
+      if (currentSession.access_token) {
+        try {
+          const res = await fetch(`${WORKER_URL}/student/accept-term`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${currentSession.access_token}`
+            },
+            body: JSON.stringify({
+              nome: nomeAtleta,
+              versao: 'v1-saude-suave'
+            })
+          });
+          if (res.ok) {
+            const payload = await res.json().catch(() => ({}));
+            saved = true;
+            if (payload.termo_carimbo) carimboFinal = payload.termo_carimbo;
+            if (payload.url) waUrl = payload.url;
+            if (payload.profile) {
+              currentProfile = payload.profile;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (!saved && sbClient) {
+        try {
+          const { data, error } = await sbClient
+            .from('perfis')
+            .update({
+              termo_aceito_em: nowIso,
+              termo_versao: 'v1-saude-suave',
+              termo_carimbo: carimboLocal,
+              termo_whatsapp_enviado_em: nowIso
+            })
+            .eq('id', currentSession.user.id)
+            .select('*')
+            .maybeSingle();
+
+          if (!error) {
+            saved = true;
+            if (data) currentProfile = data;
+          }
+        } catch (_) {}
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Confirmar';
+
+      if (!saved) {
+        if (msgEl) {
+          msgEl.textContent = 'Não foi possível salvar o aceite agora. Verifique sua conexão e tente novamente.';
+          msgEl.className = 'status-msg err';
+        }
+        return;
+      }
+
+      if (!currentProfile) currentProfile = {};
+      if (!currentProfile.termo_aceito_em) currentProfile.termo_aceito_em = nowIso;
+      if (!currentProfile.termo_carimbo) currentProfile.termo_carimbo = carimboFinal;
+      currentProfile.termo_versao = currentProfile.termo_versao || 'v1-saude-suave';
+
+      if (!waUrl) {
+        const msgWa = buildTermoWhatsAppMessage(nomeAtleta);
+        const whatsAluno = currentProfile.whatsapp || '';
+        waUrl = formatWhatsAppUrl(whatsAluno, msgWa);
+        if (!waUrl) {
+          waUrl = await requestProtectedMasterWhatsApp({
+            tipo: 'termo_adesao',
+            nome: nomeAtleta,
+            mensagem_formatada: msgWa
+          }, false);
+        }
+      }
+
+      document.getElementById('termo-modal').classList.remove('open');
+      syncAuthPanels();
+
+      if (waUrl) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        await showArenaNotice(
+          'Termo Confirmado',
+          `Aceite registrado com sucesso (${carimboFinal}). Responda "Eu concordo" no WhatsApp da Striker MMA para concluir.`
+        );
+      }
     }
 
     async function handleStudentAlreadyPaid(checkbox) {
@@ -2234,7 +2476,6 @@
       wrap.innerHTML = faltosos.map(({ atleta, diasAusente }) => {
         const idSeg = escapeHtml(atleta.id || '');
         const nomeSeg = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
-        const userSeg = escapeHtml(atleta.usuario_mma || '');
         const whatsSeg = escapeHtml(atleta.whatsapp || '');
         const diaVenc = String(atleta.dia_vencimento || 15).padStart(2, '0');
 
@@ -2242,7 +2483,7 @@
           <div class="fighter-row" style="border-left:3px solid #38bdf8;">
             <div>
               <strong>${nomeSeg}</strong>
-              <div style="font-size:0.8rem; color:var(--text-muted);">${userSeg}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(atleta.usuario_mma || '')}</div>
               <div style="margin-top:5px;">
                 <span class="badge-status st-amber">Ausente há ${diasAusente} dias (Ciclo 14d)</span>
               </div>
@@ -2265,8 +2506,6 @@
     function buildPaymentActionRow(atleta, info, selectPrefix) {
       const idSeg = escapeHtml(atleta.id || '');
       const nomeSeg = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
-      const userSeg = escapeHtml(atleta.usuario_mma || '');
-      const diaStr = String(info.diaVenc).padStart(2, '0');
       const selectId = `${selectPrefix}-${idSeg.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
       const defaultMethod = atleta.pagamento_forma_informada || atleta.forma_pagamento || 'PIX';
 
@@ -2544,6 +2783,10 @@
             ? `<span class="badge-status st-blue">Marcou "Já paguei"</span>`
             : '';
 
+          const termoTag = atleta.termo_aceito_em
+            ? `<span class="badge-status st-green">Termo OK</span>`
+            : `<span class="badge-status st-amber">Termo Pendente</span>`;
+
           return `
             <div class="fighter-row ${payInfo.isOverdue ? 'alert-row' : ''}">
               <div>
@@ -2551,6 +2794,7 @@
                 <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro} &bull; WhatsApp: ${whatsSeguro}</div>
                 <div style="margin-top:6px; display:flex; gap:0.45rem; flex-wrap:wrap;">
                   <span class="badge-status ${badgeClass}">${badgeText}</span>
+                  ${termoTag}
                   ${sinalTag}
                 </div>
               </div>
@@ -2786,11 +3030,21 @@
       const reminderText = document.getElementById('aluno-reminder-text');
       const paymentBox = document.getElementById('aluno-payment-box');
       const talkBtn = document.getElementById('btn-falar-mestre-aluno');
+      const carimboEl = document.getElementById('aluno-termo-carimbo-display');
 
       if (isLogged) {
         const handle = (currentSession.user.email || '').replace('@striker.local', '');
         const nomeExibicao = (currentProfile && currentProfile.nome_completo) || handle || 'Atleta';
         document.getElementById('aluno-nome-display').textContent = nomeExibicao;
+
+        if (carimboEl) {
+          if (currentProfile && currentProfile.termo_carimbo) {
+            carimboEl.textContent = currentProfile.termo_carimbo;
+            carimboEl.style.display = 'inline-block';
+          } else {
+            carimboEl.style.display = 'none';
+          }
+        }
 
         syncStudentStatusBadgeAndContact();
 
@@ -2809,10 +3063,13 @@
 
         renderStudentPaymentBox();
         loadWeeklyAttendance(currentSession.user.id);
+        openTermoModalIfNeeded();
       } else {
         if (reminderBox) reminderBox.style.display = 'none';
         if (paymentBox) paymentBox.style.display = 'none';
         if (talkBtn) talkBtn.style.display = 'none';
+        if (carimboEl) carimboEl.style.display = 'none';
+        document.getElementById('termo-modal')?.classList.remove('open');
         resetAttendanceGrid();
       }
 
@@ -2889,6 +3146,7 @@
       }
       currentSession = null;
       currentProfile = null;
+      document.getElementById('termo-modal')?.classList.remove('open');
       resetAllFormsAndMessages();
       resetAdmDashboard();
       resetAttendanceGrid();
