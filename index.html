@@ -3,665 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#06070a" />
-  <link rel="manifest" href="manifest.json" />
-  <title>STRIKER MMA | Anderson "Astro da Maldade"</title>
+  <meta name="theme-color" content="#090c10" />
+  <title>STRIKER MMA • Arena &amp; Totem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap');
-
     :root {
-      --bg-arena: #06070a;
-      --surface-dark: rgba(13, 16, 22, 0.94);
-      --surface-card: rgba(17, 21, 29, 0.96);
-      --steel-light: #e2e8f0;
-      --steel-border: #2f3746;
-      --neon-red: #e11d38;
-      --neon-red-bright: #ff2e4c;
-      --neon-red-deep: #9f0d22;
-      --neon-red-glow: rgba(255, 46, 76, 0.32);
-      --fire-amber: #f59e0b;
+      --bg-main: #090c10;
+      --bg-card: #11161d;
+      --bg-elevated: #171e28;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --neon-red: #dc2626;
+      --neon-red-bright: #ef4444;
       --neon-green: #22c55e;
-      --text-main: #f1f5f9;
-      --text-muted: #9aa6b8;
+      --neon-amber: #f59e0b;
+      --neon-blue: #38bdf8;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-arena);
+      background: radial-gradient(circle at top, #18202c 0%, var(--bg-main) 62%);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
       line-height: 1.5;
-      background-image:
-        radial-gradient(ellipse 75% 46% at 50% 0%, rgba(225, 29, 56, 0.2) 0%, rgba(159, 13, 34, 0.08) 45%, rgba(6, 7, 10, 0.96) 85%),
-        radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.85) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='wire1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.24'/%3E%3Cstop offset='50%25' stop-color='%2394a3b8' stop-opacity='0.12'/%3E%3Cstop offset='100%25' stop-color='%231e293b' stop-opacity='0.18'/%3E%3C/linearGradient%3E%3ClinearGradient id='wire2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e2e8f0' stop-opacity='0.2'/%3E%3Cstop offset='50%25' stop-color='%2364748b' stop-opacity='0.1'/%3E%3Cstop offset='100%25' stop-color='%230f172a' stop-opacity='0.16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 32 L16 14 L32 32 L48 14 L64 32 M0 64 L16 46 L32 64 L48 46 L64 64' stroke='%23000000' stroke-opacity='0.75' stroke-width='3.2' transform='translate(1,2)'/%3E%3Cpath d='M0 0 L16 18 L32 0 L48 18 L64 0 M0 32 L16 50 L32 32 L48 50 L64 32' stroke='%23000000' stroke-opacity='0.75' stroke-width='3.2' transform='translate(1,2)'/%3E%3Cpath d='M-2 34 L16 14 L32 32 L48 14 L66 34 M-2 66 L16 46 L32 64 L48 46 L66 66' stroke='url(%23wire1)' stroke-width='1.9'/%3E%3Cpath d='M-2 -2 L16 18 L32 0 L48 18 L66 -2 M-2 30 L16 50 L32 32 L48 50 L66 30' stroke='url(%23wire2)' stroke-width='1.9'/%3E%3Cpath d='M13 15 L19 17 M45 15 L51 17 M13 47 L19 49 M45 47 L51 49' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
-      background-attachment: fixed;
-    }
-
-    body.totem-active .view-switcher,
-    body.totem-active #main-site-container,
-    body.totem-active #main-site-footer {
-      display: none !important;
-    }
-
-    body.totem-active #totem-kiosk-screen {
-      display: block !important;
     }
 
     .display-font {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
+      font-family: 'Chakra Petch', sans-serif;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
     }
 
-    header {
+    header.topbar {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(6, 7, 10, 0.95);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
-    }
-
-    .nav-wrap {
-      max-width: 1080px;
-      margin: 0 auto;
+      z-index: 30;
+      background: rgba(9, 12, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
       padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
+    .brand-logo {
+      display: inline-flex;
       align-items: center;
-      gap: 0.9rem;
-    }
-
-    .logo-octo {
-      width: 64px;
-      height: 64px;
-      background: #090b0f;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      clip-path: polygon(22% 0%, 78% 0%, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0% 78%, 0% 22%);
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(255, 46, 76, 0.24);
+      gap: 0.55rem;
       cursor: pointer;
       user-select: none;
     }
 
-    .logo-octo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.14);
-      display: block;
-      pointer-events: none;
-    }
-
-    .brand-title {
-      font-size: 1.45rem;
-      line-height: 1.1;
-      color: #ffffff;
-      letter-spacing: 0.09em;
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
+    .brand-badge {
+      background: var(--neon-red);
+      color: #fff;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      color: #ff6b7e;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 3px;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
     }
 
-    .view-switcher {
+    .nav-tabs {
       display: flex;
-      gap: 0.5rem;
-      width: 100%;
-      max-width: 560px;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      flex: 1 1 120px;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      border: 1px solid #ffffff;
-      color: #090c10;
-      padding: 0.62rem 0.65rem;
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.48rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
-      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
-      border-color: rgba(255, 160, 173, 0.85);
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
-      box-shadow: 0 0 16px var(--neon-red-glow);
-    }
-
-    .tab-btn:hover:not(.active) {
-      filter: brightness(0.96);
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #fff;
+      border-color: var(--neon-red-bright);
+      background: rgba(220, 38, 38, 0.18);
     }
 
     main {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 1.35rem 1.25rem 2.8rem;
+      padding: 1.5rem 1.25rem 3rem;
     }
 
     .view-section {
       display: none;
-      animation: slamIn 0.24s ease-out;
     }
 
     .view-section.active {
       display: block;
     }
 
-    @keyframes slamIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .champion-stage {
-      position: relative;
-      max-width: 490px;
-      margin: 0 auto 1.5rem;
-      padding: 0.45rem;
-      background: linear-gradient(180deg, rgba(255, 46, 76, 0.22) 0%, rgba(22, 27, 37, 0.9) 50%, rgba(12, 15, 21, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(225, 29, 56, 0.16);
-    }
-
-    .champion-stage img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: 360px;
-      object-fit: cover;
-      object-position: 50% 22%;
-      background-color: #07080b;
-      clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
-      filter: contrast(1.03) saturate(0.98);
-    }
-
-    .fight-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 0.88rem 1.4rem;
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      line-height: 1.15;
-      cursor: pointer;
-      border: none;
-      clip-path: polygon(13px 0%, 100% 0%, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0% 100%, 0% 13px);
-      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
-      text-decoration: none;
-    }
-
-    .fight-btn:active {
-      transform: scale(0.98);
-    }
-
-    .fight-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .fight-btn-red {
-      background: linear-gradient(180deg, #991126 0%, #520813 55%, #2a040a 100%);
-      color: #ffffff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-      border: 1.5px solid #ff4761;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 180, 190, 0.32),
-        inset 0 0 14px rgba(255, 46, 76, 0.3),
-        0 0 18px rgba(255, 46, 76, 0.3),
-        0 10px 22px rgba(0, 0, 0, 0.82);
-    }
-
-    .fight-btn-red:hover:not(:disabled) {
-      filter: brightness(1.09);
-    }
-
-    .fight-btn-steel,
-    .fight-btn-dark {
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 58%, #cbd5e1 100%);
-      color: #090c10;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14), 0 10px 20px rgba(0, 0, 0, 0.68);
-    }
-
-    .fight-btn-steel:hover:not(:disabled),
-    .fight-btn-dark:hover:not(:disabled) {
-      filter: brightness(0.96);
-    }
-
-    .fight-btn-green {
-      background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
-      color: #ffffff;
-      border: 1px solid #4ade80;
-    }
-
-    .fight-btn-amber {
-      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
-      color: #090c10;
-      border: 1.5px solid #fde68a;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
-    }
-
-    .fight-btn-amber:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
-    .quick-actions-wrap {
-      margin-bottom: 1.35rem;
-    }
-
-    .cta-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.95rem;
-    }
-
-    .vitrine-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .v-stat-pill {
-      background: linear-gradient(180deg, rgba(20, 25, 34, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-top: 2px solid var(--neon-red-bright);
-      padding: 0.85rem 1rem;
-      text-align: center;
-      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%, 0 10px);
-    }
-
-    .v-stat-num {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .v-stat-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .grid-2-vitrine {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.15rem;
-      margin-bottom: 1.25rem;
-    }
-
     .arena-card {
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.012) 0px,
-          rgba(255, 255, 255, 0.012) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.97) 100%);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-left: 3px solid var(--neon-red-bright);
-      padding: 1.35rem 1.4rem;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.25rem;
     }
 
     .arena-card.highlight-alert {
-      border: 1.5px solid rgba(255, 46, 76, 0.75);
-      border-left: 5px solid var(--neon-red-bright);
-      background:
-        linear-gradient(180deg, rgba(62, 11, 20, 0.55) 0%, rgba(15, 18, 25, 0.98) 100%);
-      box-shadow: 0 0 24px rgba(225, 29, 56, 0.22), 0 14px 30px rgba(0, 0, 0, 0.8);
+      border-color: rgba(239, 68, 68, 0.45);
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.16) 0%, var(--bg-card) 100%);
     }
 
-    .arena-card h3 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.7rem;
-      color: #ffffff;
+    .adm-section-gap {
+      margin-top: 1.25rem;
     }
 
-    .day-tabs {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.85rem;
-    }
-
-    .day-pill {
-      background: #f8fafc;
-      border: 1px solid #ffffff;
-      color: #090c10;
-      padding: 0.38rem 0.72rem;
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      cursor: pointer;
-      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-      transition: all 0.18s ease;
-    }
-
-    .day-pill.active {
-      background: linear-gradient(135deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
-      border-color: rgba(255, 160, 173, 0.85);
-      color: #ffffff;
-    }
-
-    .schedule-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.48rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      font-size: 0.9rem;
-      gap: 0.75rem;
-    }
-
-    .schedule-row:last-child {
-      border-bottom: none;
-    }
-
-    .mod-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.16rem 0.52rem;
-      background: rgba(255, 46, 76, 0.14);
-      border: 1px solid rgba(255, 71, 97, 0.4);
-      color: #fda4af;
-    }
-
-    .modality-grid {
+    .adm-grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
-    }
-
-    .modality-item {
-      background: rgba(10, 13, 19, 0.92);
-      border: 1px solid var(--steel-border);
-      padding: 0.65rem 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .modality-item strong {
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.98rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .modality-item span {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ff6b7e;
-      white-space: nowrap;
-    }
-
-    .price-tier {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.62rem 0.75rem;
-      background: rgba(10, 13, 19, 0.92);
-      border: 1px solid var(--steel-border);
-      margin-bottom: 0.55rem;
-    }
-
-    .price-tier:last-of-type {
-      margin-bottom: 0;
-    }
-
-    .price-tier.featured {
-      border-color: rgba(255, 71, 97, 0.65);
-      background: rgba(225, 29, 56, 0.1);
-    }
-
-    .price-val {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-    }
-
-    /* CONHEÇA NOSSO TIME */
-    .team-hero {
-      background:
-        linear-gradient(180deg, rgba(28, 33, 45, 0.96) 0%, rgba(12, 15, 21, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 4px solid var(--neon-red-bright);
-      padding: 1.35rem 1.45rem;
-      margin-bottom: 1.25rem;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-    }
-
-    .team-kicker {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ff6b7e;
-      margin-bottom: 0.35rem;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.15rem;
     }
 
-    .team-card {
-      background: linear-gradient(180deg, rgba(22, 27, 36, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-top: 3px solid var(--neon-red-bright);
-      padding: 1.25rem;
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%, 0 12px);
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-
-    .team-card.placeholder-card {
-      border-top-color: var(--fire-amber);
-      border-style: dashed;
-      background: rgba(14, 17, 24, 0.85);
-    }
-
-    .team-octo-avatar {
-      width: 66px;
-      height: 66px;
-      flex-shrink: 0;
-      background: #080a0e;
-      border: 1.5px solid rgba(255, 71, 97, 0.55);
-      clip-path: polygon(22% 0%, 78% 0%, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0% 78%, 0% 22%);
-      overflow: hidden;
+    .kpi-grid {
       display: grid;
-      place-items: center;
-      font-family: 'Oswald', sans-serif;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-bottom: 3px solid var(--neon-green);
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+    }
+
+    .kpi-num {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.85rem;
       font-weight: 700;
-      font-size: 1.15rem;
-      color: #fcd34d;
-    }
-
-    .team-octo-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 20%;
-      display: block;
-    }
-
-    .role-guard-box {
-      max-width: 520px;
-      margin: 0 auto 1.3rem;
-      background: linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-left: 4px solid var(--neon-red-bright);
-      padding: 1.3rem 1.4rem;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
-    }
-
-    @media (max-width: 780px) {
-      .cta-grid-3 {
-        grid-template-columns: 1fr;
-        gap: 0.8rem;
-      }
-      .grid-2-vitrine {
-        grid-template-columns: 1fr;
-      }
-      .grid-3 {
-        grid-template-columns: 1fr;
-        gap: 0.95rem;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .nav-wrap {
-        padding: 0.65rem 0.9rem;
-        gap: 0.75rem;
-      }
-      .logo-octo {
-        width: 58px;
-        height: 58px;
-      }
-      .brand-title {
-        font-size: 1.34rem;
-      }
-      .view-switcher {
-        max-width: 100%;
-      }
-      main {
-        padding: 0.9rem 0.9rem 2.2rem;
-      }
-      .champion-stage {
-        max-width: 360px;
-        margin-bottom: 1.4rem;
-      }
-      .champion-stage img {
-        aspect-ratio: 1 / 1;
-        max-height: 330px;
-        object-position: 50% 20%;
-      }
-      .vitrine-stats-bar {
-        grid-template-columns: 1fr;
-        gap: 0.65rem;
-      }
-      .modality-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .auth-box {
-      max-width: 450px;
-      margin: 0 auto 1.4rem;
-      background: var(--surface-dark);
-      border: 1px solid var(--steel-border);
-      border-top: 3px solid var(--neon-red-bright);
-      padding: 1.4rem;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      line-height: 1.1;
     }
 
     .field-group {
-      margin-bottom: 0.95rem;
+      margin-bottom: 0.85rem;
     }
 
     .field-label {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
       margin-bottom: 0.35rem;
     }
 
-    .field-input, .field-select {
+    .field-input,
+    .field-select {
       width: 100%;
-      padding: 0.74rem 0.85rem;
-      background: #090c11;
-      border: 1px solid var(--steel-border);
-      color: #ffffff;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.94rem;
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.65rem 0.78rem;
+      font-size: 0.92rem;
       outline: none;
     }
 
-    .field-input:focus, .field-select:focus {
+    .field-input:focus,
+    .field-select:focus {
       border-color: var(--neon-red-bright);
     }
 
@@ -672,365 +196,342 @@
     }
 
     .pass-wrap .field-input {
-      padding-right: 2.85rem;
+      padding-right: 2.6rem;
     }
 
     .hold-eye-btn {
       position: absolute;
       right: 0.45rem;
-      background: #f8fafc;
-      border: 1px solid #ffffff;
-      color: #090c10;
-      width: 2.15rem;
-      height: 2.15rem;
-      display: grid;
-      place-items: center;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
       cursor: pointer;
-      user-select: none;
-      font-size: 0.95rem;
+      padding: 0.25rem 0.4rem;
+      font-size: 1rem;
     }
 
-    .hold-eye-btn:active {
-      background: var(--neon-red);
-      border-color: var(--neon-red-bright);
-      color: #ffffff;
-    }
-
-    .status-msg {
-      margin-top: 0.8rem;
-      font-size: 0.86rem;
-      min-height: 1.2rem;
-      color: #93c5fd;
-    }
-
-    .status-msg.err { color: #fda4af; }
-    .status-msg.ok  { color: #86efac; }
-
-    .athlete-banner {
-      background: var(--surface-dark);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--steel-border);
-      border-left: 4px solid var(--neon-green);
-      padding: 1.2rem;
-      display: flex;
-      justify-content: space-between;
+    .fight-btn {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .athlete-banner.non-active {
-      border-left-color: var(--fire-amber);
-    }
-
-    .carimbo-tag {
-      display: inline-block;
-      margin-top: 0.45rem;
-      padding: 0.25rem 0.6rem;
-      font-size: 0.72rem;
+      justify-content: center;
+      gap: 0.4rem;
+      border: none;
+      border-radius: 6px;
+      padding: 0.72rem 1.15rem;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px dashed rgba(74, 222, 128, 0.55);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .totem-pin-card {
-      background: linear-gradient(180deg, rgba(25, 31, 43, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-left: 4px solid var(--neon-red-bright);
-      padding: 1.15rem 1.3rem;
-      margin-bottom: 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    .fight-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
-    .totem-pin-digits {
-      font-family: 'Oswald', sans-serif;
-      font-size: 2.1rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      color: #ffffff;
-      background: #07090d;
-      border: 1.5px solid rgba(255, 71, 97, 0.65);
-      padding: 0.45rem 1.05rem;
-      text-align: center;
-      box-shadow: 0 0 18px rgba(255, 46, 76, 0.22);
+    .fight-btn-red {
+      background: linear-gradient(135deg, var(--neon-red), #991b1b);
+      color: #fff;
     }
 
-    .reminder-box {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid #f59e0b;
-      border-left: 4px solid #f59e0b;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.85rem;
+    .fight-btn-green {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
     }
 
-    .payment-box {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      border-left: 4px solid var(--fire-amber);
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.2rem;
+    .fight-btn-steel {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
     }
 
     .badge-status {
-      padding: 0.4rem 0.85rem;
-      font-family: 'Inter', sans-serif;
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
 
-    .st-green { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #22c55e; }
-    .st-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid #f59e0b; }
-    .st-red   { background: rgba(255, 46, 76, 0.2); color: #fda4af; border: 1px solid var(--neon-red-bright); }
-    .st-blue  { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid #38bdf8; }
-
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.1rem;
-    }
-
-    .round-card {
-      background: #0e1219;
-      border: 1px solid var(--steel-border);
-      padding: 1rem 0.85rem;
-      text-align: center;
-      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
-    }
-
-    .checkin-cta {
-      width: 100%;
-      margin-top: 0.75rem;
-      padding: 0.68rem 0.5rem;
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      border: 1px solid #ffffff;
-      cursor: pointer;
-      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-    }
-
-    .c-present { background: linear-gradient(180deg, var(--neon-red-bright), var(--neon-red-deep)); border-color: #ff9aa8; color: #fff; }
-    .c-now     { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: #090c10; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .kpi-box {
-      background: var(--surface-card);
-      border: 1px solid var(--steel-border);
-      border-bottom: 3px solid #e2e8f0;
-      padding: 1rem;
-    }
-
-    .kpi-num {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 2.1rem;
-      line-height: 1.1;
-    }
-
-    .adm-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .adm-section-gap {
-      margin-bottom: 1.2rem;
-    }
+    .st-green { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .st-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .st-red { background: rgba(239, 68, 68, 0.2); color: #fda4af; }
+    .st-blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 
     .adm-list {
-      display: grid;
-      gap: 0.75rem;
-      align-content: start;
-    }
-
-    .empty-state {
-      background: var(--surface-card);
-      border: 1px dashed var(--steel-border);
-      padding: 1.2rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
 
     .fighter-row {
-      background: var(--surface-card);
-      border: 1px solid var(--steel-border);
-      padding: 1rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      gap: 0.85rem;
     }
 
     .fighter-row.alert-row {
-      border-color: rgba(255, 71, 97, 0.65);
-      background: rgba(38, 9, 15, 0.75);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .row-actions {
       display: flex;
+      align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
+    }
+
+    .empty-state {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 0.85rem;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 8px;
+      border: 1px dashed var(--border-subtle);
+    }
+
+    .status-msg {
+      margin-top: 0.6rem;
+      font-size: 0.84rem;
+      min-height: 1.1rem;
+    }
+
+    .status-msg.ok { color: #86efac; }
+    .status-msg.err { color: #fda4af; }
+
+    .day-pill {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .day-pill.active {
+      background: var(--neon-red);
+      color: #fff;
+      border-color: var(--neon-red);
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      padding: 0.65rem 0.8rem;
+      background: var(--bg-elevated);
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    .mod-tag {
+      font-size: 0.78rem;
+      color: #fca5a5;
+      font-weight: 600;
     }
 
     .adm-day-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 0.65rem;
-      margin-top: 0.85rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.65rem;
     }
 
     .adm-day-card {
-      background: #0b0e14;
-      border: 1px solid var(--steel-border);
-      padding: 0.75rem;
-      text-align: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
-    /* TELA DO TOTEM NO CAIXA */
+    .checkin-cta {
+      border: none;
+      border-radius: 6px;
+      padding: 0.55rem 0.7rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .checkin-cta.c-now {
+      background: var(--neon-red);
+      color: #fff;
+    }
+
+    .checkin-cta.c-present {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    #aluno-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.15rem;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      border-left: 4px solid var(--neon-green);
+      margin-bottom: 1rem;
+    }
+
+    #aluno-banner.non-active {
+      border-left-color: var(--neon-red-bright);
+    }
+
+    #aluno-reminder-box {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    #aluno-payment-box {
+      display: none;
+      margin-bottom: 1rem;
+    }
+
+    /* TELA DO TOTEM */
     #totem-kiosk-screen {
       display: none;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 1.25rem 1rem 3rem;
-      animation: slamIn 0.22s ease-out;
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.totem-active header.topbar,
+    body.totem-active main,
+    body.totem-active footer#main-site-footer {
+      display: none !important;
+    }
+
+    body.totem-active #totem-kiosk-screen {
+      display: flex;
     }
 
     .totem-shell {
-      background: linear-gradient(180deg, rgba(22, 27, 37, 0.97) 0%, rgba(11, 14, 20, 0.99) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      border-top: 4px solid var(--neon-red-bright);
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
       padding: 1.5rem;
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.88);
+    }
+
+    .team-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fca5a5;
     }
 
     .totem-pin-display {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 390px;
-      margin: 1rem auto 1.25rem;
+      gap: 0.65rem;
+      margin: 1rem 0 1.15rem;
     }
 
     .totem-pin-slot {
-      height: 76px;
-      background: #07090e;
-      border: 2px solid var(--steel-border);
-      display: grid;
-      place-items: center;
-      font-family: 'Oswald', sans-serif;
-      font-size: 2.3rem;
+      height: 3.3rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: #ffffff;
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      color: var(--text-muted);
     }
 
     .totem-pin-slot.filled {
       border-color: var(--neon-red-bright);
-      background: rgba(225, 29, 56, 0.14);
-      box-shadow: 0 0 16px rgba(255, 46, 76, 0.25);
+      color: #fff;
     }
 
     .totem-keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      max-width: 420px;
-      margin: 0 auto;
+      gap: 0.65rem;
     }
 
     .totem-key-btn {
-      min-height: 74px;
-      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
-      border: 1.5px solid #ffffff;
-      color: #090c10;
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.75rem;
+      height: 3.4rem;
+      background: var(--bg-elevated);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.25rem;
       font-weight: 700;
       cursor: pointer;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      transition: transform 0.1s ease, filter 0.15s ease;
-    }
-
-    .totem-key-btn:active {
-      transform: scale(0.96);
-      filter: brightness(0.9);
     }
 
     .totem-key-btn.key-clear {
-      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
-      border-color: #64748b;
-      color: #f8fafc;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+      color: #fcd34d;
     }
 
     .totem-key-btn.key-confirm {
-      background: linear-gradient(180deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
-      border-color: #ff9aa8;
-      color: #ffffff;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
+      background: var(--neon-green);
+      color: #052e16;
+      border-color: transparent;
     }
 
     .totem-feedback-box {
-      margin-top: 1.25rem;
-      padding: 1.25rem;
-      text-align: center;
       display: none;
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      text-align: center;
     }
 
     .totem-feedback-box.ok {
-      display: block;
-      background: rgba(22, 163, 74, 0.2);
-      border: 2px solid #22c55e;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.5);
       color: #dcfce7;
     }
 
     .totem-feedback-box.err {
-      display: block;
-      background: rgba(225, 29, 56, 0.22);
-      border: 2px solid var(--neon-red-bright);
-      color: #ffe4e6;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fee2e2;
     }
 
+    /* MODAIS */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: rgba(3, 4, 7, 0.88);
-      backdrop-filter: blur(8px);
-      display: none;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
       align-items: center;
       justify-content: center;
       padding: 1rem;
@@ -1042,491 +543,249 @@
 
     .modal-box {
       width: 100%;
-      max-width: 460px;
-      background: linear-gradient(180deg, #161b26 0%, #0b0e14 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-top: 3px solid var(--neon-red-bright);
-      padding: 1.35rem;
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.9);
-    }
-
-    .termo-box {
-      max-width: 540px;
-      border-top: 3px solid var(--neon-green);
+      border-radius: 10px;
+      padding: 1.25rem;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .termo-scroll {
-      max-height: 52vh;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      max-height: 220px;
       overflow-y: auto;
-      background: rgba(8, 11, 16, 0.92);
-      border: 1px solid var(--steel-border);
-      padding: 1rem;
-      margin-bottom: 0.95rem;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      line-height: 1.55;
-    }
-
-    .termo-scroll p {
-      margin-bottom: 0.75rem;
-    }
-
-    .termo-scroll p:last-child {
-      margin-bottom: 0;
-    }
-
-    .termo-scroll strong {
-      color: #ffffff;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
     }
 
     .dialog-msg {
-      color: #e2e8f0;
-      font-size: 0.94rem;
-      margin-bottom: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
     }
 
     .dialog-actions {
       display: flex;
-      gap: 0.65rem;
       justify-content: flex-end;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
     .guide-step {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--bg-elevated);
       border-left: 3px solid var(--neon-red-bright);
-      padding: 0.75rem 0.9rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 6px;
       margin-bottom: 0.75rem;
-      font-size: 0.88rem;
-      color: #cbd5e1;
+      font-size: 0.86rem;
     }
 
     .guide-step strong {
       display: block;
-      color: #ffffff;
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.96rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 0.2rem;
     }
 
-    footer {
+    footer#main-site-footer {
       text-align: center;
-      color: var(--text-muted);
+      padding: 1.5rem 1rem;
       font-size: 0.8rem;
-      padding: 1.2rem 1rem;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      background: rgba(6, 7, 10, 0.92);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="nav-wrap">
-      <div class="brand">
-        <div id="brand-logo-trigger" class="logo-octo" title="Toque 3 vezes rápido para o Modo Totem" onclick="handleBrandLogoTripleClick()">
-          <img src="strikerslogo.png" alt="Logo Striker MMA" />
-        </div>
-        <div>
-          <div class="brand-title display-font">STRIKER MMA</div>
-          <div class="brand-sub">Astro da Maldade &bull; Campeão de MMA</div>
-        </div>
-      </div>
-
-      <div class="view-switcher">
-        <button class="tab-btn active" data-view="vitrine" onclick="switchView('vitrine', this)">Vitrine</button>
-        <button class="tab-btn" data-view="time" onclick="switchView('time', this)">Nosso Time</button>
-        <button class="tab-btn" data-view="aluno" onclick="switchView('aluno', this)">Aluno</button>
-        <button class="tab-btn" data-view="adm" onclick="switchView('adm', this)">ADM Mestre</button>
-      </div>
+  <header class="topbar">
+    <div class="brand-logo" onclick="handleBrandLogoTripleClick()">
+      <span class="brand-badge">STRIKER MMA</span>
     </div>
+    <nav class="nav-tabs">
+      <button type="button" class="tab-btn active" data-view="vitrine" onclick="switchView('vitrine', this)">Grade &amp; Aula</button>
+      <button type="button" class="tab-btn" data-view="aluno" onclick="switchView('aluno', this)">Área do Atleta</button>
+      <button type="button" class="tab-btn" data-view="adm" onclick="switchView('adm', this)">Comando ADM</button>
+      <button type="button" class="tab-btn" onclick="handleInstallClick()">Instalar App</button>
+    </nav>
   </header>
 
-  <main id="main-site-container">
-    <!-- 1. VITRINE -->
+  <main>
+    <!-- VITRINE / GRADE -->
     <section id="view-vitrine" class="view-section active">
-      <div class="champion-stage">
-        <img src="fotoastro.png" alt='Mestre Anderson "Astro da Maldade" - Campeão de MMA' />
-      </div>
-
-      <div class="quick-actions-wrap">
-        <div class="cta-grid-3">
-          <button id="btn-acessar-sistema" type="button" class="fight-btn fight-btn-red" onclick="goToLoginSection()">
-            Acessar Sistema
-          </button>
-          <button id="btn-aula-experimental" type="button" class="fight-btn fight-btn-steel" onclick="openTrialModal()">
-            Aula Experimental Grátis
-          </button>
-          <button id="btn-baixar-app" type="button" class="fight-btn fight-btn-dark" onclick="handleInstallClick()">
-            Baixar App
-          </button>
-        </div>
-      </div>
-
-      <div class="vitrine-stats-bar">
-        <div class="v-stat-pill">
-          <div class="v-stat-num">37 AULAS</div>
-          <div class="v-stat-label">Por semana &bull; Manhã, tarde e noite</div>
-        </div>
-        <div class="v-stat-pill">
-          <div class="v-stat-num">SEG A SÁB</div>
-          <div class="v-stat-label">5 modalidades no tatame</div>
-        </div>
-        <div class="v-stat-pill">
-          <div class="v-stat-num">GRÁTIS</div>
-          <div class="v-stat-label">1ª aula experimental agendada</div>
-        </div>
-      </div>
-
-      <div class="grid-2-vitrine">
-        <div class="arena-card">
-          <h3>Grade de Horários</h3>
-          <div class="day-tabs" id="vitrine-day-tabs">
-            <button type="button" class="day-pill active" data-day="seg" onclick="selectVitrineDay('seg', this)">SEG</button>
-            <button type="button" class="day-pill" data-day="ter" onclick="selectVitrineDay('ter', this)">TER</button>
-            <button type="button" class="day-pill" data-day="qua" onclick="selectVitrineDay('qua', this)">QUA</button>
-            <button type="button" class="day-pill" data-day="qui" onclick="selectVitrineDay('qui', this)">QUI</button>
-            <button type="button" class="day-pill" data-day="sex" onclick="selectVitrineDay('sex', this)">SEX</button>
-            <button type="button" class="day-pill" data-day="sab" onclick="selectVitrineDay('sab', this)">SÁB</button>
+      <div class="arena-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <span class="team-kicker">ARACAJU - SE &bull; FAROLÂNDIA</span>
+            <h1 class="display-font" style="font-size:1.55rem;">Striker MMA • Grade Semanal</h1>
           </div>
-          <div id="vitrine-schedule-list"></div>
-        </div>
-
-        <div class="arena-card">
-          <h3>Modalidades na Semana</h3>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:0.8rem;">
-            Total de <strong style="color:#fff;">37 treinos semanais</strong> distribuídos entre trocação, queda e chão:
-          </p>
-          <div class="modality-grid">
-            <div class="modality-item">
-              <strong>Muay Thai</strong>
-              <span>17 aulas/sem</span>
-            </div>
-            <div class="modality-item">
-              <strong>MMA</strong>
-              <span>12 aulas/sem</span>
-            </div>
-            <div class="modality-item">
-              <strong>Boxe</strong>
-              <span>3 aulas/sem</span>
-            </div>
-            <div class="modality-item">
-              <strong>Kickboxing</strong>
-              <span>3 aulas/sem</span>
-            </div>
-            <div class="modality-item" style="grid-column: 1 / -1;">
-              <strong>Jiu-Jitsu</strong>
-              <span>2 aulas/sem</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="arena-card">
-          <h3>Planos Mensais</h3>
-          <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:0.75rem;">
-            Escolha quantas modalidades deseja treinar no mês:
-          </p>
-          <div class="price-tier">
-            <span style="font-size:0.9rem; font-weight:600;">1 Modalidade</span>
-            <span class="price-val">R$ 140<small style="font-size:0.72rem; color:var(--text-muted);">/mês</small></span>
-          </div>
-          <div class="price-tier">
-            <span style="font-size:0.9rem; font-weight:600;">2 Modalidades</span>
-            <span class="price-val">R$ 120<small style="font-size:0.72rem; color:var(--text-muted);">/mês</small></span>
-          </div>
-          <div class="price-tier featured">
-            <span style="font-size:0.9rem; font-weight:700; color:#fff;">3 Modalidades</span>
-            <span class="price-val" style="color:#ff6b7e;">R$ 110<small style="font-size:0.72rem; color:#fda4af;">/mês</small></span>
+          <div class="row-actions">
+            <button type="button" class="fight-btn fight-btn-red" onclick="openTrialModal()">Aula Experimental</button>
+            <button type="button" class="fight-btn fight-btn-steel" onclick="goToLoginSection()">Entrar (.mma)</button>
           </div>
         </div>
 
-        <div class="arena-card">
-          <h3>Localização</h3>
-          <p style="color:#ffffff; font-weight:700; font-size:0.95rem; margin-bottom:0.35rem;">
-            Av. Gov. Paulo Barreto, 878
-          </p>
-          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.95rem;">
-            Farolândia &bull; Aracaju - SE
-          </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Av.+Gov.+Paulo+Barreto,+878,+Farol%C3%A2ndia,+Aracaju+-+SE"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="fight-btn fight-btn-steel"
-            style="width:100%; padding:0.65rem 1rem; font-size:0.88rem;"
-          >
-            Abrir no Mapa
-          </a>
+        <div id="vitrine-day-tabs" style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.9rem;">
+          <button type="button" class="day-pill active" data-day="seg" onclick="selectVitrineDay('seg', this)">Seg</button>
+          <button type="button" class="day-pill" data-day="ter" onclick="selectVitrineDay('ter', this)">Ter</button>
+          <button type="button" class="day-pill" data-day="qua" onclick="selectVitrineDay('qua', this)">Qua</button>
+          <button type="button" class="day-pill" data-day="qui" onclick="selectVitrineDay('qui', this)">Qui</button>
+          <button type="button" class="day-pill" data-day="sex" onclick="selectVitrineDay('sex', this)">Sex</button>
+          <button type="button" class="day-pill" data-day="sab" onclick="selectVitrineDay('sab', this)">Sáb</button>
         </div>
 
-        <div class="arena-card">
-          <h3>Presença &amp; Mensalidade</h3>
-          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.75rem;">
-            Check-in direto no celular ou no totem do caixa, controle de frequência e lembretes do Mestre Anderson.
-          </p>
-          <button
-            type="button"
-            class="fight-btn fight-btn-red"
-            style="width:100%; padding:0.65rem 1rem; font-size:0.88rem;"
-            onclick="openTrialModal()"
-          >
-            Marcar Aula Experimental
-          </button>
-        </div>
+        <div id="vitrine-schedule-list"></div>
       </div>
     </section>
 
-    <!-- 2. CONHEÇA NOSSO TIME -->
-    <section id="view-time" class="view-section">
-      <div class="team-hero">
-        <span class="team-kicker">STRIKER MMA &bull; EQUIPE</span>
-        <h2 class="display-font" style="font-size:1.45rem; margin-bottom:0.35rem;">Conheça Nosso Time</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem;">
-          Quem comanda o tatame e conduz os treinos em Farolândia, Aracaju - SE. Estrutura visual inicial em construção para adicionarmos os integrantes aos poucos.
-        </p>
-      </div>
-
-      <div class="team-grid">
-        <article class="team-card">
-          <div class="team-octo-avatar">
-            <img src="fotoastro.png" alt='Mestre Anderson "Astro da Maldade"' />
-          </div>
-          <div>
-            <span class="team-kicker" style="margin-bottom:2px;">Comando &amp; Direção Técnica</span>
-            <h3 class="display-font" style="font-size:1.12rem; margin-bottom:0.35rem;">
-              Mestre Anderson "Astro da Maldade"
-            </h3>
-            <p style="color:var(--text-muted); font-size:0.86rem;">
-              Campeão de MMA e liderança técnica da Striker MMA. Base do cartão pronta para detalharmos conquistas, modalidades e biografia.
-            </p>
-          </div>
-        </article>
-
-        <article class="team-card placeholder-card">
-          <div class="team-octo-avatar">+</div>
-          <div>
-            <span class="team-kicker" style="color:#fcd34d; margin-bottom:2px;">Próximo Integrante</span>
-            <h3 class="display-font" style="font-size:1.12rem; margin-bottom:0.35rem;">
-              Novo Membro da Equipe
-            </h3>
-            <p style="color:var(--text-muted); font-size:0.86rem;">
-              Espaço reservado para incluirmos o próximo instrutor ou integrante na próxima etapa.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. ÁREA DO ALUNO -->
+    <!-- ÁREA DO ATLETA -->
     <section id="view-aluno" class="view-section">
-      <!-- Guarda exibida quando a sessão ativa pertence ao Mestre -->
-      <div id="master-in-student-guard" class="role-guard-box" style="display:none;">
-        <div class="team-kicker">Separação de Perfis</div>
-        <h3 class="display-font" style="font-size:1.22rem; margin-bottom:0.4rem;">Sessão do Mestre Ativa</h3>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
-          Você está conectado na conta de <strong style="color:#fff;">Mestre Anderson</strong>. Para entrar como atleta sem misturar os acessos, encerre a sessão do Mestre e faça login na conta do aluno.
-        </p>
-        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-          <button type="button" class="fight-btn fight-btn-red" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="logoutMasterAndOpenStudentLogin()">
-            Sair do Mestre e Entrar como Aluno
-          </button>
-          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="switchView('adm', document.querySelector('.tab-btn[data-view=\"adm\"]'))">
-            Voltar para ADM Mestre
-          </button>
-        </div>
+      <div id="master-in-student-guard" class="arena-card highlight-alert" style="display:none; margin-bottom:1rem;">
+        <p style="margin-bottom:0.75rem;">Você está autenticado como Mestre. Para testar ou entrar como atleta, encerre a sessão atual.</p>
+        <button type="button" class="fight-btn fight-btn-red" onclick="logoutMasterAndOpenStudentLogin()">Sair e Entrar como Atleta</button>
       </div>
 
-      <div id="aluno-login-panel" class="auth-box">
-        <h3 class="display-font" style="font-size:1.25rem; margin-bottom:0.4rem;">Acesso do Atleta</h3>
-        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
-          Entre com seu usuário no formato <strong>nome.mma</strong> (ex.: <code>carlos.mma</code>).
-        </p>
+      <div id="aluno-login-panel" class="arena-card" style="max-width:440px; margin:0 auto;">
+        <h2 class="display-font" style="font-size:1.3rem; margin-bottom:0.85rem;">Login do Atleta</h2>
         <form id="form-login-aluno" autocomplete="off" onsubmit="handleLogin(event, 'aluno')">
           <div class="field-group">
             <label class="field-label" for="login-aluno-user">Usuário MMA</label>
-            <input id="login-aluno-user" class="field-input" type="text" placeholder="ex: carlos.mma" required autocomplete="off" />
+            <input id="login-aluno-user" class="field-input" type="text" placeholder="ex: nome.mma" required autocomplete="off" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="login-aluno-pass">Senha (segure o olho para ver)</label>
+            <label class="field-label" for="login-aluno-pass">Senha</label>
             <div class="pass-wrap">
-              <input id="login-aluno-pass" class="field-input" type="password" placeholder="Digite sua senha" required autocomplete="new-password" />
+              <input id="login-aluno-pass" class="field-input" type="password" placeholder="Digite sua senha" required autocomplete="current-password" />
               <button type="button" class="hold-eye-btn" data-target="login-aluno-pass" aria-label="Segure para ver senha">👁</button>
             </div>
           </div>
-          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar no Tatame</button>
+          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar</button>
           <div id="msg-login-aluno" class="status-msg"></div>
         </form>
       </div>
 
       <div id="aluno-area-logada" style="display:none;">
-        <div id="aluno-banner" class="athlete-banner">
+        <div id="aluno-banner">
           <div>
-            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Atleta Conectado</div>
-            <h2 id="aluno-nome-display" class="display-font" style="font-size:1.4rem;">Atleta</h2>
-            <div id="aluno-termo-carimbo-display" class="carimbo-tag" style="display:none;"></div>
-          </div>
-          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
-            <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
-            <button
-              id="btn-falar-mestre-aluno"
-              type="button"
-              class="fight-btn fight-btn-amber"
-              style="display:none; padding:0.55rem 0.95rem; font-size:0.85rem;"
-              onclick="handleStudentTalkToMaster()"
-            >
-              Falar com o mestre
-            </button>
-            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.95rem; font-size:0.88rem;" onclick="logoutUser()">Sair</button>
-          </div>
-        </div>
-
-        <!-- CARTÃO DO PIN DE 4 DÍGITOS PARA O TOTEM DO CAIXA -->
-        <div id="aluno-totem-pin-card" class="totem-pin-card">
-          <div>
-            <div style="font-size:0.75rem; color:#ff6b7e; text-transform:uppercase; font-weight:700; letter-spacing:0.06em;">
-              Código do Totem (Caixa)
+            <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+              <strong id="aluno-nome-display" style="font-size:1.1rem;">Atleta</strong>
+              <span id="aluno-plano-badge" class="badge-status st-green">Plano Ativo</span>
             </div>
-            <h3 class="display-font" style="font-size:1.18rem; margin-top:2px;">Seu Número de Identificação</h3>
-            <p id="aluno-totem-pin-hint" style="color:var(--text-muted); font-size:0.86rem; margin-top:0.2rem;">
-              Digite esses 4 números no teclado do tablet no caixa para registrar sua entrada no treino.
-            </p>
+            <div id="aluno-termo-carimbo-display" style="display:none; font-size:0.76rem; color:#86efac; margin-top:0.25rem;"></div>
           </div>
-          <div id="aluno-totem-pin-value" class="totem-pin-digits">----</div>
+          <div class="row-actions">
+            <button id="btn-falar-mestre-aluno" type="button" class="fight-btn fight-btn-steel" style="display:none;" onclick="handleStudentTalkToMaster()">Falar com o Mestre</button>
+            <button type="button" class="fight-btn fight-btn-steel" onclick="logoutUser()">Sair</button>
+          </div>
         </div>
 
-        <div id="aluno-reminder-box" class="reminder-box" style="display:none;">
+        <div id="aluno-reminder-box">
           <div>
-            <div id="aluno-reminder-label" style="font-size:0.75rem; color:#fcd34d; text-transform:uppercase; font-weight:700;">Aviso do Mestre Anderson</div>
-            <div id="aluno-reminder-text" style="font-size:0.95rem; color:#fff; margin-top:2px; white-space:pre-line;"></div>
+            <strong id="aluno-reminder-label" style="display:block; font-size:0.86rem; color:#fcd34d;">Aviso</strong>
+            <span id="aluno-reminder-text" style="font-size:0.88rem;"></span>
           </div>
-          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.5rem 0.85rem; font-size:0.82rem;" onclick="dismissStudentReminder()">
-            Entendido
-          </button>
+          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.45rem 0.75rem; font-size:0.8rem;" onclick="dismissStudentReminder()">OK</button>
         </div>
 
-        <!-- CAIXINHA "JÁ PAGUEI" QUANDO HOUVER LEMBRETE DE PAGAMENTO OU PENDÊNCIA -->
-        <div id="aluno-payment-box" class="payment-box" style="display:none;">
-          <div style="font-size:0.76rem; color:#fcd34d; text-transform:uppercase; font-weight:700; margin-bottom:0.35rem;">
-            Confirmação de Mensalidade pelo Aluno
-          </div>
-          <p id="aluno-payment-hint" style="font-size:0.88rem; color:#e2e8f0; margin-bottom:0.8rem;">
-            Já efetuou o pagamento? Escolha a forma e marque <strong>Já paguei</strong> para avisar a confirmação do Mestre Anderson.
-          </p>
+        <div id="aluno-payment-box" class="arena-card highlight-alert">
+          <strong style="display:block; margin-bottom:0.5rem;">Confirmação de Pagamento</strong>
           <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
-            <select id="aluno-forma-pagamento" class="field-select" style="width:auto; min-width:170px; padding:0.58rem 0.75rem; font-size:0.88rem;" aria-label="Forma de pagamento">
+            <select id="aluno-forma-pagamento" class="field-select" style="width:auto;">
               <option value="PIX">PIX</option>
               <option value="Dinheiro">Dinheiro</option>
               <option value="Cartão de Crédito">Cartão de Crédito</option>
               <option value="Cartão de Débito">Cartão de Débito</option>
-              <option value="Outro / Acordo">Outro / Acordo</option>
             </select>
-            <label style="display:inline-flex; align-items:center; gap:0.45rem; cursor:pointer; font-size:0.92rem; font-weight:700; color:#ffffff; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); padding:0.55rem 0.85rem;">
-              <input id="chk-ja-paguei" type="checkbox" style="width:18px; height:18px; accent-color:#22c55e; cursor:pointer;" onchange="handleStudentAlreadyPaid(this)" />
-              <span>Já paguei</span>
+            <label style="display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer; font-size:0.88rem;">
+              <input id="chk-ja-paguei" type="checkbox" onchange="handleStudentAlreadyPaid(this)" />
+              Já paguei
             </label>
           </div>
-          <div id="aluno-payment-status" class="status-msg" style="margin-top:0.55rem;"></div>
+          <div id="aluno-payment-status" class="status-msg"></div>
         </div>
 
-        <div class="arena-card">
-          <h3>Tabela Semanal de Presença</h3>
-          <p style="color:var(--text-muted); font-size:0.9rem;">
-            Confirme sua presença no dia do treino ou use seu PIN de 4 dígitos no totem do caixa.
-          </p>
+        <div class="adm-grid-2">
+          <div class="arena-card">
+            <h3 style="margin-bottom:0.45rem;">Seu PIN do Totem (4 Dígitos)</h3>
+            <div id="aluno-totem-pin-value" class="display-font" style="font-size:2rem; color:#86efac; margin:0.35rem 0;">----</div>
+            <p id="aluno-totem-pin-hint" style="font-size:0.84rem; color:var(--text-muted);"></p>
+          </div>
 
-          <div class="week-grid" id="aluno-week-grid">
-            <div class="round-card">
-              <div class="display-font" style="font-size:1.02rem;">SEGUNDA</div>
-              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-              <button class="checkin-cta c-now" onclick="marcarPresenca('segunda', this)">MARCAR PRESENÇA</button>
-            </div>
-
-            <div class="round-card">
-              <div class="display-font" style="font-size:1.02rem;">QUARTA</div>
-              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-              <button class="checkin-cta c-now" onclick="marcarPresenca('quarta', this)">MARCAR PRESENÇA</button>
-            </div>
-
-            <div class="round-card">
-              <div class="display-font" style="font-size:1.02rem;">SEXTA</div>
-              <div style="font-size:0.8rem; color:var(--text-muted);">19:00 &bull; MMA</div>
-              <button class="checkin-cta c-now" onclick="marcarPresenca('sexta', this)">MARCAR PRESENÇA</button>
-            </div>
-
-            <div class="round-card">
-              <div class="display-font" style="font-size:1.02rem;">SÁBADO</div>
-              <div style="font-size:0.8rem; color:var(--text-muted);">09:30 &bull; Geral</div>
-              <button class="checkin-cta c-now" onclick="marcarPresenca('sabado', this)">MARCAR PRESENÇA</button>
+          <div class="arena-card">
+            <h3 style="margin-bottom:0.55rem;">Presença da Semana</h3>
+            <div id="aluno-week-grid" class="adm-day-grid">
+              <div class="adm-day-card">
+                <strong>SEGUNDA</strong>
+                <button type="button" class="checkin-cta c-now" onclick="marcarPresenca('segunda', this)">MARCAR PRESENÇA</button>
+              </div>
+              <div class="adm-day-card">
+                <strong>QUARTA</strong>
+                <button type="button" class="checkin-cta c-now" onclick="marcarPresenca('quarta', this)">MARCAR PRESENÇA</button>
+              </div>
+              <div class="adm-day-card">
+                <strong>SEXTA</strong>
+                <button type="button" class="checkin-cta c-now" onclick="marcarPresenca('sexta', this)">MARCAR PRESENÇA</button>
+              </div>
+              <div class="adm-day-card">
+                <strong>SÁBADO</strong>
+                <button type="button" class="checkin-cta c-now" onclick="marcarPresenca('sabado', this)">MARCAR PRESENÇA</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. ADM MESTRE -->
+    <!-- COMANDO ADM -->
     <section id="view-adm" class="view-section">
-      <div id="adm-login-panel" class="auth-box">
-        <h3 class="display-font" style="font-size:1.25rem; margin-bottom:0.4rem;">Comando do Mestre</h3>
-        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
-          Acesso restrito ao Mestre Anderson (<code>anderson.mma</code>).
-        </p>
+      <div id="adm-login-panel" class="arena-card" style="max-width:440px; margin:0 auto;">
+        <h2 class="display-font" style="font-size:1.3rem; margin-bottom:0.85rem;">Comando ADM</h2>
         <form id="form-login-adm" autocomplete="off" onsubmit="handleLogin(event, 'adm')">
           <div class="field-group">
-            <label class="field-label" for="login-adm-user">Usuário do Mestre</label>
-            <input id="login-adm-user" class="field-input" type="text" required autocomplete="off" />
+            <label class="field-label" for="login-adm-user">Usuário</label>
+            <input id="login-adm-user" class="field-input" type="text" placeholder="Digite o usuário" required autocomplete="off" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="login-adm-pass">Senha (segure o olho para ver)</label>
+            <label class="field-label" for="login-adm-pass">Senha</label>
             <div class="pass-wrap">
-              <input id="login-adm-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="new-password" />
+              <input id="login-adm-pass" class="field-input" type="password" placeholder="Digite a senha" required autocomplete="current-password" />
               <button type="button" class="hold-eye-btn" data-target="login-adm-pass" aria-label="Segure para ver senha">👁</button>
             </div>
           </div>
-          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar como ADM Mestre</button>
+          <button type="submit" class="fight-btn fight-btn-red" style="width:100%;">Entrar no Comando</button>
           <div id="msg-login-adm" class="status-msg"></div>
         </form>
       </div>
 
       <div id="adm-area-logada" style="display:none;">
-        <div class="athlete-banner" style="border-left-color: var(--neon-red-bright);">
-          <div>
-            <div style="font-size:0.75rem; color:#fda4af; text-transform:uppercase; font-weight:700;">Comando Geral</div>
-            <h2 id="adm-nome-display" class="display-font" style="font-size:1.4rem;">Mestre Anderson &bull; ADM</h2>
-          </div>
-          <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
-            <span style="font-size:0.9rem;">
-              Controle de faltosos: <strong style="background:#080a0f; border:1px solid var(--neon-red-bright); padding:0.35rem 0.7rem;">A CADA 14 DIAS</strong>
-            </span>
-            <button type="button" class="fight-btn fight-btn-red" style="padding:0.55rem 0.9rem; font-size:0.84rem;" onclick="activateTotemKioskMode()">
-              Abrir Modo Totem
-            </button>
-            <button type="button" class="fight-btn fight-btn-dark" style="padding:0.55rem 0.9rem; font-size:0.84rem;" onclick="openMasterDirectContact()">
-              Canal do Mestre
-            </button>
-            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.95rem; font-size:0.88rem;" onclick="logoutUser()">Sair</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.1rem;">
+          <h2 class="display-font" style="font-size:1.4rem;">Painel de Comando</h2>
+          <div class="row-actions">
+            <button type="button" class="fight-btn fight-btn-green" onclick="activateTotemKioskMode()">Ativar Modo Totem</button>
+            <button type="button" class="fight-btn fight-btn-steel" onclick="openMasterDirectContact()">WhatsApp do Mestre</button>
+            <button type="button" class="fight-btn fight-btn-steel" onclick="logoutUser()">Sair</button>
           </div>
         </div>
 
-        <!-- ALERTAS EM TEMPO REAL DO TOTEM (IRREGULARIDADES) -->
-        <div id="adm-totem-alerts-box" class="arena-card highlight-alert adm-section-gap" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+        <div id="adm-totem-alerts-box" class="arena-card highlight-alert adm-section-gap" style="display:none; margin-bottom:1.1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
             <h3 style="margin-bottom:0; color:#fda4af;">Alertas do Totem em Tempo Real</h3>
-            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.42rem 0.78rem; font-size:0.78rem;" onclick="clearTotemRealtimeAlerts()">
-              Limpar Alertas
-            </button>
+            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="clearTotemRealtimeAlerts()">Limpar</button>
           </div>
           <div id="adm-totem-alerts-list" class="adm-list"></div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div id="kpi-ativos" class="kpi-num">0</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">Ativos no Tatame</div>
+            <div id="kpi-ativos" class="kpi-num" style="color:#86efac;">0</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Atletas Ativos</div>
           </div>
           <div class="kpi-box" style="border-bottom-color:#f59e0b;">
             <div id="kpi-vencendo" class="kpi-num" style="color:#fcd34d;">0</div>
@@ -1542,7 +801,6 @@
           </div>
         </div>
 
-        <!-- SEÇÃO EM DESTAQUE: ALUNOS INADIMPLENTES -->
         <div id="adm-inadimplentes-destaque" class="arena-card highlight-alert adm-section-gap">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
             <h3 style="margin-bottom:0; color:#fda4af;">Alunos Inadimplentes</h3>
@@ -1593,7 +851,7 @@
           </div>
         </div>
 
-        <div class="adm-grid-2">
+        <div class="adm-grid-2 adm-section-gap">
           <div class="arena-card">
             <h3>Cadastrar Novo Atleta</h3>
             <form id="form-cadastrar-atleta" autocomplete="off" onsubmit="handleCreateAthlete(event)">
@@ -1676,35 +934,35 @@
       </div>
 
       <p style="text-align:center; color:var(--text-muted); font-size:0.78rem; margin-top:1.15rem;">
-        Para sair do Modo Totem, toque <strong>3 vezes rápidas</strong> na logo <strong>STRIKER MMA</strong> e informe a senha do Mestre.
+        Para sair do Modo Totem, toque <strong>3 vezes rápidas</strong> na logo <strong>STRIKER MMA</strong> e informe a senha do comando.
       </p>
     </div>
   </section>
 
-  <!-- MODAL DE AUTENTICAÇÃO DO MESTRE PARA ATIVAR/SAIR DO TOTEM -->
+  <!-- MODAL DE AUTENTICAÇÃO PARA ATIVAR/SAIR DO TOTEM -->
   <div id="totem-auth-modal" class="modal-backdrop" onclick="if(event.target === this) closeTotemAuthModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-        <h3 id="totem-auth-title" class="display-font" style="font-size:1.22rem;">Modo Totem • Login do Mestre</h3>
+        <h3 id="totem-auth-title" class="display-font" style="font-size:1.22rem;">Modo Totem • Acesso Restrito</h3>
         <button type="button" onclick="closeTotemAuthModal()" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
       </div>
       <p id="totem-auth-desc" style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
-        Confirme as credenciais do Mestre Anderson (<code>anderson.mma</code>) para travar ou destravar o tablet no caixa.
+        Confirme as credenciais autorizadas para travar ou destravar o tablet no caixa.
       </p>
       <form id="form-totem-auth" autocomplete="off" onsubmit="handleTotemMasterAuth(event)">
         <div class="field-group">
-          <label class="field-label" for="totem-auth-user">Usuário do Mestre</label>
-          <input id="totem-auth-user" class="field-input" type="text" value="" required autocomplete="off" />
+          <label class="field-label" for="totem-auth-user">Usuário</label>
+          <input id="totem-auth-user" class="field-input" type="text" placeholder="Digite o usuário" value="" required autocomplete="off" />
         </div>
         <div class="field-group">
-          <label class="field-label" for="totem-auth-pass">Senha do Mestre</label>
+          <label class="field-label" for="totem-auth-pass">Senha</label>
           <div class="pass-wrap">
-            <input id="totem-auth-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="new-password" />
+            <input id="totem-auth-pass" class="field-input" type="password" placeholder="Digite a senha" required autocomplete="new-password" />
             <button type="button" class="hold-eye-btn" data-target="totem-auth-pass" aria-label="Segure para ver senha">👁</button>
           </div>
         </div>
         <button id="btn-totem-auth-submit" type="submit" class="fight-btn fight-btn-red" style="width:100%;">
-          Confirmar Acesso do Mestre
+          Confirmar Acesso
         </button>
         <div id="msg-totem-auth" class="status-msg"></div>
       </form>
@@ -1713,7 +971,7 @@
 
   <!-- MODAL OBRIGATÓRIO DE PRIMEIRO ACESSO: TERMO DE ADESÃO SUAVE -->
   <div id="termo-modal" class="modal-backdrop">
-    <div class="modal-box termo-box">
+    <div class="modal-box">
       <div style="margin-bottom:0.75rem;">
         <div style="font-size:0.74rem; color:#86efac; text-transform:uppercase; font-weight:700; letter-spacing:0.06em;">
           Primeiro Acesso &bull; Validação Obrigatória
@@ -1724,7 +982,7 @@
       <div class="termo-scroll">
         <p><strong>TERMO DE ADESÃO E RESPONSABILIDADE DE SAÚDE — STRIKER MMA</strong></p>
         <p>
-          Eu, na condição de atleta/praticante (ou responsável legal, quando aplicável), declaro que adiro voluntariamente às atividades físicas e treinos ministrados na <strong>Striker MMA</strong>, sob orientação do <strong>Mestre Anderson ("Astro da Maldade")</strong>, na <strong>Av. Gov. Paulo Barreto, 878 — Farolândia, Aracaju - SE</strong>.
+          Eu, na condição de atleta/praticante (ou responsável legal, quando aplicável), declaro que adiro voluntariamente às atividades físicas e treinos ministrados na <strong>Striker MMA</strong>, sob orientação técnica no tatame, na <strong>Av. Gov. Paulo Barreto, 878 — Farolândia, Aracaju - SE</strong>.
         </p>
         <p>
           <strong>1. Ciência da Saúde e Aptidão Médica</strong><br />
@@ -1764,7 +1022,7 @@
         <button type="button" onclick="closeTrialModal()" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
       </div>
       <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1rem;">
-        Primeira aula gratuita com o Mestre Anderson. Envio direto pelo canal protegido do sistema.
+        Primeira aula gratuita. Envio direto pelo canal protegido do sistema.
       </p>
       <form id="form-aula-experimental" autocomplete="off" onsubmit="handleTrialSubmit(event)">
         <div class="field-group">
@@ -1798,7 +1056,7 @@
           </select>
         </div>
         <button id="btn-submit-trial" type="submit" class="fight-btn fight-btn-red" style="width:100%;">
-          Falar com o Professor
+          Falar com a Equipe
         </button>
         <div id="msg-trial" class="status-msg"></div>
       </form>
@@ -1848,7 +1106,7 @@
   </div>
 
   <footer id="main-site-footer">
-    STRIKER MMA &bull; Mestre Anderson "Astro da Maldade" &bull; Farolândia, Aracaju - SE &bull; Tech Basis
+    STRIKER MMA &bull; Farolândia, Aracaju - SE &bull; Tech Basis
   </footer>
 
   <script>
@@ -1868,9 +1126,8 @@
     let dialogResolver = null;
     let cachedAthletes = [];
 
-    // Estado do Totem e Gatilho Secreto (3 cliques)
     let logoClickTimestamps = [];
-    let totemPendingAction = null; // 'enter' | 'exit'
+    let totemPendingAction = null;
     let totemPinDigits = '';
     let totemBusy = false;
     let totemFeedbackTimer = null;
@@ -1994,16 +1251,16 @@
       const msgEl = document.getElementById('msg-totem-auth');
 
       if (totemPendingAction === 'exit') {
-        titleEl.textContent = 'Sair do Modo Totem • Mestre';
-        descEl.innerHTML = 'Digite a senha do Mestre Anderson (<code>anderson.mma</code>) para liberar o tablet do caixa.';
+        titleEl.textContent = 'Sair do Modo Totem • Acesso Restrito';
+        descEl.textContent = 'Digite as credenciais autorizadas para liberar o tablet do caixa.';
         btnEl.textContent = 'Destravar e Sair do Totem';
       } else {
-        titleEl.textContent = 'Ativar Modo Totem • Mestre';
-        descEl.innerHTML = 'Entre com o login e senha padrão do Mestre Anderson (<code>anderson.mma</code>) para travar esta tela no totem do caixa.';
+        titleEl.textContent = 'Ativar Modo Totem • Acesso Restrito';
+        descEl.textContent = 'Entre com usuário e senha autorizados para travar esta tela no totem do caixa.';
         btnEl.textContent = 'Entrar no Modo Totem';
       }
 
-      if (userEl) userEl.value = 'anderson.mma';
+      if (userEl) userEl.value = '';
       if (passEl) {
         passEl.value = '';
         passEl.type = 'password';
@@ -2015,7 +1272,7 @@
 
       document.getElementById('totem-auth-modal').classList.add('open');
       setTimeout(() => {
-        if (passEl) passEl.focus({ preventScroll: true });
+        if (userEl) userEl.focus({ preventScroll: true });
       }, 100);
     }
 
@@ -2034,12 +1291,12 @@
       const authEmail = normalizeMmaLogin(rawUser);
 
       if (authEmail !== 'anderson.mma@striker.local') {
-        msgEl.textContent = 'Use a conta anderson.mma para controlar o Modo Totem.';
+        msgEl.textContent = 'Credenciais sem permissão para esta operação.';
         msgEl.className = 'status-msg err';
         return;
       }
 
-      msgEl.textContent = 'Validando credenciais do Mestre...';
+      msgEl.textContent = 'Validando credenciais...';
       msgEl.className = 'status-msg';
 
       const { data, error } = await sbClient.auth.signInWithPassword({
@@ -2048,7 +1305,7 @@
       });
 
       if (error || !data || !data.session) {
-        msgEl.textContent = 'Usuário ou senha do Mestre inválidos.';
+        msgEl.textContent = 'Usuário ou senha inválidos.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -2057,7 +1314,7 @@
       await loadUserProfile(data.user);
 
       if (!isMasterAccount()) {
-        msgEl.textContent = 'Conta sem permissão de Mestre.';
+        msgEl.textContent = 'Conta sem permissão para esta operação.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -2133,7 +1390,7 @@
     }
 
     function getCurrentDayKeyForSchedule() {
-      const day = new Date().getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sab
+      const day = new Date().getDay();
       if (day === 1) return { key: 'segunda', label: 'Segunda-feira', modalidade: 'MMA', horario: '19:00' };
       if (day === 3) return { key: 'quarta',  label: 'Quarta-feira',  modalidade: 'MMA', horario: '19:00' };
       if (day === 5) return { key: 'sexta',   label: 'Sexta-feira',   modalidade: 'MMA', horario: '19:00' };
@@ -2234,119 +1491,44 @@
       updateTotemClockSubtitle();
 
       try {
-        const { data: alunoRow, error: alunoErr } = await sbClient
-          .from('alunos_academia')
-          .select('*')
-          .eq('checkin_pin', pin)
-          .maybeSingle();
-
-        if (alunoErr || !alunoRow) {
-          await notifyMasterRealtimeIrregularity('Tentativa com PIN de 4 dígitos não cadastrado.', pin, null);
-          showTotemFeedback(
-            'err',
-            'CÓDIGO NÃO ENCONTRADO',
-            `O PIN <strong>${escapeHtml(pin)}</strong> não corresponde a um atleta ativo. Procure a recepção.`
-          );
-          return;
-        }
-
-        let perfilRow = null;
-        const perfilLookupId = alunoRow.perfil_id || alunoRow.id;
-        if (perfilLookupId) {
-          const { data: pData } = await sbClient
-            .from('perfis')
-            .select('*')
-            .eq('id', perfilLookupId)
-            .maybeSingle();
-          perfilRow = pData || null;
-        }
-
-        const nomeAtleta =
-          alunoRow.nome_completo ||
-          perfilRow?.nome_completo ||
-          perfilRow?.usuario_mma ||
-          'Atleta';
-
-        const termoOk = Boolean(
-          alunoRow.termo_aceito_em ||
-          alunoRow.termo_assinado ||
-          perfilRow?.termo_aceito_em
-        );
-
-        const statusRaw = String(
-          alunoRow.status_plano ||
-          alunoRow.status ||
-          perfilRow?.status_plano ||
-          'ativo'
-        ).toLowerCase();
-
-        const cadastroAtivo = alunoRow.ativo === undefined ? true : Boolean(alunoRow.ativo);
-        const payInfo = getPaymentCycleInfo({
-          dia_vencimento: alunoRow.dia_vencimento || perfilRow?.dia_vencimento || 15,
-          status_plano: statusRaw
-        });
-
-        const problemas = [];
-        if (!cadastroAtivo || statusRaw === 'inativo' || statusRaw === 'bloqueado' || statusRaw === 'suspenso') {
-          problemas.push('Cadastro inativo ou bloqueado');
-        }
-        if (!termoOk) {
-          problemas.push('Termo de responsabilidade pendente');
-        }
-        if (payInfo.isOverdue || statusRaw === 'inadimplente' || statusRaw === 'atrasado' || statusRaw === 'pendente') {
-          problemas.push('Mensalidade em atraso ou pendente');
-        }
-
-        if (problemas.length > 0) {
-          const motivoTexto = problemas.join(' • ');
-          await notifyMasterRealtimeIrregularity(motivoTexto, pin, { nome_completo: nomeAtleta });
-          showTotemFeedback(
-            'err',
-            'ACESSO PENDENTE',
-            `<strong>${escapeHtml(nomeAtleta)}</strong><br/>${escapeHtml(motivoTexto)}.<br/>Procure a recepção ou o Mestre Anderson.`
-          );
-          return;
-        }
-
         const now = new Date();
         const dayInfo = getCurrentDayKeyForSchedule();
         const weekStart = getCurrentWeekStartIso();
         const horaFormatada = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
         const dataFormatada = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
 
-        const { error: presErr } = await sbClient
-          .from('presencas_semanais')
-          .upsert({
-            aluno_id: alunoRow.id,
-            semana_inicio: weekStart,
-            dia_semana: dayInfo.key,
-            modalidade: alunoRow.modalidade || dayInfo.modalidade,
-            horario: horaFormatada,
-            status: 'presente'
-          }, { onConflict: 'aluno_id,semana_inicio,dia_semana' });
+        const { data: rpcResult, error: rpcErr } = await sbClient.rpc('totem_checkin_by_pin', {
+          p_pin: pin,
+          p_semana_inicio: weekStart,
+          p_dia_semana: dayInfo.key,
+          p_horario: horaFormatada
+        });
 
-        if (presErr) {
+        if (rpcErr || !rpcResult) {
+          showTotemFeedback('err', 'FALHA NA CONSULTA', 'Erro ao validar o PIN no sistema. Procure a recepção.');
+          return;
+        }
+
+        const studentName = rpcResult.student_name || 'Atleta';
+
+        if (!rpcResult.allowed) {
+          const reasonText = rpcResult.reason || 'Pendência no cadastro';
+          await notifyMasterRealtimeIrregularity(reasonText, pin, { nome_completo: studentName });
           showTotemFeedback(
             'err',
-            'ERRO AO REGISTRAR',
-            'Não foi possível gravar a entrada agora. Tente novamente ou chame a recepção.'
+            'ACESSO PENDENTE',
+            `<strong>${escapeHtml(studentName)}</strong><br/>${escapeHtml(reasonText)}.<br/>Procure a recepção ou o comando da academia.`
           );
           return;
         }
 
-        if (perfilLookupId) {
-          try {
-            await sbClient
-              .from('perfis')
-              .update({ ultimo_treino: now.toISOString() })
-              .eq('id', perfilLookupId);
-          } catch (_) {}
-        }
+        const modalityText = rpcResult.modality || dayInfo.modalidade;
+        const timeText = rpcResult.time || horaFormatada;
 
         showTotemFeedback(
           'ok',
           'PRESENÇA LIBERADA',
-          `<strong>${escapeHtml(nomeAtleta)}</strong><br/>${escapeHtml(dayInfo.modalidade)} &bull; ${escapeHtml(dataFormatada)} às <strong>${escapeHtml(horaFormatada)}</strong>`
+          `<strong>${escapeHtml(studentName)}</strong><br/>${escapeHtml(modalityText)} &bull; ${escapeHtml(dataFormatada)} às <strong>${escapeHtml(timeText)}</strong>`
         );
       } catch (_) {
         showTotemFeedback('err', 'FALHA NA CONSULTA', 'Erro ao validar o PIN no sistema. Procure a recepção.');
@@ -2357,7 +1539,7 @@
       return [
         '🥊 *STRIKER MMA — AULA EXPERIMENTAL GRÁTIS* 💪',
         '',
-        'Olá, Mestre Anderson! 🔥 Novo pedido de aula experimental enviado pelo site:',
+        'Olá! 🔥 Novo pedido de aula experimental enviado pelo site:',
         '',
         `- *Nome:* ${nome}`,
         `- *Modalidade:* ${modalidade}`,
@@ -2463,7 +1645,7 @@
       });
 
       btn.disabled = true;
-      msgEl.textContent = 'Gerando contato protegido com o Mestre Anderson...';
+      msgEl.textContent = 'Gerando contato protegido...';
       msgEl.className = 'status-msg';
 
       const redirectUrl = await requestProtectedMasterWhatsApp({
@@ -2490,7 +1672,7 @@
     async function openMasterDirectContact() {
       const redirectUrl = await requestProtectedMasterWhatsApp({
         tipo: 'adm_canal',
-        solicitado_por: 'anderson.mma'
+        solicitado_por: 'comando.mma'
       }, true);
 
       if (redirectUrl) {
@@ -2505,7 +1687,7 @@
 
     async function handleStudentTalkToMaster() {
       if (!currentSession || !currentSession.access_token) {
-        await showArenaNotice('Sessão Expirada', 'Entre novamente com seu usuário .mma para falar com o Mestre.');
+        await showArenaNotice('Sessão Expirada', 'Entre novamente com seu usuário .mma para falar com a equipe.');
         return;
       }
 
@@ -2532,7 +1714,7 @@
       } catch (_) {}
 
       await showArenaNotice(
-        'Contato com o Mestre Anderson',
+        'Contato com a Academia',
         'Não foi possível abrir o link direto do WhatsApp no momento. Tente novamente em instantes.'
       );
     }
@@ -2753,7 +1935,7 @@
 
       checkbox.disabled = true;
       if (statusEl) {
-        statusEl.textContent = 'Enviando aviso de "Já paguei" para o Mestre Anderson...';
+        statusEl.textContent = 'Enviando aviso de "Já paguei"...';
         statusEl.className = 'status-msg';
       }
 
@@ -2794,7 +1976,7 @@
       }
 
       if (statusEl) {
-        statusEl.textContent = `Marcado como "Já paguei" (${formaInformada}). Aguardando a confirmação do Mestre Anderson na plataforma.`;
+        statusEl.textContent = `Marcado como "Já paguei" (${formaInformada}). Aguardando a confirmação na plataforma.`;
         statusEl.className = 'status-msg ok';
       }
       renderStudentPaymentBox();
@@ -2838,7 +2020,7 @@
       if (statusEl) {
         if (jaSinalizou) {
           const formaTxt = currentProfile.pagamento_forma_informada || 'informada';
-          statusEl.textContent = `Você marcou "Já paguei" (${formaTxt}). O Mestre Anderson confirmará o recebimento e a forma na plataforma.`;
+          statusEl.textContent = `Você marcou "Já paguei" (${formaTxt}). O recebimento e a forma serão confirmados na plataforma.`;
           statusEl.className = 'status-msg ok';
         } else {
           statusEl.textContent = '';
@@ -3142,7 +2324,7 @@
         pinValEl.textContent = '----';
         if (pinHintEl) {
           pinHintEl.textContent = termoOk
-            ? 'PIN ainda não atribuído. Contate o Mestre Anderson.'
+            ? 'PIN ainda não atribuído. Contate a recepção.'
             : 'Confirme o Termo de Adesão para gerar e liberar seu código de 4 dígitos do totem.';
         }
       }
@@ -3818,7 +3000,7 @@
 
     async function handleSendReminder(athleteId, nomeAtleta, whatsappAtleta, diaVenc, tipo = 'pagamento', diasAusente = null) {
       if (!currentSession || !currentSession.access_token) {
-        await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
+        await showArenaNotice('Sessão Expirada', 'A sessão expirou. Inicie sessão novamente.');
         return;
       }
 
@@ -3886,7 +3068,7 @@
       if (!confirmed) return;
 
       if (!currentSession || !currentSession.access_token) {
-        await showArenaNotice('Sessão Expirada', 'A sessão do Mestre expirou. Inicie sessão novamente.');
+        await showArenaNotice('Sessão Expirada', 'A sessão expirou. Inicie sessão novamente.');
         return;
       }
 
@@ -4044,8 +3226,8 @@
           const isFalta = String(currentProfile.lembrete_tipo || '').toLowerCase() === 'falta';
           if (reminderLabel) {
             reminderLabel.textContent = isFalta
-              ? 'Convite de Volta ao Tatame • Mestre Anderson'
-              : 'Lembrete de Mensalidade • Mestre Anderson';
+              ? 'Convite de Volta ao Tatame'
+              : 'Lembrete de Mensalidade';
           }
           reminderText.textContent = currentProfile.lembrete_msg;
           reminderBox.style.display = 'flex';
@@ -4104,7 +3286,7 @@
       }
 
       if (isAdmMode && authEmail !== 'anderson.mma@striker.local') {
-        msgEl.textContent = 'Apenas anderson.mma pode aceder ao comando do mestre.';
+        msgEl.textContent = 'Acesso permitido apenas ao comando autorizado.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -4164,7 +3346,7 @@
       }
 
       if (!currentSession || !currentSession.access_token) {
-        msgEl.textContent = 'Sessão do mestre expirada. Inicie sessão novamente.';
+        msgEl.textContent = 'Sessão expirada. Inicie sessão novamente.';
         msgEl.className = 'status-msg err';
         return;
       }
