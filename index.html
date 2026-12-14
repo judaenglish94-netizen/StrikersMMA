@@ -1672,7 +1672,7 @@
       </div>
 
       <p style="text-align:center; color:var(--text-muted); font-size:0.78rem; margin-top:1.15rem;">
-        Para sair do Modo Totem, toque <strong>3 vezes rápidas</strong> na logo <strong>STRIKER MMA</strong> e informe a senha do Mestre.
+        Para sair do Modo Totem, toque <strong>3 vezes rápidas</strong> na logo <strong>STRIKER MMA</strong> e informe a credencial do Mestre.
       </p>
     </div>
   </section>
@@ -1685,12 +1685,12 @@
         <button type="button" onclick="closeTotemAuthModal()" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
       </div>
       <p id="totem-auth-desc" style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
-        Confirme as credenciais do Mestre Anderson (<code>anderson.mma</code>) para travar ou destravar o tablet no caixa.
+        Confirme as credenciais do Mestre para travar ou destravar o tablet no caixa.
       </p>
       <form id="form-totem-auth" autocomplete="off" onsubmit="handleTotemMasterAuth(event)">
         <div class="field-group">
           <label class="field-label" for="totem-auth-user">Usuário do Mestre</label>
-          <input id="totem-auth-user" class="field-input" type="text" value="anderson.mma" required autocomplete="off" />
+          <input id="totem-auth-user" class="field-input" type="text" placeholder="Digite o usuário do mestre" required autocomplete="off" />
         </div>
         <div class="field-group">
           <label class="field-label" for="totem-auth-pass">Senha do Mestre</label>
@@ -1990,15 +1990,17 @@
 
       if (totemPendingAction === 'exit') {
         titleEl.textContent = 'Sair do Modo Totem • Mestre';
-        descEl.innerHTML = 'Digite a senha do Mestre Anderson (<code>anderson.mma</code>) para liberar o tablet do caixa.';
+        descEl.textContent = 'Informe o usuário e a senha do Mestre para liberar o tablet do caixa.';
         btnEl.textContent = 'Destravar e Sair do Totem';
       } else {
         titleEl.textContent = 'Ativar Modo Totem • Mestre';
-        descEl.innerHTML = 'Entre com o login e senha padrão do Mestre Anderson (<code>anderson.mma</code>) para travar esta tela no totem do caixa.';
+        descEl.textContent = 'Informe o usuário e a senha do Mestre para travar esta tela no totem do caixa.';
         btnEl.textContent = 'Entrar no Modo Totem';
       }
 
-      if (userEl) userEl.value = 'anderson.mma';
+      if (userEl) {
+        userEl.value = '';
+      }
       if (passEl) {
         passEl.value = '';
         passEl.type = 'password';
@@ -2010,11 +2012,18 @@
 
       document.getElementById('totem-auth-modal').classList.add('open');
       setTimeout(() => {
-        if (passEl) passEl.focus({ preventScroll: true });
+        if (userEl) userEl.focus({ preventScroll: true });
       }, 100);
     }
 
     function closeTotemAuthModal() {
+      const userEl = document.getElementById('totem-auth-user');
+      const passEl = document.getElementById('totem-auth-pass');
+      if (userEl) userEl.value = '';
+      if (passEl) {
+        passEl.value = '';
+        passEl.type = 'password';
+      }
       totemPendingAction = null;
       document.getElementById('totem-auth-modal').classList.remove('open');
     }
@@ -2029,12 +2038,12 @@
       const authEmail = normalizeMmaLogin(rawUser);
 
       if (authEmail !== 'anderson.mma@striker.local') {
-        msgEl.textContent = 'Use a conta anderson.mma para controlar o Modo Totem.';
+        msgEl.textContent = 'Credenciais de comando inválidas.';
         msgEl.className = 'status-msg err';
         return;
       }
 
-      msgEl.textContent = 'Validando credenciais do Mestre...';
+      msgEl.textContent = 'Validando acesso...';
       msgEl.className = 'status-msg';
 
       const { data, error } = await sbClient.auth.signInWithPassword({
@@ -2043,7 +2052,7 @@
       });
 
       if (error || !data || !data.session) {
-        msgEl.textContent = 'Usuário ou senha do Mestre inválidos.';
+        msgEl.textContent = 'Usuário ou senha inválidos.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -2052,7 +2061,7 @@
       await loadUserProfile(data.user);
 
       if (!isMasterAccount()) {
-        msgEl.textContent = 'Conta sem permissão de Mestre.';
+        msgEl.textContent = 'Credenciais de comando inválidas.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -2133,8 +2142,8 @@
       if (day === 3) return { key: 'quarta',  label: 'Quarta-feira',  modalidade: 'MMA', horario: '19:00' };
       if (day === 5) return { key: 'sexta',   label: 'Sexta-feira',   modalidade: 'MMA', horario: '19:00' };
       if (day === 6) return { key: 'sabado',  label: 'Sábado',        modalidade: 'Geral', horario: '09:30' };
-      const nomes = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-      return { key: `dia_${day}`, label: nomes[day], modalidade: 'Treino Livre', horario: 'Grade' };
+      const nomes = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+      return { key: nomes[day], label: nomes[day], modalidade: 'MMA', horario: '' };
     }
 
     async function notifyMasterRealtimeIrregularity(motivo, pinDigitado, alunoInfo) {
@@ -2214,13 +2223,13 @@
 
     async function totemSubmitPin() {
       if (totemBusy) return;
-      if (totemPinDigits.length !== 4) {
+      if (!/^\d{4}$/.test(totemPinDigits)) {
         showTotemFeedback('err', 'PIN INCOMPLETO', 'Digite os 4 números do seu código de identificação.');
         return;
       }
 
       if (!sbClient) {
-        showTotemFeedback('err', 'SEM CONEXÃO', 'Sistema sem conexão com o banco. Procure a recepção.');
+        showTotemFeedback('err', 'ACESSO INDISPONÍVEL', 'Não foi possível validar o PIN agora. Procure a recepção.');
         return;
       }
 
@@ -2242,15 +2251,15 @@
           p_horario: horaFormatada
         });
 
-        if (rpcErr || !rpcResult) {
-          showTotemFeedback('err', 'FALHA NA CONSULTA', 'Erro ao validar o PIN no sistema. Procure a recepção.');
+        if (rpcErr || !rpcResult || typeof rpcResult !== 'object') {
+          showTotemFeedback('err', 'ACESSO INDISPONÍVEL', 'Não foi possível validar o PIN agora. Procure a recepção.');
           return;
         }
 
-        const studentName = rpcResult.student_name || 'Atleta';
+        const studentName = String(rpcResult.student_name || 'Atleta');
 
         if (!rpcResult.allowed) {
-          const reasonText = rpcResult.reason || 'Pendência no cadastro';
+          const reasonText = String(rpcResult.reason || 'Pendência no cadastro');
           await notifyMasterRealtimeIrregularity(reasonText, pin, { nome_completo: studentName });
           showTotemFeedback(
             'err',
@@ -2260,8 +2269,8 @@
           return;
         }
 
-        const modalityText = rpcResult.modality || dayInfo.modalidade;
-        const timeText = rpcResult.time || horaFormatada;
+        const modalityText = String(rpcResult.modality || dayInfo.modalidade || 'MMA');
+        const timeText = String(rpcResult.time || horaFormatada);
 
         showTotemFeedback(
           'ok',
@@ -2269,7 +2278,7 @@
           `<strong>${escapeHtml(studentName)}</strong><br/>${escapeHtml(modalityText)} &bull; ${escapeHtml(dataFormatada)} às <strong>${escapeHtml(timeText)}</strong>`
         );
       } catch (_) {
-        showTotemFeedback('err', 'FALHA NA CONSULTA', 'Erro ao validar o PIN no sistema. Procure a recepção.');
+        showTotemFeedback('err', 'ACESSO INDISPONÍVEL', 'Não foi possível validar o PIN agora. Procure a recepção.');
       }
     }
 
@@ -2403,7 +2412,7 @@
         return;
       }
 
-      msgEl.textContent = 'Ative a Secret WHATSAPP_MESTRE e a rota /public/experimental no Cloudflare Worker.';
+      msgEl.textContent = 'Canal temporariamente indisponível. Tente novamente em instantes.';
       msgEl.className = 'status-msg err';
     }
 
@@ -2417,8 +2426,8 @@
         window.open(redirectUrl, '_blank', 'noopener,noreferrer');
       } else {
         await showArenaNotice(
-          'Canal Protegido via Worker',
-          'Configure a Secret WHATSAPP_MESTRE no Cloudflare Worker para abrir o link direto sem expor o telefone no site.'
+          'Canal Indisponível',
+          'Não foi possível abrir o canal direto no momento. Tente novamente em instantes.'
         );
       }
     }
@@ -3327,7 +3336,7 @@
 
           if (error) {
             btn.disabled = false;
-            await showArenaNotice('Erro ao Registrar Presença', error.message || 'Não foi possível salvar a presença do atleta.');
+            await showArenaNotice('Erro ao Registrar Presença', 'Não foi possível salvar a presença do atleta.');
             return;
           }
 
@@ -3341,7 +3350,7 @@
           }
         } catch (_) {
           btn.disabled = false;
-          await showArenaNotice('Erro de Rede', 'Falha ao comunicar com o Supabase.');
+          await showArenaNotice('Erro de Rede', 'Falha ao comunicar com o servidor.');
           return;
         }
       }
@@ -3593,7 +3602,7 @@
       if (!updated) {
         await showArenaNotice(
           'Atenção na Confirmação',
-          'Não foi possível atualizar o status no banco/Worker. Verifique as permissões ou a rota /admin/confirm-payment.'
+          'Não foi possível atualizar o pagamento no momento. Tente novamente em instantes.'
         );
         return;
       }
@@ -3834,7 +3843,7 @@
 
         await loadAdmAthletes();
       } catch (_) {
-        await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Worker para excluir o atleta.');
+        await showArenaNotice('Erro de Rede', 'Não foi possível concluir a exclusão no momento.');
         btn.disabled = false;
         btn.textContent = originalText;
       }
@@ -4030,7 +4039,7 @@
       }
 
       if (!sbClient) {
-        msgEl.textContent = 'Cliente Supabase não carregado.';
+        msgEl.textContent = 'Serviço indisponível no momento.';
         msgEl.className = 'status-msg err';
         return;
       }
@@ -4089,7 +4098,7 @@
         return;
       }
 
-      msgEl.textContent = 'A registar atleta via Worker...';
+      msgEl.textContent = 'A registar atleta...';
       msgEl.className = 'status-msg';
 
       try {
@@ -4112,7 +4121,7 @@
 
         const payload = await res.json().catch(() => ({}));
         if (!res.ok) {
-          msgEl.textContent = payload.error || 'Falha ao registar atleta no Worker.';
+          msgEl.textContent = payload.error || 'Falha ao registar atleta.';
           msgEl.className = 'status-msg err';
           return;
         }
@@ -4122,7 +4131,7 @@
         msgEl.className = 'status-msg ok';
         await loadAdmAthletes();
       } catch (_) {
-        msgEl.textContent = 'Erro de rede ao comunicar com o Worker.';
+        msgEl.textContent = 'Erro de rede ao comunicar com o servidor.';
         msgEl.className = 'status-msg err';
       }
     }
@@ -4154,14 +4163,14 @@
           }, { onConflict: 'aluno_id,semana_inicio,dia_semana' });
 
         if (error) {
-          await showArenaNotice('Erro ao Gravar Presença', error.message || 'Não foi possível registar a presença na base de dados.');
+          await showArenaNotice('Erro ao Gravar Presença', 'Não foi possível registar a presença no momento.');
           btn.disabled = false;
           return;
         }
 
         await loadWeeklyAttendance(currentSession.user.id);
       } catch (_) {
-        await showArenaNotice('Erro de Rede', 'Não foi possível comunicar com o Supabase para registar a presença.');
+        await showArenaNotice('Erro de Rede', 'Não foi possível registar a presença no momento.');
         btn.disabled = false;
       }
     }
