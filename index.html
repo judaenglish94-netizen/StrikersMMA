@@ -51,6 +51,16 @@
       background-attachment: fixed;
     }
 
+    body.totem-active .view-switcher,
+    body.totem-active #main-site-container,
+    body.totem-active #main-site-footer {
+      display: none !important;
+    }
+
+    body.totem-active #totem-kiosk-screen {
+      display: block !important;
+    }
+
     .display-font {
       font-family: 'Oswald', sans-serif;
       font-weight: 700;
@@ -97,6 +107,8 @@
       overflow: hidden;
       flex-shrink: 0;
       box-shadow: 0 0 18px rgba(255, 46, 76, 0.24);
+      cursor: pointer;
+      user-select: none;
     }
 
     .logo-octo img {
@@ -105,6 +117,7 @@
       object-fit: cover;
       transform: scale(1.14);
       display: block;
+      pointer-events: none;
     }
 
     .brand-title {
@@ -552,16 +565,15 @@
       display: block;
     }
 
-   .role-guard-box {
-  max-width: 520px;
-  margin: 0 auto 1.3rem;
-  background: linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-left: 4px solid var(--neon-red-bright);
-  padding: 1.3rem 1.4rem;
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
-}
+    .role-guard-box {
+      max-width: 520px;
+      margin: 0 auto 1.3rem;
+      background: linear-gradient(180deg, rgba(24, 29, 39, 0.96) 0%, rgba(13, 16, 22, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-left: 4px solid var(--neon-red-bright);
+      padding: 1.3rem 1.4rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.72);
     }
 
     @media (max-width: 780px) {
@@ -724,6 +736,33 @@
       border: 1px dashed rgba(74, 222, 128, 0.55);
     }
 
+    .totem-pin-card {
+      background: linear-gradient(180deg, rgba(25, 31, 43, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 4px solid var(--neon-red-bright);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+
+    .totem-pin-digits {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: #ffffff;
+      background: #07090d;
+      border: 1.5px solid rgba(255, 71, 97, 0.65);
+      padding: 0.45rem 1.05rem;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(255, 46, 76, 0.22);
+    }
+
     .reminder-box {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid #f59e0b;
@@ -876,6 +915,115 @@
       text-align: center;
     }
 
+    /* TELA DO TOTEM NO CAIXA */
+    #totem-kiosk-screen {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+      animation: slamIn 0.22s ease-out;
+    }
+
+    .totem-shell {
+      background: linear-gradient(180deg, rgba(22, 27, 37, 0.97) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-top: 4px solid var(--neon-red-bright);
+      padding: 1.5rem;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.88);
+    }
+
+    .totem-pin-display {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      max-width: 390px;
+      margin: 1rem auto 1.25rem;
+    }
+
+    .totem-pin-slot {
+      height: 76px;
+      background: #07090e;
+      border: 2px solid var(--steel-border);
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .totem-pin-slot.filled {
+      border-color: var(--neon-red-bright);
+      background: rgba(225, 29, 56, 0.14);
+      box-shadow: 0 0 16px rgba(255, 46, 76, 0.25);
+    }
+
+    .totem-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .totem-key-btn {
+      min-height: 74px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+      border: 1.5px solid #ffffff;
+      color: #090c10;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .totem-key-btn:active {
+      transform: scale(0.96);
+      filter: brightness(0.9);
+    }
+
+    .totem-key-btn.key-clear {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      border-color: #64748b;
+      color: #f8fafc;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+    }
+
+    .totem-key-btn.key-confirm {
+      background: linear-gradient(180deg, var(--neon-red-bright) 0%, var(--neon-red-deep) 100%);
+      border-color: #ff9aa8;
+      color: #ffffff;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+    }
+
+    .totem-feedback-box {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      text-align: center;
+      display: none;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+
+    .totem-feedback-box.ok {
+      display: block;
+      background: rgba(22, 163, 74, 0.2);
+      border: 2px solid #22c55e;
+      color: #dcfce7;
+    }
+
+    .totem-feedback-box.err {
+      display: block;
+      background: rgba(225, 29, 56, 0.22);
+      border: 2px solid var(--neon-red-bright);
+      color: #ffe4e6;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -979,7 +1127,7 @@
   <header>
     <div class="nav-wrap">
       <div class="brand">
-        <div class="logo-octo">
+        <div id="brand-logo-trigger" class="logo-octo" title="Toque 3 vezes rápido para o Modo Totem" onclick="handleBrandLogoTripleClick()">
           <img src="strikerslogo.png" alt="Logo Striker MMA" />
         </div>
         <div>
@@ -997,7 +1145,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-site-container">
     <!-- 1. VITRINE -->
     <section id="view-vitrine" class="view-section active">
       <div class="champion-stage">
@@ -1119,7 +1267,7 @@
         <div class="arena-card">
           <h3>Presença &amp; Mensalidade</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.75rem;">
-            Check-in direto no celular, controle de frequência e lembretes do Mestre Anderson antes do vencimento.
+            Check-in direto no celular ou no totem do caixa, controle de frequência e lembretes do Mestre Anderson.
           </p>
           <button
             type="button"
@@ -1133,7 +1281,7 @@
       </div>
     </section>
 
-    <!-- 2. CONHEÇA NOSSO TIME (BASE VISUAL INICIAL) -->
+    <!-- 2. CONHEÇA NOSSO TIME -->
     <section id="view-time" class="view-section">
       <div class="team-hero">
         <span class="team-kicker">STRIKER MMA &bull; EQUIPE</span>
@@ -1178,21 +1326,19 @@
     <section id="view-aluno" class="view-section">
       <!-- Guarda exibida quando a sessão ativa pertence ao Mestre -->
       <div id="master-in-student-guard" class="role-guard-box" style="display:none;">
-  <div class="team-kicker">Separação de Perfis</div>
-  <h3 class="display-font" style="font-size:1.22rem; margin-bottom:0.4rem;">Sessão do Mestre Ativa</h3>
-  <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
-    Você está conectado na conta de <strong style="color:#fff;">Mestre Anderson</strong>. Para entrar como atleta sem misturar os acessos, encerre a sessão do Mestre e faça login na conta do aluno.
-  </p>
-  <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-    <button type="button" class="fight-btn fight-btn-red" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="logoutMasterAndOpenStudentLogin()">
-      Sair do Mestre e Entrar como Aluno
-    </button>
-    <button type="button" class="fight-btn fight-btn-steel" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="switchView('adm', document.querySelector('.tab-btn[data-view=\"adm\"]'))">
-      Voltar para ADM Mestre
-    </button>
-  </div>
-</div>
-      </div>
+        <div class="team-kicker">Separação de Perfis</div>
+        <h3 class="display-font" style="font-size:1.22rem; margin-bottom:0.4rem;">Sessão do Mestre Ativa</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+          Você está conectado na conta de <strong style="color:#fff;">Mestre Anderson</strong>. Para entrar como atleta sem misturar os acessos, encerre a sessão do Mestre e faça login na conta do aluno.
+        </p>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <button type="button" class="fight-btn fight-btn-red" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="logoutMasterAndOpenStudentLogin()">
+            Sair do Mestre e Entrar como Aluno
+          </button>
+          <button type="button" class="fight-btn fight-btn-steel" style="padding:0.62rem 1rem; font-size:0.86rem;" onclick="switchView('adm', document.querySelector('.tab-btn[data-view=\"adm\"]'))">
+            Voltar para ADM Mestre
+          </button>
+        </div>
       </div>
 
       <div id="aluno-login-panel" class="auth-box">
@@ -1239,6 +1385,20 @@
           </div>
         </div>
 
+        <!-- CARTÃO DO PIN DE 4 DÍGITOS PARA O TOTEM DO CAIXA -->
+        <div id="aluno-totem-pin-card" class="totem-pin-card">
+          <div>
+            <div style="font-size:0.75rem; color:#ff6b7e; text-transform:uppercase; font-weight:700; letter-spacing:0.06em;">
+              Código do Totem (Caixa)
+            </div>
+            <h3 class="display-font" style="font-size:1.18rem; margin-top:2px;">Seu Número de Identificação</h3>
+            <p id="aluno-totem-pin-hint" style="color:var(--text-muted); font-size:0.86rem; margin-top:0.2rem;">
+              Digite esses 4 números no teclado do tablet no caixa para registrar sua entrada no treino.
+            </p>
+          </div>
+          <div id="aluno-totem-pin-value" class="totem-pin-digits">----</div>
+        </div>
+
         <div id="aluno-reminder-box" class="reminder-box" style="display:none;">
           <div>
             <div id="aluno-reminder-label" style="font-size:0.75rem; color:#fcd34d; text-transform:uppercase; font-weight:700;">Aviso do Mestre Anderson</div>
@@ -1276,7 +1436,7 @@
         <div class="arena-card">
           <h3>Tabela Semanal de Presença</h3>
           <p style="color:var(--text-muted); font-size:0.9rem;">
-            Confirme sua presença no dia do treino. Sem marcação até o fim do dia, registra falta automaticamente.
+            Confirme sua presença no dia do treino ou use seu PIN de 4 dígitos no totem do caixa.
           </p>
 
           <div class="week-grid" id="aluno-week-grid">
@@ -1342,11 +1502,25 @@
             <span style="font-size:0.9rem;">
               Controle de faltosos: <strong style="background:#080a0f; border:1px solid var(--neon-red-bright); padding:0.35rem 0.7rem;">A CADA 14 DIAS</strong>
             </span>
+            <button type="button" class="fight-btn fight-btn-red" style="padding:0.55rem 0.9rem; font-size:0.84rem;" onclick="activateTotemKioskMode()">
+              Abrir Modo Totem
+            </button>
             <button type="button" class="fight-btn fight-btn-dark" style="padding:0.55rem 0.9rem; font-size:0.84rem;" onclick="openMasterDirectContact()">
               Canal do Mestre
             </button>
             <button type="button" class="fight-btn fight-btn-steel" style="padding:0.55rem 0.95rem; font-size:0.88rem;" onclick="logoutUser()">Sair</button>
           </div>
+        </div>
+
+        <!-- ALERTAS EM TEMPO REAL DO TOTEM (IRREGULARIDADES) -->
+        <div id="adm-totem-alerts-box" class="arena-card highlight-alert adm-section-gap" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+            <h3 style="margin-bottom:0; color:#fda4af;">Alertas do Totem em Tempo Real</h3>
+            <button type="button" class="fight-btn fight-btn-steel" style="padding:0.42rem 0.78rem; font-size:0.78rem;" onclick="clearTotemRealtimeAlerts()">
+              Limpar Alertas
+            </button>
+          </div>
+          <div id="adm-totem-alerts-list" class="adm-list"></div>
         </div>
 
         <div class="kpi-grid">
@@ -1465,6 +1639,78 @@
     </section>
   </main>
 
+  <!-- TELA DEDICADA DO TOTEM NO CAIXA (4 DÍGITOS) -->
+  <section id="totem-kiosk-screen">
+    <div class="totem-shell">
+      <div style="text-align:center; margin-bottom:0.6rem;">
+        <span class="team-kicker">TOTEM DO CAIXA &bull; CHECK-IN RÁPIDO</span>
+        <h2 class="display-font" style="font-size:1.65rem; margin-top:2px;">Digite Seu Código de 4 Dígitos</h2>
+        <p id="totem-clock-subtitle" style="color:var(--text-muted); font-size:0.88rem; margin-top:0.25rem;"></p>
+      </div>
+
+      <div class="totem-pin-display" aria-label="Código PIN de 4 dígitos">
+        <div id="totem-slot-0" class="totem-pin-slot">&bull;</div>
+        <div id="totem-slot-1" class="totem-pin-slot">&bull;</div>
+        <div id="totem-slot-2" class="totem-pin-slot">&bull;</div>
+        <div id="totem-slot-3" class="totem-pin-slot">&bull;</div>
+      </div>
+
+      <div class="totem-keypad">
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('1')">1</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('2')">2</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('3')">3</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('4')">4</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('5')">5</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('6')">6</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('7')">7</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('8')">8</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('9')">9</button>
+        <button type="button" class="totem-key-btn key-clear" onclick="totemClearPin()">LIMPAR</button>
+        <button type="button" class="totem-key-btn" onclick="totemPressDigit('0')">0</button>
+        <button type="button" class="totem-key-btn key-confirm" onclick="totemSubmitPin()">OK</button>
+      </div>
+
+      <div id="totem-feedback" class="totem-feedback-box" role="alert">
+        <div id="totem-feedback-title" class="display-font" style="font-size:1.35rem; margin-bottom:0.35rem;"></div>
+        <div id="totem-feedback-body" style="font-size:0.96rem;"></div>
+      </div>
+
+      <p style="text-align:center; color:var(--text-muted); font-size:0.78rem; margin-top:1.15rem;">
+        Para sair do Modo Totem, toque <strong>3 vezes rápidas</strong> na logo <strong>STRIKER MMA</strong> e informe a senha do Mestre.
+      </p>
+    </div>
+  </section>
+
+  <!-- MODAL DE AUTENTICAÇÃO DO MESTRE PARA ATIVAR/SAIR DO TOTEM -->
+  <div id="totem-auth-modal" class="modal-backdrop" onclick="if(event.target === this) closeTotemAuthModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <h3 id="totem-auth-title" class="display-font" style="font-size:1.22rem;">Modo Totem • Login do Mestre</h3>
+        <button type="button" onclick="closeTotemAuthModal()" style="background:#f8fafc; border:1px solid #ffffff; color:#090c10; width:2rem; height:2rem; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+      <p id="totem-auth-desc" style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
+        Confirme as credenciais do Mestre Anderson (<code>anderson.mma</code>) para travar ou destravar o tablet no caixa.
+      </p>
+      <form id="form-totem-auth" autocomplete="off" onsubmit="handleTotemMasterAuth(event)">
+        <div class="field-group">
+          <label class="field-label" for="totem-auth-user">Usuário do Mestre</label>
+          <input id="totem-auth-user" class="field-input" type="text" value="anderson.mma" required autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="totem-auth-pass">Senha do Mestre</label>
+          <div class="pass-wrap">
+            <input id="totem-auth-pass" class="field-input" type="password" placeholder="Digite a senha do mestre" required autocomplete="new-password" />
+            <button type="button" class="hold-eye-btn" data-target="totem-auth-pass" aria-label="Segure para ver senha">👁</button>
+          </div>
+        </div>
+        <button id="btn-totem-auth-submit" type="submit" class="fight-btn fight-btn-red" style="width:100%;">
+          Confirmar Acesso do Mestre
+        </button>
+        <div id="msg-totem-auth" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL OBRIGATÓRIO DE PRIMEIRO ACESSO: TERMO DE ADESÃO SUAVE -->
   <div id="termo-modal" class="modal-backdrop">
     <div class="modal-box termo-box">
@@ -1495,7 +1741,7 @@
       </div>
 
       <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.85rem;">
-        Ao clicar em <strong style="color:#fff;">Confirmar</strong>, seu aceite será salvo e o WhatsApp abrirá para você responder <strong style="color:#86efac;">Eu concordo</strong>.
+        Ao clicar em <strong style="color:#fff;">Confirmar</strong>, seu aceite será salvo, seu <strong>PIN de 4 dígitos do totem</strong> será gerado e o WhatsApp abrirá para você responder <strong style="color:#86efac;">Eu concordo</strong>.
       </p>
 
       <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
@@ -1601,7 +1847,7 @@
     </div>
   </div>
 
-  <footer>
+  <footer id="main-site-footer">
     STRIKER MMA &bull; Mestre Anderson "Astro da Maldade" &bull; Farolândia, Aracaju - SE &bull; Tech Basis
   </footer>
 
@@ -1609,6 +1855,7 @@
     const SUPABASE_URL = 'https://xhdbdbwxqwxlpnffkgku.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SQeEN2ri23KpDMeGQi4OvA_aAuyo1eJ';
     const WORKER_URL = 'https://strikermma.judaenglish94.workers.dev';
+    const TOTEM_STORAGE_KEY = 'striker_totem_kiosk_active_v1';
 
     const sbClient = window.supabase
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
@@ -1616,9 +1863,19 @@
 
     let currentSession = null;
     let currentProfile = null;
+    let currentStudentAcademiaRecord = null;
     let deferredInstallPrompt = null;
     let dialogResolver = null;
     let cachedAthletes = [];
+
+    // Estado do Totem e Gatilho Secreto (3 cliques)
+    let logoClickTimestamps = [];
+    let totemPendingAction = null; // 'enter' | 'exit'
+    let totemPinDigits = '';
+    let totemBusy = false;
+    let totemFeedbackTimer = null;
+    let totemRealtimeChannel = null;
+    let totemRealtimeAlerts = [];
 
     const VITRINE_SCHEDULES = {
       seg: [
@@ -1666,6 +1923,435 @@
       sexta:   { label: 'SEXTA',   modalidade: 'MMA', horario: '19:00' },
       sabado:  { label: 'SÁBADO',  modalidade: 'Geral', horario: '09:30' }
     };
+
+    function isTotemKioskPersisted() {
+      try {
+        return localStorage.getItem(TOTEM_STORAGE_KEY) === 'true';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setTotemKioskPersisted(active) {
+      try {
+        if (active) {
+          localStorage.setItem(TOTEM_STORAGE_KEY, 'true');
+        } else {
+          localStorage.removeItem(TOTEM_STORAGE_KEY);
+        }
+      } catch (_) {}
+    }
+
+    function updateTotemClockSubtitle() {
+      const el = document.getElementById('totem-clock-subtitle');
+      if (!el) return;
+      const now = new Date();
+      const dia = now.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+      const hora = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      el.textContent = `${dia.charAt(0).toUpperCase() + dia.slice(1)} • ${hora}`;
+    }
+
+    function applyTotemKioskState() {
+      const isTotem = isTotemKioskPersisted();
+      document.body.classList.toggle('totem-active', isTotem);
+      if (isTotem) {
+        updateTotemClockSubtitle();
+        totemClearPin();
+      }
+    }
+
+    function handleBrandLogoTripleClick() {
+      const now = Date.now();
+      logoClickTimestamps = logoClickTimestamps.filter(t => now - t < 1500);
+      logoClickTimestamps.push(now);
+
+      if (logoClickTimestamps.length >= 3) {
+        logoClickTimestamps = [];
+        if (isTotemKioskPersisted()) {
+          openTotemAuthModal('exit');
+        } else {
+          openTotemAuthModal('enter');
+        }
+      }
+    }
+
+    function activateTotemKioskMode() {
+      if (!isMasterAccount()) {
+        openTotemAuthModal('enter');
+        return;
+      }
+      setTotemKioskPersisted(true);
+      applyTotemKioskState();
+    }
+
+    function openTotemAuthModal(actionMode) {
+      totemPendingAction = actionMode === 'exit' ? 'exit' : 'enter';
+      const titleEl = document.getElementById('totem-auth-title');
+      const descEl = document.getElementById('totem-auth-desc');
+      const btnEl = document.getElementById('btn-totem-auth-submit');
+      const userEl = document.getElementById('totem-auth-user');
+      const passEl = document.getElementById('totem-auth-pass');
+      const msgEl = document.getElementById('msg-totem-auth');
+
+      if (totemPendingAction === 'exit') {
+        titleEl.textContent = 'Sair do Modo Totem • Mestre';
+        descEl.innerHTML = 'Digite a senha do Mestre Anderson (<code>anderson.mma</code>) para liberar o tablet do caixa.';
+        btnEl.textContent = 'Destravar e Sair do Totem';
+      } else {
+        titleEl.textContent = 'Ativar Modo Totem • Mestre';
+        descEl.innerHTML = 'Entre com o login e senha padrão do Mestre Anderson (<code>anderson.mma</code>) para travar esta tela no totem do caixa.';
+        btnEl.textContent = 'Entrar no Modo Totem';
+      }
+
+      if (userEl) userEl.value = 'anderson.mma';
+      if (passEl) {
+        passEl.value = '';
+        passEl.type = 'password';
+      }
+      if (msgEl) {
+        msgEl.textContent = '';
+        msgEl.className = 'status-msg';
+      }
+
+      document.getElementById('totem-auth-modal').classList.add('open');
+      setTimeout(() => {
+        if (passEl) passEl.focus({ preventScroll: true });
+      }, 100);
+    }
+
+    function closeTotemAuthModal() {
+      totemPendingAction = null;
+      document.getElementById('totem-auth-modal').classList.remove('open');
+    }
+
+    async function handleTotemMasterAuth(event) {
+      event.preventDefault();
+      if (!sbClient) return;
+
+      const rawUser = document.getElementById('totem-auth-user').value;
+      const pass = document.getElementById('totem-auth-pass').value;
+      const msgEl = document.getElementById('msg-totem-auth');
+      const authEmail = normalizeMmaLogin(rawUser);
+
+      if (authEmail !== 'anderson.mma@striker.local') {
+        msgEl.textContent = 'Use a conta anderson.mma para controlar o Modo Totem.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      msgEl.textContent = 'Validando credenciais do Mestre...';
+      msgEl.className = 'status-msg';
+
+      const { data, error } = await sbClient.auth.signInWithPassword({
+        email: authEmail,
+        password: pass
+      });
+
+      if (error || !data || !data.session) {
+        msgEl.textContent = 'Usuário ou senha do Mestre inválidos.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      currentSession = data.session;
+      await loadUserProfile(data.user);
+
+      if (!isMasterAccount()) {
+        msgEl.textContent = 'Conta sem permissão de Mestre.';
+        msgEl.className = 'status-msg err';
+        return;
+      }
+
+      const mode = totemPendingAction;
+      closeTotemAuthModal();
+
+      if (mode === 'exit') {
+        setTotemKioskPersisted(false);
+        applyTotemKioskState();
+        switchView('adm', document.querySelector('.tab-btn[data-view="adm"]'));
+      } else {
+        setTotemKioskPersisted(true);
+        applyTotemKioskState();
+      }
+    }
+
+    function renderTotemPinSlots() {
+      for (let i = 0; i < 4; i++) {
+        const slot = document.getElementById(`totem-slot-${i}`);
+        if (!slot) continue;
+        const ch = totemPinDigits[i] || '';
+        slot.textContent = ch || '•';
+        slot.classList.toggle('filled', Boolean(ch));
+      }
+    }
+
+    function totemClearPin() {
+      totemPinDigits = '';
+      renderTotemPinSlots();
+    }
+
+    function hideTotemFeedback() {
+      const fb = document.getElementById('totem-feedback');
+      if (fb) {
+        fb.className = 'totem-feedback-box';
+        fb.style.display = 'none';
+      }
+    }
+
+    function showTotemFeedback(type, title, body) {
+      if (totemFeedbackTimer) {
+        clearTimeout(totemFeedbackTimer);
+        totemFeedbackTimer = null;
+      }
+      const fb = document.getElementById('totem-feedback');
+      const titleEl = document.getElementById('totem-feedback-title');
+      const bodyEl = document.getElementById('totem-feedback-body');
+      if (!fb || !titleEl || !bodyEl) return;
+
+      fb.className = `totem-feedback-box ${type === 'ok' ? 'ok' : 'err'}`;
+      fb.style.display = 'block';
+      titleEl.textContent = title;
+      bodyEl.innerHTML = body;
+
+      totemFeedbackTimer = setTimeout(() => {
+        hideTotemFeedback();
+        totemClearPin();
+        totemBusy = false;
+      }, 3600);
+    }
+
+    function totemPressDigit(digit) {
+      if (totemBusy) return;
+      hideTotemFeedback();
+      if (totemPinDigits.length >= 4) return;
+      totemPinDigits += String(digit);
+      renderTotemPinSlots();
+
+      if (totemPinDigits.length === 4) {
+        totemSubmitPin();
+      }
+    }
+
+    function getCurrentDayKeyForSchedule() {
+      const day = new Date().getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sab
+      if (day === 1) return { key: 'segunda', label: 'Segunda-feira', modalidade: 'MMA', horario: '19:00' };
+      if (day === 3) return { key: 'quarta',  label: 'Quarta-feira',  modalidade: 'MMA', horario: '19:00' };
+      if (day === 5) return { key: 'sexta',   label: 'Sexta-feira',   modalidade: 'MMA', horario: '19:00' };
+      if (day === 6) return { key: 'sabado',  label: 'Sábado',        modalidade: 'Geral', horario: '09:30' };
+      const nomes = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+      return { key: `dia_${day}`, label: nomes[day], modalidade: 'Treino Livre', horario: 'Grade' };
+    }
+
+    async function notifyMasterRealtimeIrregularity(motivo, pinDigitado, alunoInfo) {
+      if (!sbClient) return;
+      const now = new Date();
+      const alertaObj = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        nome: alunoInfo?.nome_completo || alunoInfo?.nome || 'PIN Não Localizado',
+        pin: pinDigitado,
+        motivo,
+        hora: now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      pushTotemAlertToAdmList(alertaObj);
+
+      try {
+        const ch = sbClient.channel('striker-totem-alerts');
+        ch.subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            ch.send({
+              type: 'broadcast',
+              event: 'totem_irregularity',
+              payload: alertaObj
+            });
+          }
+        });
+      } catch (_) {}
+    }
+
+    function pushTotemAlertToAdmList(alerta) {
+      if (!alerta) return;
+      totemRealtimeAlerts = [alerta, ...totemRealtimeAlerts.filter(a => a.id !== alerta.id)].slice(0, 12);
+      renderTotemAlertsInAdm();
+    }
+
+    function clearTotemRealtimeAlerts() {
+      totemRealtimeAlerts = [];
+      renderTotemAlertsInAdm();
+    }
+
+    function renderTotemAlertsInAdm() {
+      const box = document.getElementById('adm-totem-alerts-box');
+      const list = document.getElementById('adm-totem-alerts-list');
+      if (!box || !list) return;
+
+      if (!totemRealtimeAlerts.length) {
+        box.style.display = 'none';
+        list.innerHTML = '';
+        return;
+      }
+
+      box.style.display = 'block';
+      list.innerHTML = totemRealtimeAlerts.map(item => `
+        <div class="fighter-row alert-row">
+          <div>
+            <strong>${escapeHtml(item.nome)}</strong> <span class="badge-status st-red">PIN ${escapeHtml(item.pin)}</span>
+            <div style="font-size:0.86rem; color:#fecdd3; margin-top:4px;">${escapeHtml(item.motivo)}</div>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">${escapeHtml(item.hora)}</div>
+        </div>
+      `).join('');
+    }
+
+    function setupMasterRealtimeListener() {
+      if (!sbClient || totemRealtimeChannel) return;
+      try {
+        totemRealtimeChannel = sbClient
+          .channel('striker-totem-alerts')
+          .on('broadcast', { event: 'totem_irregularity' }, ({ payload }) => {
+            if (payload && isMasterAccount()) {
+              pushTotemAlertToAdmList(payload);
+            }
+          })
+          .subscribe();
+      } catch (_) {}
+    }
+
+    async function totemSubmitPin() {
+      if (totemBusy) return;
+      if (totemPinDigits.length !== 4) {
+        showTotemFeedback('err', 'PIN INCOMPLETO', 'Digite os 4 números do seu código de identificação.');
+        return;
+      }
+
+      if (!sbClient) {
+        showTotemFeedback('err', 'SEM CONEXÃO', 'Sistema sem conexão com o banco. Procure a recepção.');
+        return;
+      }
+
+      totemBusy = true;
+      const pin = totemPinDigits;
+      updateTotemClockSubtitle();
+
+      try {
+        const { data: alunoRow, error: alunoErr } = await sbClient
+          .from('alunos_academia')
+          .select('*')
+          .eq('checkin_pin', pin)
+          .maybeSingle();
+
+        if (alunoErr || !alunoRow) {
+          await notifyMasterRealtimeIrregularity('Tentativa com PIN de 4 dígitos não cadastrado.', pin, null);
+          showTotemFeedback(
+            'err',
+            'CÓDIGO NÃO ENCONTRADO',
+            `O PIN <strong>${escapeHtml(pin)}</strong> não corresponde a um atleta ativo. Procure a recepção.`
+          );
+          return;
+        }
+
+        let perfilRow = null;
+        const perfilLookupId = alunoRow.perfil_id || alunoRow.id;
+        if (perfilLookupId) {
+          const { data: pData } = await sbClient
+            .from('perfis')
+            .select('*')
+            .eq('id', perfilLookupId)
+            .maybeSingle();
+          perfilRow = pData || null;
+        }
+
+        const nomeAtleta =
+          alunoRow.nome_completo ||
+          perfilRow?.nome_completo ||
+          perfilRow?.usuario_mma ||
+          'Atleta';
+
+        const termoOk = Boolean(
+          alunoRow.termo_aceito_em ||
+          alunoRow.termo_assinado ||
+          perfilRow?.termo_aceito_em
+        );
+
+        const statusRaw = String(
+          alunoRow.status_plano ||
+          alunoRow.status ||
+          perfilRow?.status_plano ||
+          'ativo'
+        ).toLowerCase();
+
+        const cadastroAtivo = alunoRow.ativo === undefined ? true : Boolean(alunoRow.ativo);
+        const payInfo = getPaymentCycleInfo({
+          dia_vencimento: alunoRow.dia_vencimento || perfilRow?.dia_vencimento || 15,
+          status_plano: statusRaw
+        });
+
+        const problemas = [];
+        if (!cadastroAtivo || statusRaw === 'inativo' || statusRaw === 'bloqueado' || statusRaw === 'suspenso') {
+          problemas.push('Cadastro inativo ou bloqueado');
+        }
+        if (!termoOk) {
+          problemas.push('Termo de responsabilidade pendente');
+        }
+        if (payInfo.isOverdue || statusRaw === 'inadimplente' || statusRaw === 'atrasado' || statusRaw === 'pendente') {
+          problemas.push('Mensalidade em atraso ou pendente');
+        }
+
+        if (problemas.length > 0) {
+          const motivoTexto = problemas.join(' • ');
+          await notifyMasterRealtimeIrregularity(motivoTexto, pin, { nome_completo: nomeAtleta });
+          showTotemFeedback(
+            'err',
+            'ACESSO PENDENTE',
+            `<strong>${escapeHtml(nomeAtleta)}</strong><br/>${escapeHtml(motivoTexto)}.<br/>Procure a recepção ou o Mestre Anderson.`
+          );
+          return;
+        }
+
+        const now = new Date();
+        const dayInfo = getCurrentDayKeyForSchedule();
+        const weekStart = getCurrentWeekStartIso();
+        const horaFormatada = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        const dataFormatada = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+
+        const { error: presErr } = await sbClient
+          .from('presencas_semanais')
+          .upsert({
+            aluno_id: alunoRow.id,
+            semana_inicio: weekStart,
+            dia_semana: dayInfo.key,
+            modalidade: alunoRow.modalidade || dayInfo.modalidade,
+            horario: horaFormatada,
+            status: 'presente'
+          }, { onConflict: 'aluno_id,semana_inicio,dia_semana' });
+
+        if (presErr) {
+          showTotemFeedback(
+            'err',
+            'ERRO AO REGISTRAR',
+            'Não foi possível gravar a entrada agora. Tente novamente ou chame a recepção.'
+          );
+          return;
+        }
+
+        if (perfilLookupId) {
+          try {
+            await sbClient
+              .from('perfis')
+              .update({ ultimo_treino: now.toISOString() })
+              .eq('id', perfilLookupId);
+          } catch (_) {}
+        }
+
+        showTotemFeedback(
+          'ok',
+          'PRESENÇA LIBERADA',
+          `<strong>${escapeHtml(nomeAtleta)}</strong><br/>${escapeHtml(dayInfo.modalidade)} &bull; ${escapeHtml(dataFormatada)} às <strong>${escapeHtml(horaFormatada)}</strong>`
+        );
+      } catch (_) {
+        showTotemFeedback('err', 'FALHA NA CONSULTA', 'Erro ao validar o PIN no sistema. Procure a recepção.');
+      }
+    }
 
     function buildExperimentalWhatsAppMessage({ nome, perfil, modalidade, turno }) {
       return [
@@ -1864,7 +2550,11 @@
         return;
       }
 
-      const jaAceitou = Boolean(currentProfile && currentProfile.termo_aceito_em);
+      const jaAceitou = Boolean(
+        (currentProfile && currentProfile.termo_aceito_em) ||
+        (currentStudentAcademiaRecord && (currentStudentAcademiaRecord.termo_aceito_em || currentStudentAcademiaRecord.termo_assinado))
+      );
+
       if (jaAceitou) {
         termoModal.classList.remove('open');
       } else {
@@ -1875,6 +2565,41 @@
         }
         termoModal.classList.add('open');
       }
+    }
+
+    async function ensureStudentPinInDatabase(academiaId, nomeAtleta) {
+      if (!sbClient || !academiaId) return '';
+
+      try {
+        const { data: existingRow } = await sbClient
+          .from('alunos_academia')
+          .select('id, checkin_pin, termo_aceito_em')
+          .eq('id', academiaId)
+          .maybeSingle();
+
+        if (existingRow && existingRow.checkin_pin) {
+          currentStudentAcademiaRecord = existingRow;
+          return String(existingRow.checkin_pin);
+        }
+      } catch (_) {}
+
+      try {
+        const { data: pinData, error: rpcErr } = await sbClient.rpc('assign_unique_student_pin', {
+          p_aluno_id: academiaId
+        });
+
+        if (!rpcErr && pinData) {
+          const pinStr = String(pinData);
+          currentStudentAcademiaRecord = {
+            ...(currentStudentAcademiaRecord || {}),
+            id: academiaId,
+            checkin_pin: pinStr
+          };
+          return pinStr;
+        }
+      } catch (_) {}
+
+      return '';
     }
 
     async function handleConfirmTermoAdesao(btn) {
@@ -1893,7 +2618,7 @@
       btn.disabled = true;
       btn.textContent = 'Confirmando...';
       if (msgEl) {
-        msgEl.textContent = 'Registrando aceite e gerando carimbo digital...';
+        msgEl.textContent = 'Registrando aceite, gerando PIN de 4 dígitos e carimbo digital...';
         msgEl.className = 'status-msg';
       }
 
@@ -1947,6 +2672,23 @@
         } catch (_) {}
       }
 
+      let generatedPin = '';
+      if (saved && sbClient) {
+        const academiaId = await resolveAlunoAcademiaId(currentSession.user);
+        try {
+          await sbClient
+            .from('alunos_academia')
+            .update({
+              termo_aceito_em: nowIso,
+              termo_assinado: true,
+              nome_completo: nomeAtleta
+            })
+            .eq('id', academiaId);
+        } catch (_) {}
+
+        generatedPin = await ensureStudentPinInDatabase(academiaId, nomeAtleta);
+      }
+
       btn.disabled = false;
       btn.textContent = 'Confirmar';
 
@@ -1982,9 +2724,10 @@
       if (waUrl) {
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       } else {
+        const pinInfo = generatedPin ? ` Seu PIN do totem é ${generatedPin}.` : '';
         await showArenaNotice(
           'Termo Confirmado',
-          `Aceite registrado com sucesso (${carimboFinal}). Responda "Eu concordo" no WhatsApp da Striker MMA para concluir.`
+          `Aceite registrado com sucesso (${carimboFinal}).${pinInfo} Responda "Eu concordo" no WhatsApp da Striker MMA para concluir.`
         );
       }
     }
@@ -2295,27 +3038,44 @@
 
       const { data: byId } = await sbClient
         .from('alunos_academia')
-        .select('id')
+        .select('*')
         .eq('id', user.id)
         .maybeSingle();
 
-      if (byId && byId.id) return byId.id;
+      if (byId && byId.id) {
+        currentStudentAcademiaRecord = byId;
+        return byId.id;
+      }
 
       const { data: byPerfil } = await sbClient
         .from('alunos_academia')
-        .select('id')
+        .select('*')
         .eq('perfil_id', user.id)
         .maybeSingle();
 
-      if (byPerfil && byPerfil.id) return byPerfil.id;
+      if (byPerfil && byPerfil.id) {
+        currentStudentAcademiaRecord = byPerfil;
+        return byPerfil.id;
+      }
+
+      const nomeFallback = (currentProfile && currentProfile.nome_completo) ||
+        (user.email || '').replace('@striker.local', '') ||
+        'Atleta';
 
       const { data: inserted, error: insertErr } = await sbClient
         .from('alunos_academia')
-        .upsert({ id: user.id, perfil_id: user.id }, { onConflict: 'id', ignoreDuplicates: true })
-        .select('id')
+        .upsert({
+          id: user.id,
+          perfil_id: user.id,
+          nome_completo: nomeFallback
+        }, { onConflict: 'id', ignoreDuplicates: true })
+        .select('*')
         .maybeSingle();
 
-      if (!insertErr && inserted && inserted.id) return inserted.id;
+      if (!insertErr && inserted && inserted.id) {
+        currentStudentAcademiaRecord = inserted;
+        return inserted.id;
+      }
       return user.id;
     }
 
@@ -2345,7 +3105,7 @@
         try {
           const { data: inserted } = await sbClient
             .from('alunos_academia')
-            .upsert({ id: baseId, perfil_id: baseId }, { onConflict: 'id', ignoreDuplicates: true })
+            .upsert({ id: baseId, perfil_id: baseId, nome_completo: athlete.nome_completo || '' }, { onConflict: 'id', ignoreDuplicates: true })
             .select('id')
             .maybeSingle();
           if (inserted && inserted.id) return inserted.id;
@@ -2353,6 +3113,39 @@
       }
 
       return athlete.id;
+    }
+
+    async function loadStudentTotemPinCard() {
+      const pinValEl = document.getElementById('aluno-totem-pin-value');
+      const pinHintEl = document.getElementById('aluno-totem-pin-hint');
+      if (!pinValEl || !sbClient || !currentSession || !currentSession.user || isMasterAccount()) return;
+
+      const academiaId = await resolveAlunoAcademiaId(currentSession.user);
+      const termoOk = Boolean(
+        (currentProfile && currentProfile.termo_aceito_em) ||
+        (currentStudentAcademiaRecord && (currentStudentAcademiaRecord.termo_aceito_em || currentStudentAcademiaRecord.termo_assinado))
+      );
+
+      let pin = currentStudentAcademiaRecord?.checkin_pin || '';
+
+      if (!pin && termoOk && academiaId) {
+        const nomeAtleta = (currentProfile && currentProfile.nome_completo) || 'Atleta';
+        pin = await ensureStudentPinInDatabase(academiaId, nomeAtleta);
+      }
+
+      if (pin) {
+        pinValEl.textContent = String(pin).padStart(4, '0');
+        if (pinHintEl) {
+          pinHintEl.textContent = 'Digite esses 4 números no teclado do tablet no caixa para registrar sua entrada no treino.';
+        }
+      } else {
+        pinValEl.textContent = '----';
+        if (pinHintEl) {
+          pinHintEl.textContent = termoOk
+            ? 'PIN ainda não atribuído. Contate o Mestre Anderson.'
+            : 'Confirme o Termo de Adesão para gerar e liberar seu código de 4 dígitos do totem.';
+        }
+      }
     }
 
     async function loadWeeklyAttendance(userId) {
@@ -2439,7 +3232,39 @@
       return Math.max(0, Math.floor((Date.now() - ms) / 86400000));
     }
 
+    async function enrichAthletesWithTotemPin(perfisList) {
+      if (!sbClient || !Array.isArray(perfisList) || !perfisList.length) return perfisList || [];
+
+      try {
+        const { data: academiaRows, error } = await sbClient
+          .from('alunos_academia')
+          .select('id, perfil_id, checkin_pin, termo_aceito_em, termo_assinado, status_plano');
+
+        if (error || !Array.isArray(academiaRows)) return perfisList;
+
+        const byIdMap = new Map();
+        const byPerfilMap = new Map();
+
+        academiaRows.forEach(r => {
+          if (r.id) byIdMap.set(String(r.id), r);
+          if (r.perfil_id) byPerfilMap.set(String(r.perfil_id), r);
+        });
+
+        return perfisList.map(p => {
+          const match = byIdMap.get(String(p.id)) || byPerfilMap.get(String(p.id)) || null;
+          return {
+            ...p,
+            checkin_pin: match?.checkin_pin || p.checkin_pin || '',
+            termo_aceito_em: p.termo_aceito_em || match?.termo_aceito_em || (match?.termo_assinado ? 'ok' : null)
+          };
+        });
+      } catch (_) {
+        return perfisList;
+      }
+    }
+
     async function fetchAthletesList() {
+      let list = [];
       if (currentSession && currentSession.access_token) {
         try {
           const res = await fetch(`${WORKER_URL}/admin/list-athletes`, {
@@ -2450,24 +3275,24 @@
           if (res.ok) {
             const payload = await res.json();
             if (Array.isArray(payload.athletes)) {
-              return payload.athletes;
+              list = payload.athletes;
             }
           }
         } catch (_) {}
       }
 
-      if (sbClient) {
+      if (!list.length && sbClient) {
         const { data, error } = await sbClient
           .from('perfis')
           .select('*')
           .neq('usuario_mma', 'anderson.mma')
           .order('nome_completo', { ascending: true });
         if (!error && Array.isArray(data)) {
-          return data;
+          list = data;
         }
       }
 
-      return [];
+      return enrichAthletesWithTotemPin(list);
     }
 
     function populateAdmAthleteSelect(atletas) {
@@ -2915,6 +3740,7 @@
           const nomeSeguro = escapeHtml(atleta.nome_completo || atleta.usuario_mma || 'Atleta');
           const usuarioSeguro = escapeHtml(atleta.usuario_mma || '');
           const whatsSeguro = escapeHtml(atleta.whatsapp || 'Sem WhatsApp');
+          const pinSeguro = atleta.checkin_pin ? escapeHtml(String(atleta.checkin_pin).padStart(4, '0')) : 'Sem PIN';
           const payInfo = getPaymentCycleInfo(atleta);
           const diaVenc = String(payInfo.diaVenc).padStart(2, '0');
 
@@ -2941,7 +3767,7 @@
             <div class="fighter-row ${payInfo.isOverdue ? 'alert-row' : ''}">
               <div>
                 <strong style="font-size:1rem;">${nomeSeguro}</strong>
-                <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro} &bull; WhatsApp: ${whatsSeguro}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${usuarioSeguro} &bull; PIN Totem: <strong style="color:#fff;">${pinSeguro}</strong> &bull; WhatsApp: ${whatsSeguro}</div>
                 <div style="margin-top:6px; display:flex; gap:0.45rem; flex-wrap:wrap;">
                   <span class="badge-status ${badgeClass}">${badgeText}</span>
                   ${termoTag}
@@ -3228,6 +4054,7 @@
         }
 
         renderStudentPaymentBox();
+        loadStudentTotemPinCard();
         loadWeeklyAttendance(currentSession.user.id);
         openTermoModalIfNeeded();
       } else {
@@ -3240,6 +4067,7 @@
       }
 
       if (isMaster) {
+        setupMasterRealtimeListener();
         loadAdmAthletes();
       } else {
         resetAdmDashboard();
@@ -3312,6 +4140,7 @@
       }
       currentSession = null;
       currentProfile = null;
+      currentStudentAcademiaRecord = null;
       document.getElementById('termo-modal')?.classList.remove('open');
       resetAllFormsAndMessages();
       resetAdmDashboard();
@@ -3432,6 +4261,8 @@
     resetAllFormsAndMessages();
     resetAdmDashboard();
     resetAttendanceGrid();
+    renderTotemPinSlots();
+    applyTotemKioskState();
 
     if (sbClient) {
       sbClient.auth.getSession().then(({ data }) => {
@@ -3449,6 +4280,7 @@
           loadUserProfile(currentSession.user);
         } else {
           currentProfile = null;
+          currentStudentAcademiaRecord = null;
           resetAllFormsAndMessages();
           resetAdmDashboard();
           resetAttendanceGrid();
